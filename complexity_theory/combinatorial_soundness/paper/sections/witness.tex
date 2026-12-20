@@ -1,0 +1,92 @@
+\input{figures/map}
+
+\subsection{Two overlapping constraints}\label{sec:faces}
+
+Return to $AB$ and $BC$. On either pair let the reject projector be
+$\ket{\beta}\bra{\beta}$ with
+$\ket{\beta}=(\ket{01}+\ket{10})/\sqrt2$. Consider the unnormalized witness
+\[
+           \ket{\varphi}=\ket{100}-\ket{010}+\ket{001}.
+\]
+Write $B_x(abc)$ for the physical configuration representing $abc$ in
+a fixed choice of decoded coordinates, constructed in \S\ref{sec:before}.
+The entries in Figure~\ref{fig:faces} are in units of one common nonzero
+amplitude. The minus sign cancels the amplitude of $100$ on $AB$;
+on $BC$ it cancels the amplitude of $001$. Read the pair in the order
+$00,01,10,11$. The entry that effects both cancellations changes rows.
+
+\begin{center}
+\input{figures/faces}
+\captionof{figure}{Two tests of one witness. In each column the bracket adds the
+entries on $01$ and $10$. The highlighted entry is a single coefficient
+$\psi(B_x(010))$ up to the common scale, even though different permutations gather the two pairs.
+For $c=1$ on the left and $a=1$ on the right, only the $00$ entry survives.}
+\label{fig:faces}
+\end{center}
+
+Changing the sign of $\varphi_{010}$ leaves every computational basis
+probability unchanged and spoils both equations. A soundness proof must
+therefore preserve relative phases, not merely the set of occupied strings.
+
+For an ordered tuple $S$ of distinct qubits, let $z[S\gets y]$ replace
+the bits of $z$ on $S$, in order, by $y$. For a term on $S_i$, fixing the
+other bits gives one column. The full equation $h_i\varphi=0$ says
+\begin{equation}\label{eq:column}
+ \loc i\,\bigl(\varphi(z[S_i\gets y])\bigr)_{y\in\{0,1\}^{|S_i|}}=0
+ \qquad\text{for every }z .
+\end{equation}
+The task is to extract the function $\varphi$ from a physical state $\psi$
+\emph{before} $i$ is specified.
+
+\subsection{A fixed choice of decoded coordinates}\label{sec:before}
+
+Call a qubit active if some positive-arity term mentions it. The construction
+assigns each active qubit $\ell$ labelled shares. Each share belongs to a lane
+within an addressed slot. Slots move whole; a selector at a site specifies
+which term and which sets of lanes (masks) to read.
+
+Given a unit output vector $\psi$, mark every site touched by a violated
+check. On a connected component $U$ of at least two unmarked sites the
+remaining checks enforce two invariances: we may permute the slots of $U$
+or change a selector there without changing any amplitude
+(\S\ref{sec:symmetry}). In particular the addresses in $U$ are distinct on
+every configuration of nonzero amplitude.
+
+\Needspace{6\baselineskip}
+\begin{definition}[Accessibility]\label{def:accessible}
+Fix such a component $U$ and one basis configuration $x$ with $\psi(x)\ne0$.
+A qubit is accessible if the addresses of at least $3\ell/4$ of its shares
+occur in $U$ in $x$. Count labels even when their addresses coincide.
+A term is accessible if all its operands are.
+\end{definition}
+
+\begin{lemma}[Common witness]\label{lem:common}
+In the main construction of \S\ref{sec:construction}, for every such $U,x$
+there is a single nonzero vector $\varphi$ on the active register satisfying
+$h_i\varphi=0$ for every accessible positive-arity term $i$, with the terms
+reindexed on that register.\proofref{app:common}
+\end{lemma}
+
+For each accessible $r$, fix a mask $K_r$ of $3\ell/4$ available lanes.
+Decode the corresponding bits of $x$ by a basis permutation $D_{K_r}$.
+Write the result as $(z_r^*,e_r)$, where $e_r$ includes \emph{all} the other
+decoded bits. For any logical string $z$, replace the same lanes by
+$D_{K_r}^{-1}(z_r,e_r)$ and leave the rest of $x$ unchanged. The lists of
+bits are disjoint, so this defines one configuration $B_x(z)$. Set
+\begin{equation}\label{eq:section}
+                \varphi(z)=\psi(B_x(z)).
+\end{equation}
+Inaccessible bits of $z$ are ignored. Restoring the original first bits
+recovers $x$, so $\varphi$ is nonzero.
+
+For a chosen term, gather its slots at one site and set the selector to
+its index and the previously fixed masks. Call the resulting configuration
+$x_i(z)$. Symmetry gives $\psi(x_i(z))=\varphi(z)$ for \emph{every} $z$.
+Since $D_{K_r}$ permutes all basis strings, the site decoder cancels
+$D_{K_r}^{-1}$ on every payload. Varying the operand bits leaves all other
+decoded bits fixed, so the readout imposes~\eqref{eq:column}.
+
+In Figure~\ref{fig:faces} this gives
+$\psi(x_{AB}(010))=\psi(B_x(010))=\psi(x_{BC}(010))$.
+The two tests may use different physical positions for the shares of $B$;
+they must use the same $K_B$ and $e_B$.

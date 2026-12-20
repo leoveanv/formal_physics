@@ -1,0 +1,76 @@
+\platehead{proofmap}{The swap sampler: construction and proof}
+\noindent A share has a permanent \emph{address} and a movable \emph{slot}.
+The index walk chooses the address. The host graph controls which slots can be exchanged.
+\par\medskip
+\noindent\makebox[\linewidth]{%
+\begin{tikzpicture}[x=1cm,y=-1cm]
+\node[wide] (in) at (7.4,.65)
+  {\textsf{\textbf{Input}}\quad $M$ projectors on $n$ qubits,\quad
+   $u=\lambda_{\min}(\sum_ih_i)/M$\\[2pt]
+   Compress to $a$ active wires and pad to $N\le4kM$ indices.};
+\node[branch] (scatter) at (3.68,2.95)
+  {\textsf{\textbf{Index walk}\quad\S\ref{sec:lanes}}\\[3pt]
+   Encode each wire in $\ell=16^p$ shares.\\
+   Send share $w$ of $r$ to $(\pi_w(r),w)$.\\
+   Any $3\ell/4$ shares recover the bit.};
+\node[branch] (host) at (11.12,2.95)
+  {\textsf{\textbf{Host graph}\quad\S\ref{sec:tests}}\\[3pt]
+   Pack addressed data into $b$ slots per site.\\
+   Rotations and edge swaps move slots;\\
+   a selector requests a term and its masks.};
+\draw[route] (in.south -| scatter) -- (scatter);
+\draw[route] (in.south -| host) -- (host);
+\node[wide] (test) at (7.4,5.25)
+  {\textsf{\textbf{Local checks}}\quad $12$ per site, weight $1/(12V)$ each\\[3pt]
+  Symmetry and distinct addresses allow a term to be gathered at one site.
+  The readout applies its projector after reversible decoding.};
+\draw[route] (scatter) -- (test.north -| scatter);
+\draw[route] (host) -- (test.north -| host);
+\node[branch,minimum height=2.1cm] (yes) at (3.68,7.92)
+  {\textsf{\textbf{Completeness}\quad\S\ref{sec:complete}}\\[3pt]
+   $u=0$: superpose all placements.\\
+   Decoding leaves the same environment\\
+   for both bits, so every readout passes.};
+\node[branch,charge,minimum height=2.1cm] (no) at (11.12,7.92)
+  {\textsf{\textbf{Soundness}\quad\S\ref{sec:loss}}\\[3pt]
+  $\eps=\wt(\psi)<\capval$: remove sites\\
+  touched by violations. The largest intact\\
+  component loses at most $792\eps V$ sites.};
+\draw[route] (test.south -| yes) -- (yes);
+\draw[route] (test.south -| no) -- (no);
+\node[note,sea] at (3.68,9.42) {$\lambda_{\min}(\Hout)=0$};
+\draw[route,sea] (yes.south) -- (3.68,9.16);
+\coordinate (fork) at (11.12,9.98);
+\draw[ink!70,thick] (no.south)--(fork);
+\fill[ink] (fork) circle (1.7pt);
+\node[branch,minimum height=2.15cm] (wit) at (3.68,11.57)
+  {\textsf{\textbf{Exact symmetry}\quad\S\ref{sec:before}}\\[3pt]
+  Fix one configuration and all masks.\\
+  Swaps identify a single $\varphi\ne0$ with\\
+  $h_i\varphi=0$ for every accessible term.};
+\node[branch,charge,minimum height=2.15cm] (miss) at (11.12,11.57)
+  {\textsf{\textbf{Variance contraction}\quad\S\ref{sec:variance}}\\[3pt]
+  Missing addresses: $|T|/N\le3168\eps$.\\
+  Inaccessible indices $I$ satisfy\\
+  $|I|\le64(31/32)^{2p}|T|$.};
+\draw[route] (fork) -| (wit.north);
+\draw[route] (fork) -- (miss.north);
+\node[wide] (out) at (7.4,14.05)
+  {\textsf{\textbf{Counting violations}\quad\S\ref{sec:return}, \S\ref{app:violations}}\qquad
+  $Mu\le M\nu_{\rm in}\le(\Delta+1)|I|$\\[3pt]
+  Only terms touching $I$ can reject the witness. Hence
+  $\nu_{\rm in}\le811008\,k(\Delta+1)(31/32)^{2p}\eps$.};
+\draw[route] (wit.south) -- (out.north -| wit);
+\draw[route] (miss.south) -- (out.north -| miss);
+\end{tikzpicture}}
+\begingroup\captionof{figure}{Witness extraction and sampling use the same intact component
+and the same configuration. At fixed missing fraction $|T|/N$, increasing
+$p$ reduces the upper bound on $|I|/N$ through the factor $(31/32)^{2p}$.}
+\label{fig:map}\par\endgroup
+\begin{mapindex}
+\applink{app:geometry}& Walk and sampling &\applink{app:extraction}& Witness extraction\\
+\applink{app:shares}& Erasure recovery &\applink{app:soundness}& Counting and gain\\
+\applink{app:checks}& Local matrices &\applink{app:generation}& Resources and generation\\
+\applink{app:honest}& Exact completeness &&\\
+\end{mapindex}
+\clearpage

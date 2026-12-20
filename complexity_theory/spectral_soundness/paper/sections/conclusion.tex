@@ -1,0 +1,47 @@
+\subsection{Summing the row energies}\label{sec:conclusion}
+
+A physical check may occur in the estimates for several rows. Each site
+sees at most $F$ sources, since each visible source occupies at least one
+slot in a fixed role. Each source occurs in at most $g$ rows. A check at
+two sites can therefore occur in at most $2Fg$ of the sums $e_i$, and
+the same multiplicity bound applies separately to the choices of $R_i$.
+
+\begin{lemma}[Deletion]\label{lem:deletion}
+On the active branch, take any deletion of weight $\delta\le\delta_0$
+and any normalized one-block state with residual cost $\eps$.
+For the common decoded state,
+\[
+ u\le\frac1M\sum_i\tr(h_i\rho_{\rm dec})
+ \le A_0\frac{\delta}{G}+C_G\eps,\qquad
+ A_0=4kgC_0\left(\frac{4C_v}{\eta^2}+8\right).
+\]
+Scalar zeros contribute zero in the middle sum.
+\proofref{app:accounting}
+\end{lemma}
+
+For the first term, let $T$ denote the heavy sources. There are at most
+$g|T|$ rows touching $T$. Combine these with the shortages on the other
+rows:
+\[
+ \frac gM\left(|T|+\frac8G\sum_x f(x)\right)
+ \le \frac{gN}{M}\left(\frac{4C_v}{\eta^2}+8\right)\frac qG
+ \le A_0\frac{\delta}{G}.
+\]
+For the second term, every surviving check has weight at least
+$1/(2NJF^2)$. Converting the unweighted rejections to $\eps$ and inserting
+the two multiplicity bounds gives a coefficient at most
+$4832\,k^2RgJ F^{kG+9}\le C_G$ (Appendix~\ref{app:accounting}).
+Both estimates use $N/M\le4k$. Only the second incurs the cost of exposure.
+
+\subsubsection*{The spectral lower bound}
+Choose
+\begin{equation}\label{eq:ceiling}
+             c=\min\left\{\frac{\delta_0}{2},\frac1{2(A_0+1)}\right\}.
+\end{equation}
+All quantities in $c$ depend only on $k,\Delta$. For the common reserve,
+$\delta>\delta_0$ gives $p>\delta_0/2$; otherwise the deletion lemma and
+$s=GC_G$ give $Gu\le A_0\delta+s\eps\le2(A_0+1)p$. Minimize over the
+repeated state. This proves $v\ge c\min(Gu,1)$ on the active branch.
+The identity output has $v=1$ and the scalar-zero case has $u=v=0$.
+Completeness was proved in \S\ref{sec:complete}. The remaining resource
+bounds follow below.

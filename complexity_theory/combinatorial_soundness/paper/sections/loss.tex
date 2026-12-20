@@ -1,0 +1,127 @@
+\section{Soundness}\label{sec:loss}
+
+Let $\psi$ be an arbitrary unit output vector on the host. Write
+$\eps=\wt(\psi)$ and assume $\eps<\capval$; above the cap the claimed
+inequality is automatic. We first find enough symmetry to apply
+Lemma~\ref{lem:common}, then count the terms that lemma leaves uncontrolled.
+
+\subsection{Permutation symmetry on the intact component}\label{sec:symmetry}
+
+Each failed occurrence marks at most two sites, so at most $24\eps V$
+vertices are removed. Expansion bounds the number cut off from the
+largest remaining component. The factor $792$ below is $33\cdot24$.
+
+\begin{proposition}[Intact component]\label{prop:component}
+There is a connected component $U$ of unmarked sites, with at least two
+vertices, such that
+\[
+                        V-|U|\le792\,\eps V .
+\]
+Every permutation of the slots in $U$ preserves $\psi$. For any configuration
+$x$ with $\psi(x)\ne0$, its addresses on these slots are distinct and in
+$\{0,\ldots,bV-1\}$.\proofref{app:intact}
+\end{proposition}
+
+A swap concerns only the first slots at its two ends. To exchange any chosen
+slots across the same edge, rotate each of them into first position, swap,
+then rotate back. Along a path, intermediate slots can be returned to their
+initial positions (Figure~\ref{fig:transport}). The same reasoning explains
+why the local address test has a global consequence. Any proposed pair of
+equal addresses in $U$ could be brought together at one site, contradicting
+that test on a configuration of unchanged, nonzero amplitude.
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/transport}
+  \caption{Transport inside an intact component, schematically. Ignore the
+  marked site. On the path $u,v,w$, the exchanges $uv,vw,uv$ transpose
+  the two outer slots and restore the middle one. The table follows whole
+  slots $X,Y,Z$, including their addresses. Each exchange preserves the
+  amplitude of the configuration.}
+  \label{fig:transport}
+\end{figure}
+
+\Needspace{10\baselineskip}
+\subsection{From missing addresses to inaccessible qubits}\label{sec:variance}
+
+Choose one $x$ with $\psi(x)\ne0$ and keep it fixed. Let $T$ be the set
+of indices in $\{0,\ldots,N-1\}$ whose addresses are absent from $U$ in $x$.
+The bound $bV\le4N$ and the address test give
+\begin{equation}\label{eq:missing}
+        \delta:=\frac{|T|}{N}\ \le\ 3168\,\eps\ \le\ \frac18 .
+\end{equation}
+This is the reason for the cap: $3168/25344=1/8$.
+Indeed, the $b|U|$ distinct intact addresses leave at most $b(V-|U|)$
+addresses missing, including any missing padding (\S\ref{app:intact}).
+
+A qubit becomes inaccessible when more than a quarter of its labels are
+lost. Bounding the average loss gives only $4\delta$ as an upper bound
+on the fraction of such indices. Routing every lane by the identity would
+indeed make all shares at a missing address disappear together. To gain
+a factor that grows with $p$ we use the variance.
+
+\begin{definition}[Loss at an index]\label{def:loss}
+On all $N$ padded indices define
+\[
+        f_T(r)=\frac{1}{\ell}\sum_{w=0}^{\ell-1}\ind T(\pi_w(r)),
+        \qquad I=\{r:f_T(r)>1/4\}.
+\]
+Thus $I$ contains exactly the inaccessible active qubits and any padding
+indices that fail the same test.
+\end{definition}
+
+Every word is a permutation, so the mean of $f_T$ is $\delta$. Its variance
+is smaller than that of the indicator of $T$, by a factor that decays
+exponentially with the walk length.
+
+\begin{proposition}[Sampling]\label{prop:sampling}
+If $\delta\le1/8$, then
+\[
+    \frac{|I|}{N}\ \le\ 64\left(\frac{31}{32}\right)^{2p}\delta .
+\]
+\end{proposition}
+
+Write $L$ for the lazy walk operator. Since all $16^p$ words are used,
+$f_T=L^p\ind T$. On mean-zero functions $L$ has norm at most $31/32$
+(\S\ref{app:sampling}). With uniform measure on the square,
+\[
+  \frac{|I|}{64N}\le\norm{f_T-\delta}_2^2
+  \le(31/32)^{2p}\delta(1-\delta).
+\]
+The first inequality uses the distance $1/4-1/8$ from the threshold to
+the largest permitted mean. This proves the sampling estimate for any
+missing set $T$, including the one selected by the state (\S\ref{app:sampling}).
+
+\subsection{Energy of the common witness}\label{sec:return}
+
+Apply Lemma~\ref{lem:common} with this same $U,x$. Every term avoiding $I$
+annihilates $\varphi$. Each of the remaining terms contributes at most one
+after normalization, and a qubit occurs in at most $\Delta+1$ terms.
+
+\begin{proposition}[Energy paid by inaccessible qubits]\label{prop:charge}
+For this choice of $U,x$, we have $Mu\le(\Delta+1)|I|$.\proofref{app:charge}
+\end{proposition}
+
+Indeed, evaluate the Rayleigh quotient on $\varphi$ and sum over all terms
+touching $I$. Since $a\le kM$ and $N\le4a$, division by the original term
+count gives
+\[
+ u\le\frac{(\Delta+1)N}{M}\frac{|I|}N
+ \le4k(\Delta+1)\cdot64(31/32)^{2p}\cdot3168\eps .
+\]
+Using $n$ instead of $a$ in the layout would lose control of $N/M$ on
+inputs with many unused qubits.
+
+\begin{proposition}[Gain before choosing the walk length]\label{prop:gain}
+For the host with $p$ steps and $u>0$ the guaranteed violated weight is
+\[
+  \wt(\psi)\ \ge\
+  \min\left\{\capval,\
+      \frac{u\,(32/31)^{2p}}{811008\,\max(1,k)(\Delta+1)}\right\}.
+\]
+\end{proposition}
+
+The only division by $\norm{\varphi}^2$ occurs in the Rayleigh quotient.
+Every controlled term is exactly zero before that division, regardless of
+the size of $\psi(x)$. This is the step that distinguishes a kernel
+argument from a bound on energy.

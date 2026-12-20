@@ -1,0 +1,121 @@
+\section{A witness shared by all accessible tests}\label{app:extraction}
+
+\subsection{Proof of Proposition~\ref{prop:component} and the address bound}\label{app:intact}
+
+Each failed occurrence has weight $1/(12V)$ and marks at most two sites.
+The marked set therefore has size at most $24\eps V$. By
+Lemma~\ref{lem:deletion} the largest remaining component $U$ has
+$V-|U|\le792\eps V$ and $|U|>V/2$. The main case $N>4b$ gives
+$t\ge3$, so $U$ has at least two vertices.
+
+The symmetry argument applies to every unmarked component $U$ with
+at least two vertices.
+Conjugating an edge swap by powers of the two endpoint rotations gives a
+transposition of any chosen pair of slots on adjacent distinct vertices.
+The graph on slots with these transpositions as edges is connected.
+Indeed a site path lifts to a slot path by choosing a slot at each intermediate
+site. Two slots on the same site are connected through any neighboring site
+in $U$, which exists by connectedness and size. Along a simple path
+$v_0,\ldots,v_j$ in this slot graph, exchange consecutive pairs in order,
+then in reverse order omitting the last pair on the return trip. The net
+effect exchanges $v_0$ and $v_j$ and restores the interior. Transpositions
+generate every permutation. All generators fix $\psi$ by
+\S\ref{app:blocks}, so the same is true of every permutation of the intact
+slots extended by identity elsewhere.
+
+Fix $x$ with $\psi(x)\ne0$. All its intact addresses are in range. If two
+coincided, some permutation would place the pair in one site, as $b\ge2$.
+The resulting configuration has the same nonzero amplitude, contradicting
+the address check at that site. This proves Proposition~\ref{prop:component}.
+
+\Needspace{8\baselineskip}
+Return to the largest component $U$ chosen above. It contains $b|U|$
+distinct addresses out of $bV$, so at most $b(V-|U|)$ of the first $N$
+are missing. Since
+$t=\ceil{\sqrt{N/b}}$ and $\sqrt{N/b}>2$, we have $N\le bV\le4N$.
+Consequently
+\[
+ \frac{|T|}{N}\le \frac{b(V-|U|)}N
+             \le4\cdot792\,\eps\le1/8
+\]
+when $\eps\le1/25344$. This is~\eqref{eq:missing}.\qed
+
+\subsection{Proof of Lemma~\ref{lem:common}}\label{app:common}
+
+Fix any component $U$ as in the lemma. We construct the map $B_x$
+in~\eqref{eq:section} and identify the columns read by each accessible term.
+
+\subsubsection*{A fixed choice of wires}
+For each accessible $r$, choose $K_r$ of size $3\ell/4$ among the
+available labels. For $w\in K_r$ let $j(r,w)$ be the unique intact slot
+position with address $\pi_w(r)$ in $x$. Its existence is the meaning
+of availability; its uniqueness follows from \S\ref{app:intact}. If
+$(j(r,w),w)=(j(r',w'),w')$, then $w=w'$ and applying $\pi_w^{-1}$
+to the address gives $r=r'$. The lists $L_r$ of physical bits in these
+lanes, ordered first by label and then by bit, are thus disjoint.
+
+Write the decoded value of the bits of $x$ on $L_r$ as
+\[
+                D_{K_r}(x|_{L_r})=(z_r^*,e_r).
+\]
+Here $e_r$ denotes \emph{every} other bit, including any nonzero residuals
+on malformed data. Define $B_x(z)$ to equal $x$ off these lists, with
+\[
+        B_x(z)|_{L_r}=D_{K_r}^{-1}(z_r,e_r)
+                \qquad(r\text{ accessible}).
+\]
+The lists may span several sites; the next permutation gathers the
+operands of one term. Inaccessible coordinates have no lists.
+Extending $z^*$ arbitrarily on those coordinates
+gives $B_x(z^*)=x$. Thus the vector $\varphi(z)=\psi(B_x(z))$
+satisfies $\varphi(z^*)\ne0$.
+
+\subsubsection*{A placement for one term}
+Fix an accessible occurrence $i$. The union of the slots in the lists of
+its operands has size at most $|S_i|\ell\le b$. Choose a site $v\in U$,
+inject the union into its $b$ slots, and extend the injection to a
+permutation of the intact positions by bijecting the two complements.
+Apply this permutation to $B_x(z)$ and set the selector at $v$ to $i$
+and the masks $K_r$ for the operands in tuple order. Unused masks may
+be zero. Call the resulting configuration $x_i(z)$. The index fits in
+$\iota$ bits, including the case $J=1$.
+
+All addresses are constant as $z$ varies. Each required lane is present
+at $v$ after the permutation, with no second slot of the same address.
+Thus the block succeeds and uses exactly the images of the lists $L_r$.
+The chosen permutation and selector depend on $i$ but not on $z$.
+By slot symmetry and selector invariance,
+\begin{equation}\label{eq:stage}
+                    \psi(x_i(z))=\varphi(z)
+                    \quad\text{for all }z .
+\end{equation}
+
+\subsubsection*{The column identity}
+Let $Y(z)$ be the payload at $v$ in $x_i(z)$ and let $D$ be its block
+decoder. For $z'=z[S_i\gets y]$ we have
+\begin{align}
+ x_i(z')&=x_i(z)\quad\text{off the payload at }v,\notag\\
+ D(Y(z'))&=D(Y(z))[F_i\gets y].\label{eq:replace}
+\end{align}
+For the first equality, every wire whose value can change belongs to
+one of the operand lists, all of which were moved to $v$. For the second,
+on each moved list the decoder acts as the original $D_{K_r}$ in the
+relabeled coordinates, by Lemma~\ref{lem:decode}. Its output is $(y_j,e_r)$
+for operand $j$ in place of $(z_r,e_r)$. No other list can change these
+wires. Every wire off the union of lists is fixed by the decoder and has
+the same input in both configurations.
+
+\Needspace{10\baselineskip}
+Now use $v_0$ of~\eqref{eq:readkernel} with the controls and exterior
+of $x_i(z)$. For every $y$, equations~\eqref{eq:replace} and~\eqref{eq:stage}
+give
+\[
+  (v_0\circ D^{-1})\bigl(D(Y(z))[F_i\gets y]\bigr)
+   =\psi\bigl(x_i(z[S_i\gets y])\bigr)
+   =\varphi(z[S_i\gets y]).
+\]
+The left side, as a column in $y$, is killed by $\loc i$ since $v$ passes
+the readout. The right side is the column in~\eqref{eq:column}. This holds
+for every $z$, so $h_i\varphi=0$ by Lemma~\ref{lem:column}. Since the
+definition of $\varphi$ preceded the choice of $i$, the conclusion holds
+simultaneously for all accessible occurrences.\qed

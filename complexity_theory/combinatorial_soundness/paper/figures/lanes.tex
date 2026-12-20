@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+  \node[anchor=east] at (-.5,2.95) {source};
+  \node[anchor=east] at (-.5,.9) {address};
+  \node[anchor=east] at (-.5,.07) {lane $0$};
+  \node[anchor=east] at (-.5,-.63) {lane $8$};
+  \foreach \i/\x/\z in {0/1/0,1/5/4,2/9/8}{
+    \node[ink] (s\i) at (\x,2.95) {$r_{\i}=(\z,2)$};
+    \node[ink] (a\i) at (\x,.9) {$(\z,2)$};
+    \draw[ink!50] (\x-1.42,.42) rectangle (\x+1.42,-.98);
+    \draw[ink!50] (\x-1.42,-.28) -- (\x+1.42,-.28);
+    \draw[->,ink!75,densely dashed] (s\i) -- (a\i);
+    \node[ink] at (\x,-.63) {share $(r_{\i},8)$};
+  }
+  \foreach \i/\j/\x in {0/1/5,1/2/9,2/0/1}{
+    \draw[->,leftface,thick,preaction={draw=white,line width=3pt}]
+      (s\i.south) -- (a\j.north);
+    \fill[leftface!8] (\x-1.4,-.26) rectangle (\x+1.4,.4);
+    \node[leftface] at (\x,.07) {share $(r_{\i},0)$};
+  }
+\end{tikzpicture}

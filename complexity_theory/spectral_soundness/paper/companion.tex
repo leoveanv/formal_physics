@@ -1,0 +1,84 @@
+\usepackage{amssymb,mathtools}
+\ifdefined\pdfglyphtounicode
+  \input{glyphtounicode-cmr.tex}
+\fi
+\usepackage{microtype,booktabs,tabularx,capt-of,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[hidelinks,bookmarksdepth=2]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle={\papertitle},pdfauthor={Leoveanu-Condrei Claudiu},
+  pdfsubject={Gap amplification for local Hamiltonians: \topic},
+  pdfdisplaydoctitle=true
+}
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+\fi
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\bibliofont}{\footnotesize\raggedright}
+\urlstyle{tt}
+\raggedbottom
+\textwidth=36pc
+\textheight=57pc
+\calclayout
+\setlength{\emergencystretch}{1.6em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\proofref}[1]{\unskip\enspace{\normalfont\small\hyperref[#1]{\mbox{(Proof, p.~\pageref*{#1}.)}}}}
+\newcommand{\proofguide}[1]{\proofref{#1}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ind}[1]{\mathbf 1_{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+
+\definecolor{ink}{HTML}{182D40}
+\definecolor{sea}{HTML}{006660}
+\definecolor{rust}{HTML}{9A401B}
+\definecolor{slate}{HTML}{42586A}
+\colorlet{leftface}{sea}
+\colorlet{rightface}{rust}
+\newcommand{\platehead}[2]{%
+  \clearpage\pdfbookmark[2]{#2}{#1}
+  \noindent{\sffamily\bfseries\small\color{sea}PROOF MAP\hfill\romanid\enspace/\enspace\MakeUppercase{\topic}}\par
+  \vspace{4pt}\noindent{\Large\bfseries\color{ink}#2}\par\medskip}
+\newcommand{\applink}[1]{\hyperref[#1]{\textsf{\bfseries\ref*{#1}}\,\textsf{p.\,\pageref*{#1}}}}
+\newenvironment{mapindex}{\par\medskip\noindent
+  \begin{minipage}{\linewidth}\small\sffamily
+  \color{ink}\renewcommand{\arraystretch}{1.13}
+  \begin{tabular*}{\linewidth}{@{}p{.115\linewidth}@{\extracolsep{\fill}}lp{.115\linewidth}l@{}}
+  \toprule
+  \multicolumn{4}{@{}l}{\textbf{Technical appendices}}\\[2pt]}
+  {\bottomrule\end{tabular*}\end{minipage}}
+\tikzset{
+  route/.style={-{Stealth[length=2.2mm]},line width=.85pt,draw=ink!75},
+  note/.style={font=\small\sffamily,align=center,text=ink},
+  labeltext/.style={font=\small\sffamily\bfseries,text=ink,align=center},
+  branch/.style={draw=sea!45,fill=sea!4,inner sep=5pt,align=center,
+    text width=6.55cm,font=\small,text=ink},
+  wide/.style={branch,text width=14.05cm},
+  charge/.style={draw=rust!55,fill=rust!4}
+}

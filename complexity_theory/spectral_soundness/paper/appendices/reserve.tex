@@ -1,0 +1,135 @@
+\section{One reserve for every surviving check}\label{app:reserve}
+
+\begin{proof}[Proof of Lemma~\ref{lem:reserve}]
+Take $A=\sum_r w_rP_r$ with $w_r\ge 0$, $\sum_r w_r=1$ and each $P_r$ an
+orthogonal reject projector extended by identity. Fix a coloring $\gamma(r)\in[\chi]$
+of the occurrences with disjoint supports within each color, an integer $s\ge 1$
+and $t=1+\chi s$. Before comparing a check with its full repeated test, we sum
+out the other probes: they need not commute with that test.
+
+\emph{Regrouping the ports.}
+At each site unpack the basis symbol into its $t$ one-block symbols, in the same
+order at every site. Reading the array by copy rather than by site permutes the
+basis. Write $X^{(j)}$ for $X$ on copy $j$ and the identity elsewhere. In these
+coordinates the physical reject on the original ordered ports of $r$ is
+\[
+  P_r^{[t]}=\id-\prod_{j=1}^t(\id-P_r^{(j)}),
+  \qquad K=\sum_r w_rP_r^{[t]}.
+\]
+Indeed, restriction to the ordered ports commutes with unpacking. Between two
+basis arrays the local all-pass entry is the product over copies of the local pass
+entries. Extension by identity requires equality at every unused site, equivalently
+equality there in each copy. Distributing these indicators into the product extends
+each pass separately. Since the local identity extends to the global identity, the
+extended pass is $\id-P_r$. This includes a single port (a loop) and no ports
+(a scalar). The pass factors commute, so their product and its complement are
+orthogonal projections.
+
+Write the given state in this basis as a unit vector $\Psi$, retaining any reference
+and leaving it untouched throughout. For a mixed state with spectral decomposition
+$\sum_a \lambda_a\ket{v_a}\bra{v_a}$ take
+$\Psi=\sum_a\sqrt{\lambda_a}\ket{v_a}\ket{a}$; orthogonality of the reference
+labels gives the original expectations. Thus
+\[
+  p=\sum_r w_r p_r,\qquad p_r=\norm{P_r^{[t]}\Psi}^2.
+\]
+
+\emph{What the probes record.}
+Assign the labels $\{\star\}\sqcup([\chi]\times[s])$ bijectively to $[t]$ by
+$\sigma$. Leave $b=\sigma(\star)$ untouched. Test $r$ on its color's $s$ copies,
+deleting it if any probe rejects. The probe and deletion projectors are
+\[
+  X_{r,\ell}=P_r^{(\sigma(\gamma(r),\ell))},\qquad
+  E_r=\id-\prod_{\ell=1}^s(\id-X_{r,\ell}).
+\]
+The $X_{r,\ell}$ commute. Distinct probes on one copy have the same color, hence
+disjoint supports; grouping sites by the two supports and their complement puts
+the matrices on separate factors. Probes on different copies already act on separate
+factors. Thus the $E_r$ are commuting projections too, and every reserve operator
+commutes with both families.
+
+For a fine record $L$ of failed pairs $(r,\ell)$ and a coarse record $\D$ of
+deleted occurrences, the exact joint projections are
+\[
+  \Phi_L = \prod_{(r,\ell)\in L} X_{r,\ell}
+  \prod_{(r,\ell)\notin L}(\id-X_{r,\ell}),\qquad
+  \Gamma_{\D} = \prod_{r\in\D} E_r \prod_{r\notin\D}(\id-E_r).
+\]
+Both products are self-adjoint and idempotent by commutation. A disagreeing bit
+makes distinct records orthogonal. Summing over each bit replaces its factor by
+$\id$, so each family sums to $\id$, with empty products also equal to $\id$.
+
+Let $\D(L)=\{r:(r,\ell)\in L\text{ for some }\ell\}$. Since
+$X_{r,\ell}\Phi_L=\ind{(r,\ell)\in L}\Phi_L$, we have
+$E_r\Phi_L=\ind{r\in\D(L)}\Phi_L$. Multiplying the fine resolution by
+$\Gamma_{\D}$ therefore gives $\Gamma_{\D}=\sum_{L:\D(L)=\D}\Phi_L$.
+
+For this placement write $Y_{\D}=\Gamma_{\D}\Psi$ and $\pi_{\D}=\norm{Y_{\D}}^2$.
+Every reserve observable $Z^{(b)}$ commutes with the mutually orthogonal $\Phi_L$,
+so the cross terms vanish:
+\[
+  \langle Y_{\D},Z^{(b)}Y_{\D}\rangle
+  =\sum_{L:\D(L)=\D}\langle\Phi_L\Psi,Z^{(b)}\Phi_L\Psi\rangle.
+\]
+Taking $Z=\id$ gives the same equality for masses. Thus measuring the probes
+individually and forgetting all but $\D$ gives the same conditional reserve
+state for $\pi_{\D}>0$, though the measured registers may differ.
+
+\emph{Ignoring the other results.}
+Summing $\Gamma_{\D}$ over records containing $r$ gives $E_r$ and over the
+others gives $\id-E_r$. By orthogonality and commutation with the reserve test,
+\begin{align*}
+  \sum_{\D:\,r\in\D}\pi_{\D}
+    &=\norm{E_r\Psi}^2\le p_r,\\
+  \sum_{\D:\,r\notin\D}\norm{P_r^{(b)}Y_{\D}}^2
+    &=\norm{(\id-E_r)P_r^{(b)}\Psi}^2.
+\end{align*}
+Every factor of $\id-E_r$ occurs in $\id-P_r^{[t]}$, so $E_rP_r^{[t]}=E_r$,
+giving the inequality. The second identity uses one reserve test at a time,
+not a joint measurement of the surviving checks.
+
+\emph{The sole-failure events.}
+Now choose $\sigma$ uniformly by permuting one fixed assignment, using the
+same permutation for all colors. Fix $r$ and put
+$T=\{\star\}\cup(\{\gamma(r)\}\times[s])$. For $a\in T$ let
+\[
+  W_a(\sigma)=P_r^{(\sigma(a))}
+    \prod_{a'\in T\setminus\{a\}}(\id-P_r^{(\sigma(a'))}).
+\]
+This selects a sole failure at $\sigma(a)$ within $\sigma(T)$, without restricting
+any other copy outside $\sigma(T)$. For $a'\ne a$, $W_{a'}$ requires a pass at
+$\sigma(a)$, so $W_a W_{a'}=0$. Also $W_a P_r^{[t]}=W_a$. Thus $\sum_{a\in T}W_a$
+is a projection dominated by $P_r^{[t]}$, giving
+$\sum_{a\in T}\norm{W_a(\sigma)\Psi}^2\le p_r$.
+
+For $a\ne\star$, precomposing $\sigma$ with the transposition of $\star$ and $a$
+preserves the uniform law and the set $\sigma(T)$, and turns $W_\star$ into $W_a$.
+The state stays fixed. Since $W_\star=(\id-E_r)P_r^{(b)}$ and $|T|=s+1$,
+the second marginal gives
+\[
+  (s+1)\E_\sigma\sum_{\D:\,r\notin\D}\norm{P_r^{(b)}Y_{\D}}^2
+  =\E_\sigma\sum_{a\in T}\norm{W_a(\sigma)\Psi}^2\le p_r.
+\]
+
+\emph{One positive branch.}
+With $\delta=\sum_{r\in\D}w_r$ on each record, interchange the finite sums and
+apply the two marginal bounds at the original weights:
+\[
+  \E_\sigma\sum_{\D}\left(
+     \pi_{\D}\delta+s\sum_{r\notin\D}w_r\norm{P_r^{(b)}Y_{\D}}^2
+  \right)
+  \le \sum_r w_r\left(p_r+\frac{s}{s+1}p_r\right)\le 2p .
+\]
+For each placement $\sum_{\D}\pi_{\D}=1$, and zero mass means $Y_{\D}=0$.
+Thus for some placement and record with $\pi_{\D}>0$ the quantity in parentheses
+is at most $2p\pi_{\D}$; strict excess on every positive branch contradicts the average.
+
+Form the unit vector $\psi$ from $Y_{\D}/\sqrt{\pi_{\D}}$ by grouping all copies
+except $b$ with the old reference. At each fixed reference word $P_r^{(b)}$ acts
+as $P_r$ on the reserve. Dividing the joint bound by the positive
+branch mass $\pi_{\D}$ gives
+\[
+  \delta+s\eps\le 2p,\qquad
+  \eps=\sum_{r\notin\D}w_r\norm{P_r\psi}^2 .\qedhere
+\]
+\end{proof}

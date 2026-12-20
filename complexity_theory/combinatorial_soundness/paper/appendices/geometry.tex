@@ -1,0 +1,161 @@
+\section{Geometry and sampling}\label{app:geometry}
+
+\subsection{The opening example}\label{app:angle}
+Choose phases and an orthonormal basis so that the two kernel lines are spanned
+by $(1,0)$ and $(\cos\theta,\sin\theta)$. The average of the two rank-one
+projectors onto their orthogonal complements has trace one and determinant
+$\sin^2\theta/4$. Its smaller eigenvalue is
+$(1-\cos\theta)/2=\sin^2(\theta/2)$. The unit vector on the bisector has
+this expectation, since its squared distance to either line is
+$\sin^2(\theta/2)$. For $\theta>0$ the two kernels intersect only at zero.
+Taking a unit vector on either line violates exactly one check, so the minimum
+violated weight is $1/2$. For $\theta=0$ it is zero.
+
+\subsection{A uniform bound on the square}\label{app:fourier}
+
+On $G=(\Z/m\Z)^2$, $m\ge1$, let $A$ denote the average of the eight
+moves in \S\ref{sec:host}, acting on functions by precomposition. The inverse
+of each move is on the list with the same multiplicity, so $A$ is self-adjoint.
+We use counting measure and follow the weighted Fourier method
+of~\cite[\S8]{hlw}.
+
+\begin{lemma}[Affine square]\label{lem:fourier}
+For real $f$ of sum zero on $G$,
+\[
+                 \langle f,Af\rangle\le\frac{15}{16}\norm f_2^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $\omega=\exp(2\pi\mathrm i/m)$ and
+$\widehat f(z)=\sum_{v\in G}\omega^{-z\cdot v}f(v)$.
+Summing the two geometric series in
+$\sum_z\omega^{z\cdot(u-v)}$ gives $m^2$ for $u=v$ and zero otherwise.
+Thus $m^2\langle f,g\rangle=\sum_z\overline{\widehat f(z)}\widehat g(z)$.
+For real $f$, a move and its inverse contribute equally to the quadratic
+form. It suffices to add the four forward correlations and divide by four.
+
+Write $X_j(u,v)=(u+2v+j,v)$ and $Y_j(u,v)=(u,v+2u+j)$ for $j=0,1$.
+Changing variables in the horizontal pair gives
+\[
+  \widehat{f\circ X_j}(x,y)=\omega^{jx}\widehat f(x,y-2x)
+  \qquad (j=0,1).
+\]
+For the vertical pair interchange the roles of the coordinates. The two
+terms of a pair travel along the same edge of the frequency graph. Their
+phases add before we take absolute values.
+
+For a residue $x$ let $r(x)$ be its distance from zero modulo $m$, and put
+$c(x)=\cos(\pi r(x)/m)$. Then $c(x)\ge0$ and $|1+\omega^x|=2c(x)$.
+For a frequency edge joining radii $a,b$ of the changing coordinate, use
+\[
+ B(a,b)=
+ \begin{cases}
+ 4/5 & a<b,\\
+ 1 & a=b,\\
+ 5/4 & a>b .
+ \end{cases}
+ \qquad
+ 2uv\le B(a,b)u^2+B(b,a)v^2 .
+\]
+The inequality follows by completing a square since the weights are reciprocal.
+The smaller radius pays less when an edge goes outwards. Put
+\[
+ W(x,y)=B(r(x),r(x-2y))+B(r(x),r(x+2y)).
+\]
+
+For the horizontal pair write $u_{x,y}=|\widehat f(x,y)|$. Taking real
+parts and bounding by moduli gives
+\begin{align*}
+ m^2\langle f,f\circ X_0+f\circ X_1\rangle
+ &=\Re\sum_{x,y}\overline{\widehat f(x,y)}
+        (1+\omega^x)\widehat f(x,y-2x)\\
+ &\le\sum_{x,y} 2c(x)u_{x,y}u_{x,y-2x}\\
+ &\le\sum_{x,y} c(x)W(y,x)u_{x,y}^2 .
+\end{align*}
+For the last line use the weighted inequality with radii $r(y)$ and
+$r(y-2x)$. The first square contributes $B(r(y),r(y-2x))$. Reindexing
+$y-2x$ as $y$ in the second square leaves $c(x)$ unchanged and gives
+$B(r(y),r(y+2x))$. Adding the vertical pair gives
+\begin{equation}\label{eq:fourier}
+  4m^2\langle f,Af\rangle
+  \le \sum_{x,y} |\widehat f(x,y)|^2
+       \bigl(c(x)W(y,x)+c(y)W(x,y)\bigr).
+\end{equation}
+
+We bound the parenthesis by $73/20$ away from $(0,0)$. Write $a=r(x)$,
+$b=r(y)$. Changing either sign does not change $W$, so we may compute
+with the nonnegative representatives $a,b$.
+
+\emph{Inside the diamond $2(a+b)<m$.}
+If $b>0$, then both $a+2b$ and $m-a-2b$ exceed $a$; the plus neighbor is
+strictly farther out, even when the representative crosses $m/2$.
+If $a<b$, both $2b-a$ and $m-2b+a$ exceed $a$, so the minus neighbor
+also goes outwards. If $a=b>0$, the minus neighbor has the same radius.
+When $a>b$ we bound the minus weight by $5/4$. Finally if $b=0$ then
+$a>0$ and the sum of the two weights is $2$. Consequently
+\[
+ W(x,y)\le
+ \begin{cases}
+  8/5 & a<b,\\
+  9/5 & a=b,\\
+  41/20 & a>b .
+ \end{cases}
+\]
+Adding the bound with $a,b$ interchanged gives at most $73/20$, and the
+cosines can only decrease this sum.
+
+\emph{Outside, including the boundary.}
+The two angles are in $[0,\pi/2]$ and sum to at least $\pi/2$.
+Hence $c(x)+c(y)\le\cos(\pi a/m)+\sin(\pi a/m)\le\sqrt2\le17/12$.
+Since each $W$ is at most $5/2$, the parenthesis is at most
+$85/24\le73/20$.
+
+The zero coefficient vanishes. By Parseval, \eqref{eq:fourier} gives the
+bound $73/80\le15/16$. For $m=1$ the only mean-zero function is zero.
+\end{proof}
+
+\subsection{What survives vertex deletion}\label{app:deletion}
+
+\begin{lemma}[Deletion]\label{lem:deletion}
+On the host square let $B$ be a set of at most $24\eps V$ marked vertices,
+with $0\le\eps\le1/25344$. After deleting $B$ there is a component $U$
+larger than $V/2$, with $V-|U|\le792\eps V$.
+\end{lemma}
+
+\begin{proof}
+For $S$ of size at most $V/2$, apply Lemma~\ref{lem:fourier} to
+$\ind S-|S|/V$. Since constants are fixed by $A$, the number of labelled
+arcs leaving $S$ is
+\[
+ 8\langle \ind S,(\id-A)\ind S\rangle
+ \ \ge\ \frac{8}{16}|S|(1-|S|/V)\ \ge\ |S|/4 .
+\]
+A loop never crosses a cut. Apply the estimate to each remaining component
+of size at most $V/2$. Its outgoing arcs all enter $B$. Each vertex has
+eight incoming arcs, so these components together have at most $32|B|$
+vertices. Including $B$ accounts for at most $33|B|\le792\eps V<V$.
+Every vertex not yet counted lies in a component larger than $V/2$, and
+there can be only one such component.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:sampling}}\label{app:sampling}
+
+On the index square use the uniform probability measure. The operator
+$A$ has norm at most one by the triangle inequality for its eight
+permutations. The lazy operator $D=(\id+A)/2$ is therefore positive
+semidefinite. By Lemma~\ref{lem:fourier} its restriction to mean-zero
+functions has spectrum in $[0,31/32]$. Here the upper Rayleigh bound is
+enough precisely because of the stay labels.
+
+Averaging over the first letter of a word and then over its suffix gives
+$f_T=D^p\ind T$, by induction starting with the empty word. The averaging
+preserves the mean $\delta$. Thus
+\[
+ \var(f_T)=\norm{D^p(\ind T-\delta)}_2^2
+       \le (31/32)^{2p}\delta(1-\delta).
+\]
+Each index in $I$ has $f_T(r)>1/4$, so
+$|f_T(r)-\delta|\ge1/8$ when $\delta\le1/8$. Summing the squared
+deviations over these indices alone gives
+$|I|/(64N)\le\var(f_T)$.\qed

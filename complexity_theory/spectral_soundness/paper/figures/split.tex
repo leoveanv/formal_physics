@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1.44cm,y=1cm,every node/.style={font=\small}]
+  \draw[very thick,ink] (0,0)--(6,0);
+  \foreach \x in {0,...,6}{
+    \filldraw[fill=white,draw=ink,thick] (\x,0) circle (2.5pt);
+    \node[below=2pt] at (\x,0) {$X_{\x}$};}
+  \foreach \i in {2,3,4}{
+    \draw[sea,very thick] (\i,0) circle (5pt);
+    \draw[-{Stealth},sea] (\i,.55)--(\i,.22);}
+  \node[above,text=sea] at (3,.55) {possible splits};
+  \draw[thick,rust] (0,-.55)--(0,-.72)--(6,-.72)--(6,-.55);
+  \node[below] at (3,-.74) {one endpoint test $B(X_0,X_6)$};
+\end{tikzpicture}

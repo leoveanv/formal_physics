@@ -1,0 +1,250 @@
+\section{Complexity of the compact description}\label{app:cost}
+
+A binary wire bound can hide exponentially many idle qubits. In the other direction,
+a single count on the output tape can stand for a long list of scalar zeros. In
+proving Proposition~\ref{prop:cost} we measure the instance by $L$, the length of
+the \emph{original explicit list}, including its header. Fix $k,\Delta,G$ throughout.
+Only the numerical step needs the input entry algorithm.
+
+\subsection{From the input tape to the list of weights}
+
+Code a natural number $z$ by the binary expansion of $z+1$, high bit first, preceded
+by as many zeros as there are bits after its leading one. Counting the zeros determines
+how many bits to read after that one. Use this code for $n,M$ and then, for each of the
+$M$ occurrences, for its arity, the wire names in port order and its word length.
+Append the word itself literally. In particular $M$, the total number of ports and
+the sum of word lengths are each at most $L$.
+
+\begin{lemma}\label{cost:tables}
+A single polynomial-time emitter depending only on $k$ produces the compact tables
+below. From these tables one can recover the ordered supports and exact rational
+weights of the output, and in the active case the ordered input ports, colors and
+slot counts, in polynomial bit time in $L$.
+\end{lemma}
+
+\begin{proof}
+In the first pass, insert each new name in a sorted dictionary and count the
+positive-arity occurrences, say $M_+$. Start a flag at zero and set it permanently
+to one on seeing a scalar one. The dictionary now contains the $a_0$ distinct names
+in increasing order. Write a header and two tables using the same integer code.
+Prefix each table by its row count and each table row by its number of fields:
+\begin{itemize}
+\item the header: tag, $n,M$, flag. The tag is $1$ if the flag is set, otherwise
+$0$ if $a_0=0$ and $2$ if $a_0>0$;
+\item $a_0$ singleton rows giving the dictionary;
+\item $M_+$ rows obtained by rewinding to the first occurrence and skipping scalars.
+For arity $l>0$ write $l$, the $l$ zero-based dictionary ranks in port order and
+the integer with binary expansion $1$ followed by the word.
+\end{itemize}
+Both tables are written for every tag. The sentinel preserves leading zeros and
+even the empty word. All insertions and rank lookups can use linear scans and shifts:
+there are $O(L^2)$ record visits, with $O(L+1)$ bits per record, including the
+packed word. Counting, moving and writing these bits takes polynomial time. Bounds
+on counts and lengths by $L$ and on arities by $k$ can be enforced before loops;
+no loop runs to $n$.
+
+The scalar words here are bits. If instead an entry algorithm is supplied for
+empty supports too, the sole entry $z$ satisfies $z^2=z$. An approximation within
+$1/4$ has real part above $1/2$ exactly for $z=1$. For real part $u_1/u_2$ with
+$u_2>0$, require $u_1\ge0$ and $2|u_1|>u_2$; this optional conversion costs one
+constant-precision read and linear bit work per answer. Tags $1,0$ give respectively
+$\id,0$ on one qubit, each as a single check of weight one.
+
+For tag $2$, replace ranks by dictionary entries, strip the sentinel and append
+$M-M_+$ scalar zeros. This is a stable permutation of the input: the flag excludes
+any other omitted word. Thus the restored tape has length $L$ and the same $H$,
+including its denominator. One can check bounds, port distinctness and overlap by
+pairwise comparisons and rerun the emitter to compare the entire stream. This
+requires no test of membership in the promised literal language. Cache the dense
+port lists. In restored order give each occurrence the least color in $1,\ldots,g$
+not used by an earlier intersecting occurrence. Comparing all pairs of lists costs
+$O(gk^2M^2)$ port comparisons even if repeated for every color. At most $\Delta$
+colors are excluded; empty lists exclude none.
+
+Try $m=2,3,\ldots$ until $m^2\ge a_0$. Since $1\le a_0$ we have $m\le2\sqrt{a_0}$
+and $N=m^2\le4a_0\le4\min(n,L)$. Use row-major order on the square, placing rank
+$x$ at quotient and remainder by $m$. Form $T=dP$. For each source count both signs of each
+unit translation and unit shear modulo $m$, retaining coincidences and fixed points.
+For each target other than the source add one if both occur in a common port list,
+regardless of multiplicity. There are at most $(k-1)g$ such neighbors since all
+occurrences using a given wire meet one another. Add enough loops for row sum $d$.
+This takes $O(N^2(1+kM))$ visits and gives a symmetric matrix.
+
+Start with $U_0=\id$, $V_0=0$ and compute
+\[
+ U_{i+1}=U_iT,\qquad V_{i+1}=dV_i+U_{i+1}\quad(0\le i<G),\qquad
+ C=V_G,\quad E=C^2.
+\]
+Indeed $U_i=T^i$ and $V_i=\sum_{l=1}^i d^{i-l}T^l$, so $C=FQ$ and $E=F^2Q^2$.
+Three nested counters per product accumulate each dot product from zero, at cost
+$O((G+1)N^3)$ integer operations. Nonnegativity bounds partial sums by final row
+sums, $d^i$, $i\,d^i$ and $F^2$ respectively. Each row and column of $C$ sums to $F$.
+
+Use denominator $2NJF^2$. For each $w$ list $(w,0)$ for symmetry, then
+$(w,1),\ldots,(w,g)$ for the colors, writing numerator $F^2$ each time. Then scan
+pairs $(w,w')$ in lexicographic order with a separate pair tag, retaining
+$w\le w'$ with $E_{ww'}>0$ and writing
+$(2-\ind{w=w'})J E_{ww'}$. Use the distinct endpoints in increasing order, so a
+loop has one port. Symmetry and row sums give $NJF^2$ units in each family.
+These are precisely the weights in Section~\ref{sec:block}; repetition changes
+neither order nor weight. Each row of $E$ has at most $F^2$ positive cells. Hence
+there are at most $N(J+F^2)$ checks and at most $J+F^2$ incident to a site, giving
+overlap at most $\chi-1$.
+
+For an explicit tape bound put $S=L+1$. There are $O(S^2)$ records of $O(S)$ bits,
+including unreduced weights, and $O(S^3)$ visits and arithmetic operations altogether.
+On work tapes a comparison or addition takes linear time in the word width;
+shift-and-add multiplication and long division take quadratic time. Even allowing
+$O(S^2)$ steps per record in a full sweep for each visit gives $O(S^7)$ steps,
+including counter updates, copying the list on changes and writing the result.
+\end{proof}
+
+\subsection{Selecting the exact entries}
+
+\begin{lemma}\label{cost:trees}
+Given the tables and a check index, one can write every entry of its local reject
+and reflection as an arithmetic tree in polynomial bit time in $L$. The node count
+per tree and the bit lengths of rational constants are bounded in terms of
+$k,\Delta,G$ alone. Every other leaf names an entry of a positive-arity input projector.
+\end{lemma}
+
+\begin{proof}
+The scalar cases use only $0,1,-1$. Otherwise read the indexed weight record.
+Fix binary coordinates for $\F$. With $e=\log_2 F$, take the first monic irreducible
+of degree $e$ in binary order (bit $i$ is the coefficient of $X^i$). Trial division
+through degree $\floor{e/2}$ detects every factorization. Existence follows from the root count in
+Appendix~\ref{app:encoding}, applied at this same degree.
+Use bitwise addition modulo two and polynomial multiplication with remainder.
+The qubit symbols are masks $0,1$ and $z_\ell$ has mask $\ell-1$.
+
+Number digits from the least significant. Within role $\ell$ at $w$, slot $i$
+of source $x$ has offset $\sum_{y<x}C_{yw}+i$ for $0\le i<C_{xw}$. Add
+$(\ell-1)F$ for the role. A packet has $F$ base-$F$ payload digits in mask order
+and then its label. Concatenate packets in offset order, then blocks in copy order.
+This gives exactly $W=tRF(F+1)e$ bits per site. Enumerate both axes of the local
+matrix by site digits in port order; there are at most $D=2^{2W}$ words on either
+axis. All these coordinates use just prefix sums, quotient and remainder.
+
+For a symmetry check, collect the packets on the selected sites separately for each
+source and role. In each group require distinct labels and matching multisets of
+\emph{whole} packets on the two axes. Pairwise comparisons suffice. If any test fails
+the pass entry is zero; otherwise it is $1/\prod_b n_b!$, where $n_b$ are the group
+sizes, including zeros. Indeed there is exactly one matching permutation in each
+legal group. Subtract from the identity entry and store one signed rational leaf.
+The numerator magnitude and denominator are at most $(2RF)!$ by the multinomial
+formula, since at most $2RF$ packets occur.
+
+For a color at $w$, unequal label arrays give zero. In a common array a duplicate
+label within any source and role gives the identity reject. Otherwise scan the
+positive-arity rows in order. Retain those of the requested color with $C_{xw}>0$
+at the first port $x$: all other rows of this color are inactive. These first ports
+are distinct, so the column sum leaves at most $F$ rows. For each, scan all $F^2$
+seeds $(a,h)$ in lexicographic mask order. At every port find the first $G$ roles
+offering label $a+z_\ell h$ in that source block. If any port has fewer, the factor
+reject is zero.
+
+On activation, read position $h$ of each matching packet. On each axis and at each
+port try all $F^G$ polynomials of degree below $G$, evaluating at the chosen
+slopes. Exactly one matches: distinct polynomials agree at fewer than $G$ points,
+and the domain and range have equal size. Collect their coefficients of $X^{G-1}$
+in port order as $\beta$, and the omitted evaluations and all untouched payloads
+as $\xi$. This is a permutation: each top coefficient and the $G-1$ omitted values
+determine the lower coefficients by the same root bound. Write $\mathcal B$ for
+the qubit words of the row arity. With primes for the column, the factor reject
+entry is the complement of the embedded pass with identity on the other coordinates:
+\[
+ \ind{\xi=\xi'}\bigl(\ind{\beta=\beta'}-B_{\beta\beta'}\bigr),\qquad
+ B_{\beta\beta'}=\begin{cases}
+ \ind{\beta=\beta'}-h_i(\beta,\beta')&\beta,\beta'\in\mathcal B,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Here $i$ is the position in the retained list, even if several words are identical.
+
+Complement each factor to get a pass. Their product in scan order is the specified
+joint pass: distinct rows have disjoint sources, and at a fixed role the requested
+label and payload position determine the seed. Thus distinct activated factors use
+disjoint payload registers in the fixed sector. To write a product entry, start the
+empty product with a Kronecker delta and expand a first factor $B_1$ and tail $B_2$
+as $\sum_y B_1(x,y)B_2(y,x')$, enumerating all $D_Y=F^{RF^2}$ payload words $y$
+in role, slot and register coordinates. Complement the product to obtain the reject.
+
+Each complement adds three nodes: a delta, a negation and an addition. A factor
+pass thus takes at most $12$ nodes (one literal, three complements and the product
+with a delta). Even duplicating every subtree, a product of $l$ passes takes at
+most $n_l$ nodes, where $n_0=1$ and $n_{l+1}=1+D_Y(n_l+14)$: start the sum at zero
+and charge a multiplication and addition per summand. Only $l\le F^3$ occurs. A
+one-block reject therefore takes at most $n_*=n_{F^3}+3$ nodes. For repetition,
+subtract from the identity entry the product of the $t$ pass entries on the
+corresponding copies, starting at one. This takes at most $4+t(n_*+4)$ nodes.
+The reflection $(\id-P_r^{[t]})-P_r^{[t]}$ doubles that bound and adds five.
+This counts unary signs as well as binary operations. Each node may redo all scans
+of the rows, sources and slots, using Lemma~\ref{cost:tables}; all other loops have
+fixed bounds. Writing the node tags and addresses for all $D^2$ possible cells
+therefore takes polynomial bit time.
+\end{proof}
+
+\subsection{Precision, arithmetic and endpoints}\label{proof:cost}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cost}]
+Let $b'\ge0$ be the requested number of bits. For each tree put a budget $2$ on
+an input leaf, $|a|$ on a rational $a/b$ with $b\ge1$, preserve budgets at a sign
+or conjugation, add them at sums and use $2B_1B_2$ at products. If original entries
+are read within $\tau\le1$, their approximations have modulus at most two since
+orthogonal projections are contractions. Inductively a budget $B$ bounds the exact
+and approximate moduli, and $B\tau$ bounds the error: at a product use
+$\tilde x\tilde y-xy=(\tilde x-x)\tilde y+x(\tilde y-y)$.
+To bound both kinds of tree by one constant $B_*$, start at $\max(2,(2RF)!)$
+and iterate $B\mapsto2B^2$ once per node allowed by Lemma~\ref{cost:trees}.
+With $D=2^{2W}$ as above, use precision
+\[
+ r_0=b'+\ceil{\log_2(DB_*)}=b'+O_{k,\Delta,G}(1),\qquad \tau=2^{-r_0}.
+\]
+The Frobenius norm of either error matrix is at most $DB_*\tau$, so its operator
+norm is at most $2^{-b'}$. This applies to the full local matrices on all sectors;
+tensoring with an identity and permuting ports preserve the bound. The exact
+weighted average of the approximate rejects therefore approximates $K$ to the same
+accuracy, without forming a global matrix. Scalar exits require no reads.
+
+For each input leaf, scan to its occurrence and copy the original word $s_0$.
+Write the arity $l$ in terminated unary ($1^l0$), the row and column bit strings
+in port order, then $r_0$ and $|s_0|$ in terminated unary and $s_0$ literally.
+The query has $3l+r_0+2|s_0|+3=O(L+b'+1)$ bits. Pay the promised reader's full
+polynomial clock $T_0$ on this length for each leaf. Its answer has two signs and four
+magnitudes (numerator and positive denominator for real part, then imaginary part).
+Read each terminated unary bit length and reverse the indicated low-bit-first
+payload. A tape reader writes at most $T_0$ bits. For a clocked bit-RAM reader
+each step, including halt, pays at least the combined lengths of the registers,
+input, output so far and list of addresses of nonzero memory bits. Thus even a
+tape simulation takes $O((T_0+1)^3)$ steps: at most $T_0$
+instructions, each allowing a sweep with a binary address comparison per record,
+a copy of the updated configuration and a clock update. Each query,
+including a repeated one, incurs the full cost of reading the query
+tape and copying the answer.
+
+Evaluate the trees from the leaves up in rational pairs. If two operands have
+numerator magnitudes and denominators bounded by $2^a,2^b$, component addition by
+cross multiplication needs exponent $a+b+1$, multiplication $a+b$. A complex
+product uses four real products and two signed sums, so exponent $2(a+b)+1$
+suffices even before cancellation. An exponent $a$ allows $a+1$ magnitude bits.
+Reduce by Euclid and two exact divisions, also for zero numerators: if a nonzero
+remainder $r$ follows divisor $v$, then $v\bmod r<v/2$ (split at $r=v/2$).
+Thus only linearly many long divisions in the bit width are needed. The fixed node
+bound keeps every width linear in one plus the largest answer width. Postorder
+stack operations, sign changes, copying and framing the dense answers all take
+polynomial time in $L+b'+1$, even with sequential searches for every operand.
+There are $O(L)$ output checks at fixed parameters.
+
+Finally $c=1/H_0$ with $H_0=\max(2/\delta_0,2(A_0+1))$ a fixed positive integer.
+For $b=u_0/v_0$ with $u_0\ge0$, $v_0>0$, write the endpoint as
+$c\min(Gb,1)=\min(Gu_0,v_0)/(H_0v_0)$. Two multiplications and one comparison
+suffice. The two words require at most the input fraction's bit
+length plus a fixed additive constant, and copying them costs linear time. This
+applies in particular to $G=2^{j_*}$ in Corollary~\ref{cor:double}.
+\end{proof}
+
+\Needspace{5\baselineskip}
+The bit-time argument above combines the scans and arithmetic on work tapes. The
+formal machine traces concern the emitter, the assumed reader interface and the
+individual integer operations; the other bounds are for the separate construction
+and evaluation schedules.

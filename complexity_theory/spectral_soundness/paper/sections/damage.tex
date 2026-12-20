@@ -1,0 +1,97 @@
+\subsection{Deletion and split variance}\label{sec:damage}
+
+A deletion should be measured from the perspective of a source: how
+likely is it that two of its packets can no longer be compared?
+Mark a site if any of its $J$ vertex checks was deleted. A pair is
+damaged if its pair check was deleted or either endpoint was marked.
+Deleting a pair alone does not mark its endpoints. Write $B(w,w')$ for
+the damage indicator. Define
+\[
+  f(x)=\sum_{w,w'}\mu_x(w)\mu_x(w')B(w,w'),\qquad
+  q=\frac1N\sum_x f(x).
+\]
+Averaging over the source gives ordered endpoint law $(Q^2)(w,w')/N$.
+The deleted pair checks therefore contribute at most $2\delta$. Each
+marked site costs at least $1/(2NJ)$, and each endpoint is uniform.
+A union bound gives
+\[
+ q\le (2+4J)\delta=C_0\delta .
+\]
+This controls the mean damage. A fixed threshold on $f(x)$ would give
+only $O(\delta)$ exceptional sources by Markov's inequality. We need
+$O(\delta/G)$. The gain comes from averaging the position of the source
+along a path between the endpoints.
+
+\begin{lemma}[Split variance]\label{lem:walk}
+On mean-zero functions $P$ has operator norm at most
+$\rho=1-10^{-4}/d$. For any endpoint indicator $B$, the two-arm
+average satisfies, in the uniform measure on sources,
+\[
+       \Var f\le C_v q/G,\qquad
+       C_v=2(1+\rho)/(1-\rho)=40000d-2 .
+\]
+\proofguide{app:walk}
+\end{lemma}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/split}
+\caption{For $G=4$ and total length six, the arm lengths can be $(2,4)$,
+$(3,3)$ or $(4,2)$. Conditional on this length the stationary path has
+the same law in each case. The endpoint event is fixed while the location
+at which a mean-zero function is read varies. The drawing shows times,
+not necessarily distinct vertices.}
+\label{fig:split}
+\end{figure}
+
+\Needspace{7\baselineskip}
+Reverse the first arm of the walk (Figure~\ref{fig:split}). By reversibility, conditional on total
+length $m'$, the joined walk is a stationary path with a uniformly chosen
+split among the $b_{m'}$ allowed positions. For a mean-zero function $h$,
+pairing $h$ with $f$ thus amounts to averaging $h$ over the split positions
+and multiplying by the fixed endpoint indicator. Correlations at distance
+$j$ are bounded by $\rho^j\norm h_2^2$, so the second moment of this
+average is at most
+\[
+       \frac{1+\rho}{1-\rho}\,\frac{\norm h_2^2}{b_{m'}}.
+\]
+The probability of this length is $b_{m'}/G^2$. The multiplicities cancel,
+leaving fewer than $2G$ lengths. Cauchy--Schwarz contributes
+$\E B^2=q$ to the squared pairing. Taking $h=f-q$ yields the variance
+bound. The contraction of $P$ itself follows from the affine-square
+Fourier estimate and comparison of the moves in Appendix~\ref{app:walk}.
+
+\subsection{Meeting sites for surviving rows}\label{sec:meeting}
+
+Call $x$ heavy if $f(x)>\eta=1/(4kd)$, and light otherwise. An all-light
+row is a nonempty row whose sources are all light. On the
+support of $\mu_x$ remove marked sites and connect two remaining sites
+if their pair is undamaged. Such a pair has a check: its $Q^2$ entry
+contains the positive contribution through $x$.
+For a light wire take a connected component $M_x$ of largest
+$\mu_x$-mass.
+
+\begin{lemma}[Meeting]\label{lem:meeting}
+If $\delta\le\delta_0=\eta/(2C_0)$, the fraction of heavy sources is at
+most $4C_vq/(\eta^2 G)$. For every light $x$, a component $M_x$ exists
+and has mass at least $1-f(x)$. For every retained row $i$ with only
+light wires there is a site $w_i$ in all their chosen components,
+with all vertex checks present.
+\proofguide{app:damage}
+\end{lemma}
+
+Indeed $q\le\eta/2$, so every heavy source is at distance at least
+$\eta/2$ from the mean. The variance bound gives the stated fraction.
+For a light source, an undamaged pair lies in a single component.
+Hence $1-f(x)$ is at most the sum of squared component masses, itself
+at most the largest mass.
+
+Fix one wire $y$ of an all-light row. Every wire of the row can step
+to $y$ (including $y$ itself) with probability at least $1/d$. Thus all
+its endpoint laws dominate the same submeasure
+\[
+       \frac{1}{dG}\sum_{j=1}^{G-1} P^j(y,\cdot).
+\]
+Its mass $(G-1)/(dG)$ exceeds $k\eta$, the most that the component
+complements can remove. A common site $w_i$ remains. It depends only
+on the deletion, before any choice of seed or measurement of the state.

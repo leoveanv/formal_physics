@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+type: software
+title: "SpectralSoundness: A Lean 4 Packet-Walk Proof of Spectral Amplification for Local Hamiltonians"
+message: >-
+  Cite this software for the formal proof. For the mathematical argument,
+  cite the accompanying article Locality-Preserving Quantum Gap Amplification with Spectral Soundness.
+authors:
+  - family-names: "Leoveanu-Condrei"
+    given-names: "Claudiu"
+version: "0.1.0"
+license: GPL-3.0-only
+repository-code: "https://github.com/leoveanv/formal_physics"
+keywords:
+  - quantum-complexity
+  - local-hamiltonians
+  - gap-amplification
+  - lean4
+  - formal-verification
+abstract: >-
+  A deterministic one-step reduction on explicit uniform lists of bounded-overlap
+  qubit projectors. For a fixed dyadic gain parameter it preserves zero energy
+  and gives a capped lower bound on the absolute minimum energy of a normalized
+  ensemble of checks acting on at most two sites. The library verifies the compact
+  producer and provides separate local construction and precision bounds.

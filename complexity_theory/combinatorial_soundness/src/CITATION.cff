@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+type: software
+title: "CombinatorialSoundness: A Lean 4 Swap-Sampler Proof of Combinatorial Gap Amplification for Local Hamiltonians"
+message: >-
+  Cite this software for the formal proof. For the mathematical argument,
+  cite the accompanying article Locality-Preserving Quantum Gap Amplification with Combinatorial Soundness.
+authors:
+  - family-names: "Leoveanu-Condrei"
+    given-names: "Claudiu"
+date-released: "2026-12-10"
+version: "0.1.0"
+license: GPL-3.0-only
+repository-code: "https://github.com/leoveanv/formal_physics"
+keywords:
+  - quantum-complexity
+  - local-hamiltonians
+  - combinatorial-soundness
+  - gap-amplification
+  - lean4
+  - formal-verification
+abstract: >-
+  CombinatorialSoundness is a self-contained, unconditional Lean 4 formalization of a
+  direct swap-sampler construction proving combinatorial gap amplification for
+  local Hamiltonians. The same reduction preserves zero energy and amplifies
+  both the ground energy per term and the minimum input violated weight into
+  output violated weight. The proof includes an internal 2D Fourier bound for
+  the degree-8 affine-square expander and uses only Lean's standard foundational
+  axioms (propext, Classical.choice, Quot.sound). The quantitative
+  combinatorial gap-amplification target guarantee was formulated by Bafna,
+  Nguyen, and Zhang (arXiv:2610.04952); the swap-sampler proof construction in
+  this repository is independent of their fault-tolerant protocol route and
+  does not claim spectral soundness.
+references:
+  - type: unpublished
+    title: "Gap Amplification for Local Hamiltonians with Combinatorial Soundness"
+    authors:
+      - family-names: "Bafna"
+        given-names: "Mitali"
+      - family-names: "Nguyen"
+        given-names: "Quynh T."
+      - family-names: "Zhang"
+        given-names: "Tina"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2610.04952"
+    url: "https://arxiv.org/abs/2610.04952"
+    notes: "Formulates the quantitative combinatorial gap-amplification target guarantee."

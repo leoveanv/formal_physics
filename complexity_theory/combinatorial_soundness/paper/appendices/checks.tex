@@ -1,0 +1,135 @@
+\section{The local checks}\label{app:checks}
+
+Throughout Appendices~\ref{app:checks}--\ref{app:soundness} we are in the
+main case of Definition~\ref{def:host}, except when assembling the theorem.
+Remove zero scalars and reindex the active qubits in increasing order.
+Write $h_i$ for the extensions to the active register, $\loc i$ for the
+local matrices, and $S_i$ for their ordered operand lists. The $J$ remaining
+occurrences keep their relative order, including repetitions. The sum on this
+register is $\Hact$; its relation to $\Hin$ is proved in \S\ref{app:exceptions}.
+
+\subsection{Basis and controls}\label{app:basis}
+
+Let $[r]=\{0,\ldots,r-1\}$. A slot position is a pair in $[V]\times[b]$.
+For a configuration $x$ write $h_x(v,j)$ for its address at $(v,j)$ and
+$y_x(v,j,w)$ for the $d$-bit symbol in lane $w$. Set
+\[
+  \beta=\ceil{\log_2(bV)},\quad \iota=\ceil{\log_2 J},\quad
+  \sigma=\iota+k\ell .
+\]
+The computational basis at a site consists of $b$ slots of $\beta+d\ell$
+bits each and one selector of $\sigma$ bits. All bit strings, including
+addresses outside $[bV]$, occur in the basis. In a slot the address occupies
+the low bits. The lanes follow in label order. The selector has the term
+index in its low $\iota$ bits and then $k$ blocks of $\ell$ bits; a one
+means retain the corresponding lane. For $J=1$ the term index is always
+zero. These registers give
+\begin{equation}\label{eq:dimension}
+                    q=2^{\sigma+b(\beta+d\ell)} .
+\end{equation}
+
+The following elementary observation applies to arbitrary ordered ports.
+It will be used twice, once in each direction of the reduction.
+
+\begin{lemma}[Columns]\label{lem:column}
+Let $P$ act on a list $S$ of distinct tensor factors. Its extension by identity
+annihilates a vector $\phi$ precisely when for every fixed choice of the
+other basis coordinates the column $(\phi(z[S\gets y]))_y$ belongs to
+$\ker P$. If the operation is controlled by some of the other coordinates,
+use the corresponding block of $P$ for each such column.
+\end{lemma}
+
+\begin{proof}
+Order the factors as the list $S$ followed by its complement. For each
+complement string $c$ the output coordinate at $(u,c)$ is
+$\sum_y P_{u,y}\phi(y,c)$. Requiring every such coordinate to be zero
+gives the equivalence. A direct sum over controls merely changes which
+matrix is used at the fixed $c$.
+\end{proof}
+
+\subsection{Matrices and kernel conditions}\label{app:blocks}
+
+A permutation $D$ of basis strings acts by $\ket y\mapsto\ket{D(y)}$;
+thus the amplitude function after applying it is $\psi\circ D^{-1}$.
+We use the same letter for a permutation and its unitary. Each check
+below is tensored with identity outside its stated support.
+
+\subsubsection*{Rotation}
+Let $R_v$ rotate the slots at vertex $v$ by one, leaving its selector
+alone. The projector is
+\[
+          \id-\frac1b\sum_{j=0}^{b-1}R_v^j .
+\]
+The average is self-adjoint by pairing inverse powers, and idempotent
+since every power occurs $b$ times in its square before normalization.
+Its image is the invariant subspace: left multiplication by $R_v$ fixes
+the average, and the average fixes every invariant vector. The check
+therefore vanishes exactly on rotation-invariant vectors.
+
+\subsubsection*{Swaps}
+For each of the eight labels at $v$ let $v'$ be the endpoint. If $v'\ne v$,
+write $S_{vv'}$ for the exchange of slots $(v,0),(v',0)$, including their
+addresses. Use $(\id-S_{vv'})/2$. This is an orthogonal projector because
+the exchange is a self-adjoint involution; its kernel consists of invariant
+vectors. If $v'=v$ use the zero projector on $v$. Both directions of a
+non-loop edge are counted, as are parallel labels.
+
+\subsubsection*{Address validity}
+Use the diagonal projector with entry one if any address at $v$ is at
+least $bV$ or two addresses there coincide, and zero otherwise. Its kernel
+is supported on configurations satisfying the local address rules.
+
+\subsubsection*{Selector}
+Let $\ket{+_\sigma}=2^{-\sigma/2}\sum_{s'\in[2^\sigma]}\ket{s'}$.
+Use $\id-\ket{+_\sigma}\bra{+_\sigma}$ on the selector alone. By
+Lemma~\ref{lem:column}, passing is equivalent to equality of amplitudes
+for all settings of this selector with the rest of the configuration
+fixed. This includes settings which will not make a valid readout.
+
+\subsubsection*{Readout}
+The controls are the address tuple at $v$ and its selector. The matrix is
+a direct sum over these controls. The following rule specifies every
+block, including those outside the support of an honest state.
+
+\begin{definition}[Readout block]\label{def:block}
+If the term index is not in $[J]$, use zero. Otherwise let $i$ be the
+selected occurrence, of arity $h$ with ordered operands $r_1,\ldots,r_h$.
+Only the first $h$ masks matter. Require each to have size $3\ell/4$.
+For every $w$ in the $j$th mask find the unique slot at $v$ whose address
+is $\pi_w(r_j)$. Use zero if a size is wrong, a lookup fails or is ambiguous,
+or two first output wires coincide. Otherwise apply the respective decoders
+in operand order to the fetched lane lists. Write $D$ for their product
+on the site payload, and $F_i$ for the ordered list of first output wires.
+The block is
+\begin{equation}\label{eq:block}
+                   D^*\,(\loc i)_{F_i}\,D ,
+\end{equation}
+where the middle factor is extended by identity on all other payload wires.
+\end{definition}
+
+The unique lookup can equivalently test addresses $h'<N$ by
+$\pi_w^{-1}(h')=r_j$. A pair consisting of a slot and a lane cannot be
+selected for distinct operands: the inverse has only one value. Within
+an operand no label repeats. Thus all wire lists in a successful lookup
+are disjoint. The product $D$ is a permutation on all bit strings, not
+just the code subspace. Even on invalid address tuples, each block is
+either zero or the unitary conjugate of an orthogonal projector.
+The address projector enforces validity independently of the readout.
+
+Fix everything outside the site payload, including the controls, and
+write $v_0(y)$ for the resulting amplitude at payload $y$. In a successful
+block, passing is equivalent to
+\begin{equation}\label{eq:readkernel}
+             (\loc i)_{F_i}\,(v_0\circ D^{-1})=0 .
+\end{equation}
+Indeed, multiply the block equation on the left by $D$. Applying
+Lemma~\ref{lem:column} now fixes the remaining decoded payload wires
+and varies only $F_i$. This establishes the promised kernel conditions.
+
+\subsubsection*{Weights and degree}
+There are exactly $V(1+8+1+1+1)=12V$ occurrences, including zero
+projectors. Hence the stated weights sum to one. Each vertex occurs
+in its twelve anchored checks and in at most eight more, since each
+edge label is a permutation. A check on one or two vertices therefore
+overlaps at most $2(20-1)=38$ other occurrences. The subtraction is
+made at each endpoint because the check itself is in both incidence lists.

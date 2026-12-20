@@ -1,0 +1,57 @@
+\section{Soundness}\label{sec:soundness}
+
+Start with any state of the repeated system of energy $p$. We extract
+a single reserve and a deletion, then use the geometry of the deletion
+to define a decoder. Its output will be one normalized state on which
+all the original row energies can be summed.
+
+\subsection{A common reserve}\label{sec:reserve}
+
+Assign the $t$ blocks uniformly at random to one reserve and $s$ probes
+for each of the $\chi$ physical colors. On each probe jointly measure
+the checks in its assigned color. Delete every check that rejects on
+any of its probes. Condition the unmeasured reserve on the record.
+
+\begin{lemma}[Common reserve]\label{lem:reserve}
+For any integer $s\ge1$ set $t=1+\chi s$. From any joint state of these $t$ copies with
+energy $p$ under $K$, the probe experiment has an outcome of
+positive probability giving one deletion $\D$ and one normalized
+reserve state such that
+\[
+                             \delta+s\eps\le2p.
+\]
+\proofref{app:reserve}
+\end{lemma}
+
+\begin{figure}[htbp]
+\centering
+\input{figures/reserve}
+\caption{In the assignment shown, copies 4 and 7 probe a check of color 2
+and copy 3 is the reserve. The three sole-failure patterns
+have equal probabilities \emph{after averaging over assignments}. Only the
+last contributes to residual energy, with probability at most one third of
+the repeated rejection probability.}
+\label{fig:reserve}
+\end{figure}
+
+Fix $r$ and sum out all other outcomes (Figure~\ref{fig:reserve}).
+Write $p_r$ for the expectation of $P_r^{[t]}$. A rejection on a probe
+implies rejection of the repeated check, so $\Pr(r\in\D)\le p_r$.
+
+\Needspace{5\baselineskip}
+The residual contribution requires all $s$ probes of $r$ to pass and the
+reserve to fail. This last test is hypothetical: only its expectation
+on the conditional state is used.
+
+Among these $s+1$ positions the sole-failure events are disjoint, and
+their sum is bounded by the repeated rejection. Averaging over uniform assignments
+makes their probabilities equal by exchanging any two roles. Thus the expected
+residual contribution of $r$ is at most $w_rp_r/(s+1)$. Summing gives
+\[
+ \E\delta\le p,\qquad \E\eps\le p/(s+1),\qquad
+ \E(\delta+s\eps)\le2p .
+\]
+Some positive-probability record satisfies the joint bound. The symmetry
+used here is in the choice of positions, not in the quantum state.
+Fix this record and purify the reserve, including the other blocks in
+the reference if necessary.

@@ -1,0 +1,36 @@
+\section{Introduction}\label{sec:question}
+
+A check can be violated with probability as small as we please. For example,
+if two rank-one qubit projectors have kernel lines at angle
+$0<\theta\le\pi/2$, every unit vector violates at least one of the two.
+Yet their average has minimum eigenvalue $(1-\cos\theta)/2$: its trace
+is one and its determinant is $\sin^2\theta/4$. Counting the weight of
+violated checks loses precisely the information needed to bound energy.
+
+On a product of identical states, repeating a sampled check amplifies
+small rejection probabilities. Fix a check with single-register rejection
+probability $a$. The probability that it rejects on at least one of $t$
+registers is $1-(1-a)^t$. With perfectly correlated outcomes, the registers
+fail together and the rejection probability remains $a$.
+
+\begin{center}
+\input{figures/repetition}
+\captionof{figure}{The same mean can have two different origins. With eight equal
+weights both initial profiles have mean $1/8$. On a product of four identical
+states, repetition changes only the diffuse profile. Each bar is a
+conditional rejection probability, not a weight.}
+\label{fig:repeat}
+\end{center}
+
+Concentrated rejection can also prevent the minimum energy from increasing.
+Take the projectors onto $\ket0$ and $\ket1$ and pad the list to $M$
+entries with zeros.
+The average is $\id/M$. On $\ket0^{\otimes t}$ only the first test rejects,
+so the repeated minimum is at most $1/M$; domination of the test on the
+first register gives equality.
+
+We first redistribute the logical qubits. The walk makes it costly
+to hide a contradiction by deleting physical checks. Repetition can address the
+remaining small rejection probabilities. The difficulty is to make both
+arguments refer to one normalized state, without assuming independent copies
+or an honest encoding.

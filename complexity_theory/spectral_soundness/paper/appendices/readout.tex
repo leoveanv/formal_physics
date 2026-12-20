@@ -1,0 +1,264 @@
+\section{One decoded state off the code}\label{app:readout}
+
+For $G=2$, put $0,0,z_3-z_1$ in the three requested registers of one wire.
+Interpolation on roles $1,2$ gives slope $0$; on roles $1,3$ it gives slope $1$.
+Both are valid qubit symbols. To prove Lemma~\ref{lem:readout} we fix a decoder
+before choosing a row to test. We then count placements on which the site test uses
+exactly the decoder's registers. We need agreement only on those placements.
+
+\subsection{The joint channel}
+Fix $\D$ with $\delta\le\delta_0$ and a unit vector $\psi$ on one physical block
+and an arbitrary reference. Regroup the packets by source, a permutation of tensor
+factors. For each light source $x$, choose the maximum-mass component $M_x$ once,
+breaking ties independently of the state and of the row. Retain all slots of $x$ at
+sites in $M_x$ in every role. The set $\Omega_x$ of retained slots (site and offset)
+is the same in each role. An undamaged pair of independent $\mu_x$-draws lies in a
+single surviving component. Thus $1-f(x)\le\sum_C\mu_x(C)^2\le\mu_x(M_x)$,
+where the component masses sum to at most one. The size $n_x$ of $\Omega_x$ satisfies
+\[
+  F(1-f(x))\le n_x=\sum_{w\in M_x}F\mu_x(w)\le F.
+\]
+Let $\Pi_x$ be the product over roles of the projections onto permutation symmetry
+of whole packets and distinct labels in these slots, as in Lemma~\ref{lem:projection}.
+It acts trivially on the other slots. For a heavy source put $\Pi_x=0$.
+
+Choose one uniform seed $\alpha=(a,h)\in\F^2$, independent of the state, for all
+sources. We describe the readout $U_{x,\alpha}$ following a pass of $\Pi_x$. It
+suffices to define it on the span of words with distinct labels within each retained
+role. On such a basis word write $\Lambda_{x\ell}$ for the set of retained labels
+in role $\ell$ and $\pi_{x\ell}:\Omega_x\to\Lambda_{x\ell}$ for the bijection giving
+the label in each slot. Sort the payloads by label: for $b,c\in\F$ the table entry
+at $(\ell,c,b)$ is register $b$ of the packet in slot $\pi_{x\ell}^{-1}(c)$, or zero if
+$c\notin\Lambda_{x\ell}$. Keep the sets, the placements $\pi_{x\ell}$ and every
+packet outside the retained slots in the reference. This change of coordinates is
+reversible: the placement tells where to put each labeled payload back.
+
+List in increasing order the roles $\ell$ for which
+$\lambda_\ell=a+z_\ell h\in\Lambda_{x\ell}$. If there are fewer than $G$, return
+$\ket{0}$ and keep the whole table with a shortage tag. Otherwise use the first $G$
+roles in the list, denoted by $T_x$, and take just the entries
+$(\ell,\lambda_\ell,h)$ for $\ell\in T_x$. None is padding. Apply the recovery
+permutation of Appendix~\ref{app:encoding}: interpolate the polynomial of degree
+below $G$ on those nodes and output its coefficient $y$ of degree $G-1$ and its
+evaluations on the other $G-1$ nodes. These latter values are computed, not read.
+Keep them and all untouched table entries in the reference. Replace $y$ by a qubit
+and a tag via
+\[
+ Z\ket{y}=\begin{cases}
+  \ket{y}\ket{*},& y\in\{0,1\},\\
+  \ket{0}\ket{y},& y\notin\{0,1\}.
+ \end{cases}
+\]
+The tag $*$ is common to both bits and orthogonal to every invalid tag. The reset
+therefore makes no copy of a valid bit. The shortage and recovery records are
+orthogonal. In the recovery case the qubit and tag determine $y$, so we can invert
+the recovery permutation, then undo sorting. In the shortage case we undo sorting
+directly. This proves that $U_{x,\alpha}$ is an isometry for arbitrary payloads.
+
+With separate orthogonal records for failure and pass, the full wire map is
+\[
+ D_{x,\alpha}\xi=
+   \ket{\mathrm{fail}}\otimes\ket{0}\otimes(\id-\Pi_x)\xi
+   +\ket{\mathrm{pass}}\otimes U_{x,\alpha}\Pi_x\xi .
+\]
+The last term is absent on a heavy wire. The failure record retains the entire
+failed input, and the two terms have squared norms summing to $\norm{\xi}^2$.
+Hence $D_\alpha=\bigotimes_x D_{x,\alpha}$ is an isometry. With the original
+reference and all new records included in the partial trace, set
+\[
+ \rho_{\rm dec}=\frac{1}{F^2}\sum_{\alpha\in\F^2}
+   \tr_{\rm ref}\bigl(D_\alpha\ket{\psi}\bra{\psi}D_\alpha^*\bigr).
+\]
+Equivalently, attach the orthogonal seed records $\ket{\alpha}$ with amplitudes
+$1/F$ and trace them out too. The resulting state on the padded logical register
+has trace one. We may trace out padding and restore idle input qubits in state
+$\ket{0}$ without changing any retained row expectation.
+
+\subsection{Failures on the tested wires}
+Fix an all-light logical row $i$. Use its given port order in every tensor product
+on $S_i$ and extend operators by the identity on spectators. For a fixed seed,
+$\norm{h_i D_\alpha\psi}^2$ is unchanged if we omit every $D_{x,\alpha}$ with
+$x\notin S_i$: in the squared norm these factors give $D_{x,\alpha}^*D_{x,\alpha}
+=\id$. We therefore leave those entire sources in the reference.
+
+Write $\Pi_i=\prod_{x\in S_i}\Pi_x$, $\phi=\Pi_i\psi$ and
+$U_\alpha=\bigotimes_{x\in S_i}U_{x,\alpha}$. The branch with pass tags on these
+wires has vector $U_\alpha\phi$ apart from the tags. All other branches together
+have mass $1-\norm{\phi}^2=L_i$. Let $\mathsf A_\alpha$ be the diagonal projection
+onto words with distinct retained labels in each row block and at least $G$
+available roles at every port. On $\phi$, this event is determined by the recorded
+sets $\Lambda=(\Lambda_{x\ell})_{x\in S_i,\,1\le\ell\le R}$. Since $h_i$ acts
+only on the qubits, different sets and different branch tags remain orthogonal after
+it acts. Charging failures and shortages at their full mass gives
+\begin{equation}\label{readout:split}
+ \norm{h_i D_\alpha\psi}^2\le L_i+\norm{(\id-\mathsf A_\alpha)\phi}^2
+                         +\norm{h_i U_\alpha\mathsf A_\alpha\phi}^2 .
+\end{equation}
+
+To bound shortages, fix $\Lambda$ first. Each set $\Lambda_{x\ell}$ has size $n_x$.
+For distinct roles $\ell,\ell'$, prescribing their requested labels $c,c'$ uniquely
+specifies the seed, since their slopes differ:
+\[
+ h=\frac{c'-c}{z_{\ell'}-z_\ell},\qquad a=c-z_\ell h .
+\]
+Thus each pair of requests is uniform on $\F^2$. For a fixed $x$, the indicators
+of $\lambda_\ell\notin\Lambda_{x\ell}$ are pairwise independent, each of mean
+$p_x=1-n_x/F\le f(x)$. Their sum $Y_x$ satisfies
+\[
+ \Var(Y_x)=(2G-1)p_x(1-p_x)\le\E Y_x\le (2G-1)f(x)\le G/2,
+\]
+since $f(x)\le\eta\le1/4$. A shortage means at least $G$ misses among $2G-1$
+roles. On this event $(Y_x-\E Y_x)^2\ge G^2/4$, so its probability is at most
+$4(2G-1)f(x)/G^2\le8f(x)/G$. Take a union bound, not a product, over the ports.
+
+\Needspace{7\baselineskip}
+Writing $\phi_\Lambda$ for the part of $\phi$ with sets $\Lambda$, we obtain
+\begin{equation}\label{readout:missing}
+ \E_\alpha\norm{(\id-\mathsf A_\alpha)\phi}^2
+ =\sum_\Lambda\norm{\phi_\Lambda}^2
+   \Pr_\alpha[\text{shortage at some port for }\Lambda]
+ \le\frac8G\sum_{x\in S_i} f(x).
+\end{equation}
+Here the weights are independent of the seed and sum to $\norm{\phi}^2\le1$.
+
+\subsection{Rejection under designated-slot exposure}\label{app:slots}
+By Lemma~\ref{lem:meeting}, choose $w_i\in\bigcap_{x\in S_i}M_x$ with surviving
+color reject $R_i$. For each $x\in S_i$, designate the first slot $\tau_x$ of $x$
+at $w_i$ in every role; it exists since $F\mu_x(w_i)>0$. These choices depend
+neither on the seed nor on the state. Let $\mathsf X_\alpha$ restrict
+$\mathsf A_\alpha$ further by requiring
+\[
+ \pi_{x\ell}(\tau_x)=\lambda_\ell
+ \qquad(x\in S_i,\ \ell\in T_x).
+\]
+Thus $\mathsf X_\alpha$ selects designated-slot exposure, which implies
+site exposure (\S\ref{sec:example}). The remaining packets can occupy any
+free slots in their respective blocks.
+
+\begin{lemma}\label{readout:count}
+For each seed the rejected masses satisfy
+\[
+ \norm{h_i U_\alpha\mathsf A_\alpha\phi}^2
+  =\Bigl(\prod_{x\in S_i}n_x^G\Bigr)\norm{h_i U_\alpha\mathsf X_\alpha\phi}^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix the sets $\Lambda$ again. In sorted coordinates, two placements with the same
+payload table differ by permutations of whole packets within the retained blocks:
+in each block move the packet of label $c$ from its old slot to its new slot.
+These permutations act independently on disjoint blocks. Since $\Pi_i\phi=\phi$,
+the two amplitudes are equal for every fixed sorted table and every fixed value of
+all spectator and reference coordinates. Thus, with the fixed sets suppressed,
+$\phi_\Lambda$ in sorted coordinates is
+\[
+ \left(\frac{1}{\sqrt{\abs{\mathcal P_\Lambda}}}
+   \sum_{\pi\in\mathcal P_\Lambda}\ket{\pi}\right)\otimes\xi_\Lambda,
+ \qquad \abs{\mathcal P_\Lambda}=\prod_{x\in S_i}(n_x!)^R,
+\]
+where $\mathcal P_\Lambda$ is the product of the sets of block bijections.
+The vector $\xi_\Lambda$ contains the joint sorted payload and all spectators;
+it can be entangled or zero. The normalization here counts placements only.
+
+In an available sector the $G$ chosen roles at each port are fixed by the sets and
+seed. Requiring the designated slot leaves $(n_x-1)!$ of the $n_x!$
+placements in each selected block. All other blocks are unrestricted.
+The operations after sorting, including $h_i$, leave the placement factor
+alone. Hence $\mathsf X_\alpha$ retains the fraction
+$\prod_{x\in S_i}n_x^{-G}$ of the \emph{rejected} squared norm. In a sector with
+a shortage both sides vanish. The sets remain in the reference, so the identities
+add over $\Lambda$.
+\end{proof}
+
+\subsection{Matching the recovered registers}
+First compare the validity test with the reset. Let $\iota$ include the row of
+qubits into the field registers in port order and let $Z_i$ be the tensor product
+of the symbol maps $Z$. In recovered coordinates the physical row reject is
+\[
+ B_i=\id-\iota(\id-h_i)\iota^*
+     =(\id-\iota\iota^*)+\iota h_i\iota^* .
+\]
+The first term rejects the entire subspace with at least one invalid symbol.
+On the valid subspace $Z_i\iota\xi=\xi\otimes\ket{*}^{\otimes\abs{S_i}}$ for
+\emph{every} qubit vector $\xi$. Thus $h_i Z_i\iota(\id-h_i)=0$, giving
+\[
+ h_i Z_i=h_i Z_i B_i,\qquad \norm{h_i Z_i\zeta}^2\le\norm{B_i\zeta}^2 .
+\]
+The inequality uses only that $Z_i$ is isometric and $h_i$ is a projection. Both
+relations hold with an arbitrary reference, even for superpositions across the
+validity boundary.
+
+\begin{lemma}\label{readout:match}
+For each seed the exposed readout satisfies the operator identity
+\[
+ h_i U_\alpha\mathsf X_\alpha=h_i U_\alpha\mathsf X_\alpha R_i .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a basis word outside $w_i$, the old reference coordinate and the entire label
+array at $w_i$. Only the site payloads vary. The color check preserves this slice,
+and $\mathsf X_\alpha$ either keeps it all or kills it all, since the fixed data
+determine every placement. If any site block has a repeated label, even on a wire
+outside $S_i$, then $R_i$ is the identity here. It remains to consider a kept slice
+with legal site labels.
+
+At each port $x$, all slots at $w_i$ were retained, so the local role list
+is a subsequence of the component list. On $\mathsf X_\alpha$ it contains
+the first $G$ roles $T_x$ of that list. The site test for $(i,\alpha)$ is
+therefore active and selects exactly $T_x$. In each selected role $\ell$,
+the unique packet with label $\lambda_\ell$ occupies slot $\tau_x$.
+Position $h$ of this packet is entry $(\ell,\lambda_\ell,h)$ of the sorted table.
+
+Write $W$ for the site's recovery permutation for this copy. Its outputs are a
+row of field symbols and a record $\gamma$ of the computed complementary
+evaluations and every unused site payload register. Suppressing the fixed slice
+coordinates and reordering reference factors, we claim that for every field row
+$\mathbf y$,
+\[
+ U_\alpha W^*\bigl(\ket{\mathbf y}\otimes\ket{\gamma}\bigr)
+   = Z_i\ket{\mathbf y}\otimes\ket{r(\gamma)}
+\]
+for a record $r(\gamma)$ independent of $\mathbf y$. Indeed, both recoveries have
+the same inputs, so they compute the same complementary evaluations. Sorting sends
+the selected addresses bijectively to the selected table entries. Each unused entry
+is therefore padding, a fixed off-site register, or an unused site register in
+$\gamma$. This accounts even for the other positions of each selected packet.
+All discarded slots of the tested wires are off site. Unobserved wires, left in
+the reference, have all their site payloads in $\gamma$. These data determine every
+record apart from the validity tags already included in $Z_i$.
+
+On this slice $\id-R_i$ is the product of the commuting active passes of the
+color, including $W^*(\id-B_i)W$ for $(i,\alpha)$, by Section~\ref{sec:block}.
+For any vector $\zeta$ in the slice, write
+\[
+ W(\id-R_i)\zeta=\sum_\gamma \zeta_\gamma\otimes\ket{\gamma}.
+\]
+The indicated pass factor gives $B_i\zeta_\gamma=0$ for every $\gamma$. Hence
+$h_iZ_i\zeta_\gamma=0$ by the reset identity. Applying the claimed formula term by
+term gives $h_i U_\alpha\mathsf X_\alpha(\id-R_i)\zeta=0$. This cancellation holds
+on each slice, hence on their coherent sum.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:readout}]
+Lemma~\ref{readout:match} inserts the color reject before the placement restriction:
+\[
+ \norm{h_i U_\alpha\mathsf X_\alpha\phi}^2
+ =\norm{h_i U_\alpha\mathsf X_\alpha R_i\phi}^2\le\norm{R_i\phi}^2,
+\]
+since each remaining map is contractive. Lemma~\ref{readout:count} multiplies this
+bound by at most $F^{kG}$, since $n_x\le F$ and $\abs{S_i}\le k$. Average
+\eqref{readout:split} over the common seed and use \eqref{readout:missing}.
+The same site and projected vector work for every seed, so
+\[
+ \tr(h_i\rho_{\rm dec})\le \frac8G\sum_{x\in S_i}f(x)+L_i
+                         +F^{kG}\norm{R_i\Pi_i\psi}^2 .
+\]
+Expand $R_i\Pi_i\psi=R_i\psi-R_i(\id-\Pi_i)\psi$ in this order.
+By the squared triangle inequality and contractivity of $R_i$, the last
+squared norm is at most $2\norm{R_i\psi}^2+2L_i$. Substitution gives
+\[
+ \tr(h_i\rho_{\rm dec})\le \frac8G\sum_{x\in S_i}f(x)
+     +2F^{kG}\norm{R_i\psi}^2+(1+2F^{kG})L_i .\qedhere
+\]
+\end{proof}

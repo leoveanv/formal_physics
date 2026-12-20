@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1cm,y=-1cm]
+\foreach \x/\c in {.5/1,2.5/2,4.5/3}{
+  \node[labeltext] at (\x,.16) {Color \c};
+}
+\node[labeltext] at (6.28,.16) {Reserve};
+\foreach \x/\r in {0/6,1/2,4/1,5/5}{
+  \node[draw=ink!35,minimum width=.85cm,minimum height=.76cm] at (\x,.89) {$\r$};
+}
+\foreach \x/\r in {2/4,3/7}{
+  \node[fill=sea!7,draw=sea,minimum width=.85cm,minimum height=.76cm] at (\x,.89) {$\r$};
+}
+\node[draw=sea,thick,minimum width=1.04cm,minimum height=.76cm] at (6.28,.89) {$3$};
+\draw[sea,thick] (1.57,1.42)--(3.43,1.42) (5.76,1.42)--(6.8,1.42)
+ (2.5,1.42)--(2.5,1.81)--(6.28,1.81)--(6.28,1.42);
+\node[note,sea,align=center] at (4.39,2.42) {Two probes and one reserve\\for a check of color 2};
+\node[note,align=left,anchor=west] at (-.5,2.42) {$\chi=3$ colors\\$s=2$ probes};
+\draw[ink!30] (7.18,-.07)--(7.18,3);
+\foreach \x/\role/\copyid in {8.12/Probe 1/4,9.82/Probe 2/7,11.52/Reserve/3}{
+  \node[labeltext] at (\x,.16) {\role};
+  \node[note,font=\footnotesize\sffamily] at (\x,.61) {copy \copyid};
+}
+\node[labeltext] at (13.48,.38) {Outcome};
+\draw[ink!35] (7.37,.91)--(14.48,.91);
+\fill[sea!8] (7.37,2.28) rectangle (14.48,2.94);
+\foreach \y/\a/\b/\c/\lab in {1.26/fail/pass/pass/deleted,1.93/pass/fail/pass/deleted,2.6/pass/pass/fail/residual}{
+  \foreach \x/\res in {8.12/\a,9.82/\b,11.52/\c}{
+    \node[note] at (\x,\y) {\res};
+  }
+  \node[note] at (13.48,\y) {\lab};
+}
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[shift={(.92,.88)},x=5.6cm,y=4.05cm]
+\fill[ink!6] (0,0)--(1,0)--(0,1)--cycle;
+\fill[sea!16] (0,0)--(1,0)--(0,.25)--cycle;
+\draw[route] (-.015,0)--(1.13,0);
+\draw[route] (0,-.015)--(0,1.15);
+\draw[ink!80,thick,dashed] (0,1)--(1,0);
+\draw[sea,very thick] (0,.25)--(1,0);
+\foreach \y/\yn in {1/1,.25/{1/4}}{
+ \draw[ink] (-.012,\y)--(.012,\y);
+ \node[note,anchor=east] at (-.007,\y) {$\yn$};
+}
+\node[note,below left] at (0,0) {$0$};
+\node[note,below] at (1,0) {$1$};
+\node[note] at (.21,1.12) {$y=\eps/(2p)$};
+\node[note] at (.51,-.137) {$x=\delta/(2p)$};
+\node[note,anchor=west] at (.48,.66) {$s=1$};
+\draw[ink!75] (.49,.63)--(.418,.582);
+\node[note,sea] at (.28,.365) {$s=4$};
+\draw[sea] (.28,.30)--(.28,.18);
+\fill[sea] (0,.25) circle(2.2pt);
+\fill[rust] (1,0) circle(2.2pt);
+\end{scope}
+\draw[ink!25] (7.68,.37)--(7.68,5.47);
+\node[labeltext,anchor=west] at (8,5.13) {Contribution to $Gu/(2p)$};
+\node[note,anchor=west,rust] at (8,4.35) {Deletion alone \quad $(x,y)=(1,0)$};
+\node[anchor=west] at (8,3.69) {$G\cdot(A_0/G)\cdot1=A_0$};
+\node[note,anchor=west,sea] at (8,2.77) {Residual alone \quad $(x,y)=(0,1/s)$};
+\node[anchor=west] at (8,2.11) {$G\cdot C_G\cdot(1/s)=GC_G/s$};
+\draw[ink!30] (8.08,1.66)--(14.55,1.66);
+\node[note,anchor=west,align=left] at (8,.94)
+ {With $s=GC_G$, the intercept costs\\are $A_0$ and $1$, independent of $G$.};
+\end{tikzpicture}

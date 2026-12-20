@@ -1,0 +1,39 @@
+\section{Completeness}\label{sec:complete}
+
+When $u=0$, a ground vector is killed by every input projector: its energy
+is a sum of nonnegative squared norms. Removing unused wires leaves a
+nonzero common zero $\chi$ on the active register, by taking a nonzero
+column in the unused coordinates. The exceptional outputs of
+\S\ref{sec:host} preserve a common zero directly.
+
+\begin{proposition}[Exact host completeness]\label{prop:honest}
+If the active terms annihilate a common nonzero vector, then so do
+the host checks.\proofref{app:honest}
+\end{proposition}
+
+Encode $\chi$ qubit by qubit using Definition~\ref{def:code} and distribute
+the shares by Definition~\ref{def:lanes}. Start with one slot per address,
+including the zero-filled padding. Superpose all bijections of these slots
+to positions with equal amplitude, and tensor with a uniform superposition
+of selector strings at every site. Different placements have distinct
+address arrays, so the resulting vector is nonzero.
+
+The address arrays have no repetitions. Rotations and swaps permute the
+summands, and the selector checks fix the uniform factors. It remains to
+check a readout. Fix a placement and a selector for which the request is
+available. On a basis string $y$ of its operands, the tensor product of
+the requested decoders acts as
+\[
+  \bigotimes_{r\in S_i}\ket{\overline{y_r}}
+       \ \longmapsto\ \ket y\otimes\bigotimes_{r\in S_i}\ket{\eta_{K_r}},
+\]
+up to wire order, by Lemma~\ref{lem:decode}. The second factor is independent
+of $y$. Thus projection on the first factor acts on exactly the operand
+column of $\chi$, including its phases. Every such column lies in
+$\ker\loc i$, and unavailable requests have zero reject operator.
+All checks annihilate the same vector.
+
+Completeness used a property of the code: the environment does not reveal
+the recovered bit. In soundness the data can be arbitrary. The role of the
+decoder there is only to provide invertible coordinates in which the
+environment can be held fixed.

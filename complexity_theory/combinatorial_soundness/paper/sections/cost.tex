@@ -1,0 +1,79 @@
+\section{Complexity and limitations}\label{sec:cost}
+
+\subsection{Walk length and local dimension}
+
+A longer index walk improves the variance estimate but increases both
+the number of slots and the number of lanes per slot. The schedule below
+budgets for their product.
+
+\begin{definition}[Schedule]\label{def:schedule}
+Write $\bits(x)$ for the binary length of a nonnegative integer $x$, with
+$\bits(0)=0$. With $h=\bits(n+2)$, take
+\[
+   p=\max\{1,\floor{(\log_2 h)/16}\},\qquad
+   \ell=16^p,\qquad d=4p+1 .
+\]
+\end{definition}
+
+Then $\ell\le\max(16,h^{1/4})$ and $p\ge(\log_2 h)/16-1$. In particular
+$(32/31)^{2p}\ge(31/32)^2(\log n)^\alpha$. Proposition~\ref{prop:gain}
+now gives Theorem~\ref{thm:main} on the host. The scalar and one-site
+branches were settled in \S\ref{sec:host}.
+
+\begin{proposition}[Resources]\label{prop:resources}
+With this schedule all branches have at most $10n$ sites, term-overlap
+degree at most $38$ and the log-dimension bound of Theorem~\ref{thm:main}.
+The main branch has $12V$ occurrences of equal weight.\proofref{app:resources}
+\end{proposition}
+
+\subsection{Compact generation}
+
+\begin{proposition}[Uniform generation]\label{prop:generator}
+For fixed $k$, one clocked bit-RAM halts on all bit strings in polynomial
+bit-work. On a valid input its output parses without a remainder and decodes
+to the prescribed ensemble. Neither the energy density nor a witness is part
+of the input.\proofref{app:generator}
+\end{proposition}
+
+Since $n$ is written in binary, enumerating all $n$ qubits can take
+exponential time in the input length. The machine visits only active wire
+identifiers. It specifies each readout block by a term, a reversible
+interpolation rule and an arrangement of wires.
+
+The walk table has $N\ell$ rows, independent of the number of field-symbol
+assignments. Changing a projector while keeping the same geometry changes
+a literal word, not the interpolation circuit. The promised validity of
+the input allows literal copying without computing matrix entries.
+
+\Needspace{16\baselineskip}
+\subsection{The obstruction to spectral soundness}\label{sec:limit}
+
+Small energy need not leave even one nontrivial exchange in whose exact
+kernel the state lies. Errors in approximate swaps can accumulate along a
+path. There is also an obstruction even if every swap is exact. With
+$\sigma=\ceil{\log_2 J}+k\ell$ selector bits, one requested setting has
+weight $2^{-\sigma}$ in a uniform selector. A readout can reject with
+certainty on that setting and contribute only $2^{-\sigma}$ to its mean
+rejection if the other settings pass. In~\eqref{eq:section}, normalization
+of a rare slice can likewise magnify an error without bound.
+
+More generally, write a normalized state as
+$\sum_y\sqrt{p_y}\ket y\ket{\xi_y}$, with normalized conditional vectors
+on positive-weight branches. For a block-diagonal reject projector the energy is
+\[
+  E=\sum_y p_y\norm{P_y\xi_y}^2,\qquad
+  \norm{P_y\xi_y}^2\le E/p_y\quad(p_y>0).
+\]
+For $E=0$ every such branch works. For $E>0$ the displayed bound becomes
+vacuous as soon as $p_y\le E$. In particular, proving that a readout exists
+and proving that it occurs often enough are different tasks.
+
+The companion paper on spectral soundness{%
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \footnote[1]{\href[page=5]{../spectral_soundness/paper.pdf}{%
+    \emph{Locality-Preserving Quantum Gap Amplification with Spectral Soundness}}
+    (2026), \S3.1.}} replaces the chosen slice by a
+trace-preserving decoder. Its packet walk bounds the probability that a
+local check sees exactly the shares used by that decoder. The gain there
+is a fixed factor in energy; the growing factor proved here is in violated
+weight.

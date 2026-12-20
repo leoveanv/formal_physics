@@ -1,0 +1,164 @@
+\section{Construction of the packet walk}\label{sec:block}
+
+An input occurrence is a \emph{row}; a physical occurrence is a \emph{check}.
+Each logical wire will be a source of packets. We want the sources in a row
+to have many possible meeting sites, yet each site must see only a bounded
+number of sources. A bounded walk from a source allocates its packets.
+Adding one edge between every pair of wires of a row ensures that their
+walks can reach common destinations.
+
+\subsection{The allocation walk}\label{sec:walk}
+
+If a scalar identity occurs, the unnormalized minimum is at least one.
+Output a single identity check. If all rows are scalar zeros, output a
+single zero check. Both outputs use one qubit and weight one. Otherwise
+keep all positive-arity rows in order and retain the original $M$ in the
+energy density. Set
+\[
+  g=\Delta+1,\quad J=g+1,\quad
+  d=2^{\ceil{\log_2(2(8+(k-1)g))}},\quad F=Gd^G,\quad R=2G-1 .
+\]
+Each wire occurs in at most $g$ rows. Greedily color the rows with $g$
+colors, allowing empty classes. Rows of a color have disjoint ports, so
+one physical check can impose all their tests simultaneously.
+
+Relabel the $a_0$ active wires in increasing order and pad to
+$N=m^2$, with $m=\max(2,\ceil{\sqrt{a_0}})$. Then
+\[
+             N\le4a_0\le4\min(n,kM).
+\]
+The allocation enumerates only these $N$ sources.
+Use $V=(\Z/m\Z)^2$ both for logical sources $x$ and for physical
+sites $w$. Padded sources have no input rows.
+
+Start with the two coordinate translations by one, the two shears
+\[
+         (x,y)\mapsto(x+y,y),\qquad (x,y)\mapsto(x,y+x)
+\]
+and their inverses. Count all eight labels, even on a side of length
+two. Add one undirected edge for each distinct pair of sources appearing
+together in some row. An added edge counts even if a base edge was already
+present. There are at most $(k-1)g$ added neighbors per source. Complete
+each row sum to $d$ by loops. Divide by $d$ to get the lazy symmetric
+walk $P$ and put
+\[
+            Q=\frac1G\sum_{\ell=1}^G P^\ell,\qquad \mu_x(w)=Q(x,w).
+\]
+The walk describes a deterministic allocation: $FQ$ is integral with
+row and column sums $F$.
+
+Indeed, $d^G P^\ell$ is integral for $1\le\ell\le G$ and each $P^\ell$
+is doubly stochastic. The uniform average over lengths will be used a
+second time in the variance estimate of \S\ref{sec:damage}.
+
+\begin{definition}[A packet slot]\label{def:slot}
+For every source $x$ and each of $R$ roles, put $F\mu_x(w)$ slots
+at site $w$. A slot holds a label in the field $\F$ of size $F$ and
+one payload symbol in $\F$ at each position $h\in\F$. A packet consists
+of the label and \emph{all} these symbols.
+\end{definition}
+
+Every site has $F$ slots per role, and every source has $F$ slots per
+role across the sites. Use all $\log_2 F$-bit strings as field symbols.
+
+\subsection{Roles, labels and seeds}\label{sec:roles}
+
+A role is an evaluation point in a polynomial sharing scheme. There are
+$R=2G-1$ roles so a decoder can tolerate $G-1$ missing evaluations.
+A seed identifies a complete logical copy, choosing one requested label
+in each role. The check will test all seeds for which enough roles are
+present.
+
+The honest encoding uses $F^2$ complete copies of a logical state,
+indexed by $\alpha=(a,h)\in\F^2$. Choose distinct points
+$z_1,\ldots,z_R$ in $\F$; there is room since $F\ge R$.
+In each copy share each logical bit $b$ using the uniform coherent sum
+of evaluations at these points of polynomials
+\[
+       c_0+c_1z+\cdots+c_{G-2}z^{G-2}+bz^{G-1}.
+\]
+This is the polynomial sharing idea of Cleve, Gottesman and
+Lo~\cite[proof of Theorem~5]{cgl}. The two allowed secrets are the field
+elements zero and one. Any $G$ evaluations determine the whole polynomial.
+More importantly, the corresponding change of basis recovers a qubit
+without recording its value in the other registers.
+
+For role $\ell$, store the share of copy $(a,h)$ in
+\begin{equation}\label{eq:request}
+            \text{packet label }a+z_\ell h,\qquad
+            \text{payload position }h .
+\end{equation}
+
+For fixed role the map $(a,h)\mapsto(a+z_\ell h,h)$ is bijective, so
+different seeds use disjoint payloads. For two distinct roles the map
+$(a,h)\mapsto(a+z_\ell h,a+z_{\ell'}h)$ is also bijective: subtract the
+outputs and divide by $z_\ell-z_{\ell'}$ to recover $h$. Thus a uniform
+seed gives pairwise independent uniform labels, regardless of the payload.
+Disjointness makes simultaneous tests possible; pairwise independence
+bounds the probability of too few available roles.
+
+\subsection{The one-block checks}\label{sec:local}
+
+Within a one-block check, group the slots by source and role at
+the sites being tested. We call such a group a slot block. The symmetry test on a set of sites accepts if
+each block has distinct labels and is invariant under every permutation
+of its whole packets. More precisely, in each block multiply the diagonal
+distinctness projection by the average of all packet permutations.
+The two commute, and different blocks use separate registers. The reject
+projector is the identity minus the joint pass.
+
+A color check at $w$ rejects duplicate labels within any local block.
+Otherwise, fixing the label array, it performs the following tests for
+\emph{all} rows $i$ of that color and all seeds $\alpha$.
+\begin{enumerate}
+\item For each $x\in S_i$, find the roles whose requested packet occurs
+      at $w$. If some wire has fewer than $G$, skip this row and seed.
+\item On each wire use the \emph{first} $G$ such roles in the fixed
+      order. Interpolate from their requested payloads. Return the
+      coefficient of degree $G-1$ and the evaluations on the other
+      $G-1$ roles. These coordinates form a basis permutation.
+\item Pass only in the qubit subspace of the recovered symbols, and
+      there apply the pass $\id-h_i$ in input port order. Leave the
+      remaining coordinates alone and undo the change of basis.
+\end{enumerate}
+The color check acts coherently on the payload within each label block.
+In a legal block its pass projector is the product of these passes.
+The factors act on disjoint registers by the row coloring and the
+bijection in~\eqref{eq:request}.
+
+\begin{definition}[One-block list]\label{def:list}
+At every site put one symmetry check and $g$ color checks, each of
+weight $1/(2NJ)$. For every unordered pair $\{w,w'\}$, including a loop,
+with $(Q^2)(w,w')>0$, put a symmetry check on the union of its sites of
+weight
+\[
+      \frac{(2-\ind{w=w'})(Q^2)(w,w')}{2N}.
+\]
+A loop reads the site once. Retain the occurrences separately even
+when they have the same support or a zero reject projector.
+\end{definition}
+
+The vertex checks have total weight $1/2$. Symmetry of $Q^2$ makes
+the pair weights sum to the other half. Their distribution is that of
+two independent destinations from one uniformly random source, forgetting
+their order and multiplying the resulting law by $1/2$.
+
+\subsection{Repetition on the same sites}\label{sec:repeat}
+
+The matrix $F^2Q^2$ is integral with row sums $F^2$. A site meets at most
+$J+F^2$ checks, so the physical checks admit a greedy coloring with
+$\chi=2(J+F^2)+1$ colors, disjoint supports within each color. This
+coloring is distinct from the $g$ colors of input rows. It is used only
+to analyze repetition. Choose
+\[
+ C_G=10^6 k^2RgJ F^{kG+10},\qquad s=GC_G,\qquad t=1+\chi s .
+\]
+For each occurrence $P_r$ of $A$ put
+\[
+ P_r^{[t]}=\id-(\id-P_r)^{\otimes t},\qquad
+ K=\sum_r w_rP_r^{[t]} .
+\]
+Regroup the $t$ registers of each site as a single larger site. In this
+order $P_r^{[t]}$ is a projector on the same one or two ports as $P_r$.
+It rejects if at least one register rejects that occurrence. The number
+of checks, their weights and their overlap are unchanged.

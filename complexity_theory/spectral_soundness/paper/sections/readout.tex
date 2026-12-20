@@ -1,0 +1,97 @@
+\subsection{Projection and a common decoder}\label{sec:readout}
+
+At the meeting site, permutation symmetry is only approximate.
+A global projection would charge errors on wires outside the tested row.
+A trace-preserving decoder lets us charge only the row's wires.
+
+\Needspace{8\baselineskip}
+For one all-light row $i$ keep all the slots of each $x\in S_i$ at
+sites in $M_x$, separately in each role. Let $\Pi_i$ project these
+blocks to distinct labels and permutation symmetry. Set
+$L_i=\norm{(\id-\Pi_i)\psi}^2$. To bound it, collect the vertex
+symmetry checks on the components and the undamaged pair checks inside
+them. Let $e_i$ be the sum of their \emph{unweighted} rejections on
+$\psi$, counting a check only once in the union.
+
+\begin{lemma}[Projection loss]\label{lem:projection}
+For every all-light row, $L_i\le100kRF^6 e_i$.\proofref{proof:projection}
+\end{lemma}
+The retained slots of a block are connected by exchanges certified by
+surviving checks. Each exchange moves the state by at most $2\sqrt{e_i}$
+in norm. Routing a permutation along paths, then averaging, controls the
+distance to full symmetry. To bound collisions, move a specified pair
+of slots to adjacent positions where a check can see their labels.
+The squared losses, not their square roots, enter the final estimate.
+
+\subsubsection*{The channel}
+On every light wire project onto the retained symmetry and distinctness
+subspace. On failure reset that wire to zero. Also reset heavy wires.
+On success sort the retained packets and record which labels are present.
+Keep the placement and unused registers in the environment. Draw one
+uniform seed for \emph{all} wires. For each light successful wire read
+the first $G$ retained roles with their requested labels. If there are
+too few roles, or the recovered symbol is outside the qubit subspace,
+reset. Record failure flags and the discarded data: the operation does
+not condition on success.
+
+This gives one normalized state $\rho_{\rm dec}$ on the padded sources.
+For fixed seed the wire operations are on disjoint registers. When
+evaluating a row we may forget the operations on the other wires because
+they preserve trace. We therefore need the success projection only on
+the wires of this row.
+
+\subsection{Exposure at the meeting site}\label{sec:exposure}
+
+Fix an all-light row $i$. Let $R_i$ be the surviving color reject
+projector at $w_i$ for the color of $i$. The example in
+Figure~\ref{fig:roles} rules out comparing two arbitrary interpolations.
+We instead expose the very same labels and roles at $w_i$.
+
+\begin{lemma}[Local exposure]\label{lem:readout}
+For the common decoded state and every all-light row $i$,
+\[
+ \tr(h_i\rho_{\rm dec})\le
+ \underbrace{\frac8G\sum_{x\in S_i} f(x)}_{\text{missing requests}}
+  +\underbrace{2 F^{kG}\norm{R_i\psi}^2
+   +(1+2F^{kG})L_i}_{\text{readout and projection}} .
+\]
+Here $h_i$ acts on the relabeled ports.\proofguide{app:readout}
+\end{lemma}
+
+\subsubsection*{Shortage of requests}
+After successful projection each retained block for $x$ has at least
+$F(1-f(x))$ distinct labels. Fix those label sets. Under the uniform
+common seed the number of missing requests has mean and variance at most
+$Rf(x)$ by pairwise independence. A shortage requires at least $G$
+misses, at least $G/2$ above their mean since $x$ is light. Chebyshev's
+inequality gives at most $4Rf(x)/G^2\le8f(x)/G$. Sum over the operands.
+No placement has yet been prescribed.
+
+\subsubsection*{Matching the two decoders}
+Fix a successful sector of retained label sets and a seed with enough
+roles. Once packets are sorted, invariance under whole-packet
+permutations makes the amplitudes equal across all placements of
+the labels, with the sorted payload and \emph{every exterior coordinate}
+held fixed. Thus uniform placement factors from an arbitrary quantum
+state of the remaining registers.
+
+Designate one slot at $w_i$ for each of the selected wire-role pairs.
+There are at most $kG$ requests, in different blocks. They land in
+their designated slots with probability at least $F^{-kG}$.
+Designated-slot exposure implies site exposure: every component choice
+is visible locally. Conversely, every locally visible role is in the component
+list, since we retained all the slots of that wire at $w_i$. Thus the local first $G$ are the
+component first $G$.
+
+On legal label arrays the physical color test contains exactly this
+activated test. On illegal arrays it rejects outright. Uniformity of
+placement with the sorted payload fixed lets us bound the available
+branch by
+\[
+ F^{kG}\norm{R_i\Pi_i\psi}^2
+ \le 2 F^{kG}\bigl(\norm{R_i\psi}^2+L_i\bigr).
+\]
+The inequality follows by writing $\Pi_i\psi=\psi-(\id-\Pi_i)\psi$ and
+using contraction. Adding the missing requests and the lost mass $L_i$
+gives the lemma. The factor $F^{kG}$ multiplies only errors measured
+by surviving checks.

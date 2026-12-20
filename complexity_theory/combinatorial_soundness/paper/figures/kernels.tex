@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small,>=Stealth]
+  \begin{scope}[shift={(0,0.28)}]
+    \fill[ink!5] (0,0) -- (0:1.55) arc (0:34:1.55) -- cycle;
+    \draw[leftface,line width=1pt] (-.45,0) -- (4.28,0) node[right] {$\ker P$};
+    \draw[rightface,line width=1pt] (214:.45) -- (34:4.15) node[right] {$\ker Q$};
+    \draw[ink,->,line width=.95pt] (0,0) -- (17:3.85) node[right] {$\psi_*$};
+    \draw[ink!70] (0:1.55) arc (0:34:1.55);
+    \node[fill=white,inner sep=1pt] at (17:1.55) {$\theta$};
+    \fill[ink] (0,0) circle (1.45pt);
+  \end{scope}
+  \begin{scope}[shift={(7.28,0)},x=5.1cm,y=4.4cm]
+    \draw[->,ink] (-.04,0) -- (1.12,0) node[right] {$\theta$};
+    \draw[->,ink] (0,-.045) -- (0,.67);
+    \node[below left] at (0,0) {$0$};
+    \draw[ink!45,densely dotted] (1,0) node[below,ink] {$\pi/2$} -- (1,.5);
+    \node[left] at (0,.5) {$1/2$};
+    \draw[rightface,line width=1.1pt] (0,.5) -- (1,.5);
+    \node[rightface,above] at (.55,.5) {minimum violated weight};
+    \draw[ink,line width=1pt,domain=0:1,samples=60] plot (\x,{sin(45*\x)^2});
+    \node[ink,anchor=west] at (.03,.27) {ground energy};
+    \filldraw[fill=white,draw=rightface,line width=.9pt] (0,.5) circle (2pt);
+    \fill[ink] (0,0) circle (1.8pt) (1,.5) circle (1.8pt);
+  \end{scope}
+\end{tikzpicture}

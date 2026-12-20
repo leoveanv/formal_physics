@@ -1,0 +1,87 @@
+\section{Counting the loss and assembling the theorem}\label{app:soundness}
+
+\subsection{Proof of Proposition~\ref{prop:charge}}\label{app:charge}
+
+Apply Lemma~\ref{lem:common} on the component provided by
+Proposition~\ref{prop:component}, with the same $x$ used to define $T$.
+Let $E$ be the set of positive-arity occurrences whose reindexed projectors
+do not annihilate the resulting vector $\varphi$. Every member of $E$
+contains an active qubit in $I$, by the lemma and the definition of $I$.
+
+If a qubit occurs at all, choose one occurrence containing it. Every other
+occurrence containing that qubit overlaps the chosen one. Thus there are
+at most $\Delta+1$ occurrences at any one qubit. Taking a union over the
+active members of $I$ gives $|E|\le(\Delta+1)|I|$, even when a term
+contains several inaccessible qubits.
+
+For an orthogonal projector $P$ we have
+$\langle\varphi,P\varphi\rangle=\norm{P\varphi}^2\le\norm\varphi^2$.
+Using the equality of raw energies in \S\ref{app:exceptions} and the
+variational principle, we obtain
+\[
+  Mu=\lambda_{\min}(\Hact)
+     \le\frac{\langle\varphi,\Hact\varphi\rangle}{\norm\varphi^2}
+     =\sum_{i\in E}\frac{\norm{h_i\varphi}^2}{\norm\varphi^2}
+     \le |E|\le(\Delta+1)|I| .\quad\text{\qedsymbol}
+\]
+
+\subsection{Proof of Proposition~\ref{prop:gain}}\label{app:gain}
+
+If $\eps\ge\capval$ there is nothing to prove. Otherwise the state is
+nonzero, so some $x$ has nonzero amplitude. For this $x$ we can combine
+Proposition~\ref{prop:charge}, Proposition~\ref{prop:sampling} and
+\eqref{eq:missing}:
+\[
+  Mu\le (\Delta+1)\,N\cdot64(31/32)^{2p}\cdot3168\eps .
+\]
+The input has $a\le kJ\le kM$ active qubits, by counting ports. For
+$a\ge1$, $\ceil{\sqrt a}\le2\sqrt a$, hence $N\le4kM$.
+Use $4\cdot64\cdot3168=811008$, divide by $M>0$ and rearrange.
+Replacing $k$ by $\max(1,k)$ only weakens the resulting estimate.
+The violation counted in this argument is exactly $\wt(\psi)$ since
+all $12V$ occurrences have weight $1/(12V)$.\qed
+
+\subsection{Proof of Theorem~\ref{thm:main}}\label{app:assembly}
+
+Choose the schedule of Definition~\ref{def:schedule} and the machine of
+Proposition~\ref{prop:generator}. Appendix~\ref{app:generation} proves its
+correctness and the resource bounds without any assumption on $u$.
+The branch decision depends only on input data and this schedule.
+
+For $u=0$ a scalar identity cannot occur. The all-zero and small cases
+give zero output energy by \S\ref{app:exceptions}. In the main case,
+$\lambda_{\min}(\Hact)=0$. A corresponding unit eigenvector is annihilated
+by every active term, since its energy is a sum of squared norms.
+Proposition~\ref{prop:honest} supplies a common nonzero vector for the
+output checks. Their weighted sum is positive semidefinite and has this
+vector in its kernel. Thus its least eigenvalue is zero.
+
+For $u>0$ the all-zero case is impossible. The other exceptional outputs
+have violated weight at least $1/2$ on every unit state, more than the cap.
+For the main case write $h=\bits(n+2)$ and $R=32/31$. Since
+$h\ge\log n$ and $p\ge(\log_2 h)/16-1$,
+\[
+ R^{2p}\ \ge\ R^{-2}h^{\log R/(8\log 2)}
+          \ \ge\ (31/32)^2(\log n)^\alpha .
+\]
+Substitution in Proposition~\ref{prop:gain} gives exactly the claimed
+$g$ and $\capval$. The same output works for every value of the energy
+parameter.\qed
+
+\subsection{Proof of Corollary~\ref{cor:violations}}\label{app:violations}
+
+It suffices to consider $\nu_{\rm in}>0$ and $\wt(\psi)<\capval$.
+The input then has no common zero. In the exceptional cases of
+\S\ref{app:exceptions} every unit output vector would therefore violate
+weight at least $1/2$, so we are on the host branch.
+
+Normalize the witness $\varphi$ of \S\ref{app:charge}, tensor it with
+any unit vector on the unused qubits and restore the original wire order.
+The resulting unit vector $\xi$ violates exactly the occurrences in $E$:
+the unused wires carry identities and all scalar terms are zero. Hence
+\[
+  M\nu_{\rm in}\le\bigl|\{i:h_i\xi\ne0\}\bigr|=|E|\le(\Delta+1)|I|.
+\]
+Starting with this count in place of the energy bound in \S\ref{app:gain}
+and applying the same schedule as in \S\ref{app:assembly} gives the
+claimed constants.\qed

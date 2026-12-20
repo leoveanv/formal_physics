@@ -1,0 +1,46 @@
+\section{Complexity and limitations}\label{sec:cost}
+
+\subsection{Site width and overlap}
+
+There are at most $N(J+F^2)\le4n(J+F^2)$ checks on the active branch
+and at most $\chi-1$ other checks meeting any one of them. A site stores
+$F$ packets in each of $R$ roles per block, and each packet contains one
+label and $F$ payload symbols. The resulting width in qubits is
+\begin{equation}\label{eq:width}
+                W=tRF(F+1)\log_2 F .
+\end{equation}
+The site dimension is $2^W$. Since $\log F=O_{k,\Delta}(G)$ and the
+largest exponent of $F$ in this product is $kG+O(1)$, we have
+$W=\exp(O_{k,\Delta}(G^2))$. For $k=2,\Delta=0,G=2$ the schedule already
+gives $F=2048$ and $10^{69}<W<2\cdot10^{69}$.
+
+\subsection{Access to the checks}
+The producer emits a header, an address dictionary and an ordered table
+of input rows. The interpretation fixes every weight, port and matrix.
+For a requested matrix one can scan the retained rows, construct just
+the factors that might act at the site, and use bounded-size expressions
+in the entries of the original projectors.
+
+\begin{proposition}[Local access]\label{prop:cost}
+At fixed $k,\Delta,G$ the compact description takes polynomial bit time
+in the original explicit input length $L$. Supports and exact weights
+can be recovered in polynomial time in $L$. With the promised entry
+reader, local projectors and their reflections can be approximated in
+operator norm to $2^{-b'}$ in polynomial bit time in $L+b'$, using
+input entries to $b'+O_{k,\Delta,G}(1)$ bits of absolute precision.
+\proofref{proof:cost}
+\end{proposition}
+The exact symbolic Hamiltonian preserves zero energy. Numerical
+approximations to its checks need not be projectors. We measure runtime
+in the original input length $L$ because the output can encode an entire
+suffix of scalar zeros by one count.
+
+\subsection{Limits of a single step}
+
+The input is a uniform list on qubits. The output has rational weights on
+larger sites. Applying Theorem~\ref{thm:main} again would require a return
+to the input class while retaining a sufficient fraction of the amplified
+promise. Treating the output width as a new constant changes the locality
+and overlap parameters that determine $c$. For fixed $G$, the guaranteed
+lower bound on an inverse-polynomial promise remains inverse polynomial.
+The completeness guarantee applies at $u=0$.

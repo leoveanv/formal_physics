@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1cm,y=-1cm]
+\node[labeltext] at (7.3,0) {One amplitude function\quad $\varphi(abc)=\psi(B_x(abc))$};
+\foreach \z/\j/\val in {000/0/0,001/1/+1,010/2/-1,011/3/0,100/4/+1,101/5/0,110/6/0,111/7/0}{
+  \node[note] at (1.7+\j*1.6,.64) {$\z$};
+  \draw[ink!40] (.9+\j*1.6,.98) rectangle (2.5+\j*1.6,1.73);
+  \ifnum\j=2\relax\else\node[note] at (1.7+\j*1.6,1.35) {$\val$};\fi
+}
+\fill[sea!13] (4.11,.99) rectangle (5.69,1.72);
+\node[sea] at (4.9,1.35) {$\boldsymbol{-1}$};
+
+\draw[route,sea] (4.9,1.75) -- (4.9,2.02) -| (3.55,2.57);
+\draw[route,sea] (4.9,2.02) -| (11.05,2.57);
+\fill[sea] (4.9,2.02) circle(1.7pt);
+\node[labeltext] at (3.55,2.90) {Gather $A,B$ \quad fix $c=0$};
+\node[labeltext] at (11.05,2.90) {Gather $B,C$ \quad fix $a=0$};
+\foreach \x in {0,7.5}{
+  \node[note,slate] at (\x+1.65,3.54) {pair};
+  \node[note,slate] at (\x+3.55,3.54) {index};
+  \node[note,slate] at (\x+5.25,3.54) {entry};
+  \draw[ink!35] (\x+.55,3.86)--(\x+6.6,3.86);
+  \draw[rust,thick] (\x+5.92,4.92)--(\x+6.08,4.92)--(\x+6.08,5.61)--(\x+5.92,5.61);
+  \node[rust,anchor=west] at (\x+6.04,5.27) {$0$};
+}
+\fill[sea!10] (.62,4.62) rectangle (5.84,5.22);
+\fill[sea!10] (8.12,5.31) rectangle (13.34,5.91);
+\foreach \i/\pair/\l/\r/\a/\b in {0/00/000/000/0/0,1/01/010/001/-1/+1,2/10/100/010/+1/-1,3/11/110/011/0/0}{
+  \foreach \x in {1.65,9.15}\node[note] at (\x,4.23+\i*.69) {$\pair$};
+  \node[note] at (3.55,4.23+\i*.69) {$\l$};
+  \node[note] at (11.05,4.23+\i*.69) {$\r$};
+  \node[note] at (5.25,4.23+\i*.69) {$\a$};
+  \node[note] at (12.75,4.23+\i*.69) {$\b$};
+}
+\node[rust] at (3.55,7.04) {$\varphi_{010}+\varphi_{100}=0$};
+\node[rust] at (11.05,7.04) {$\varphi_{001}+\varphi_{010}=0$};
+\end{tikzpicture}

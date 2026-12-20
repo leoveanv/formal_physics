@@ -1,0 +1,118 @@
+\section{Polynomial shares and reversible recovery}\label{app:shares}
+
+\subsection{The field and its binary representation}\label{app:field}
+
+Let $\ell=16^p$, $d=4p+1$ and $m=\ell/2$. A mask $j$ denotes the
+polynomial over $\F_2$ with coefficient of $X^i$ equal to bit $i$ of $j$,
+starting at the least significant bit. Among the masks in
+$[2^d,2^{d+1})$, take the first whose polynomial has no divisor with
+mask in $[2,2^{\floor{d/2}+1})$. This is precisely the test for an
+irreducible monic polynomial of degree $d$: a proper factorization has
+a factor of positive degree at most $d/2$.
+
+For existence, in a splitting field the roots of $X^{2^d}-X$ are distinct
+(the derivative is $-1$), and form a field since the $2^d$-power map
+respects addition and multiplication. The Frobenius orbits on these
+roots have lengths dividing $d$. Those of proper length contain altogether
+at most $\sum_{j=1}^{\floor{d/2}}2^j<2^d$ elements, since a root with
+orbit length $j$ solves $X^{2^j}=X$. An orbit of length $d$ gives an
+irreducible polynomial: the product of its linear factors has coefficients
+fixed by Frobenius, hence in $\F_2$, and every binary polynomial vanishing
+at one orbit member vanishes at all. The search thus succeeds.
+
+Reduce modulo the chosen polynomial to obtain $F$. Its $2^d=2\ell$
+elements have unique masks of $d$ bits. Addition is bitwise exclusive-or.
+For multiplication add the shifts of one mask selected by the bits of
+the other and cancel leading terms with shifted copies of the modulus,
+in descending degree. Each cancellation preserves the residue and removes
+the current highest term. The resulting mask is the unique remainder.
+Nonzero $v$ has inverse $v^{2^d-2}$ by the order of the multiplicative
+group. In particular the masks $1,\ldots,\ell$ in Definition~\ref{def:code}
+are distinct nonzero field elements, not the successive sums of $1$ in
+a field of characteristic two.
+
+\subsection{Coordinates of the decoder}\label{app:decoder}
+
+For an ordered list $S$ of $m$ distinct points and any list $R$ of
+points, let $E_{S\to R}$ take the values of a polynomial of degree less
+than $m$ on $S$ to its values on $R$. In coordinates,
+\[
+ (E_{S\to R}v)_y
+  =\sum_{x\in S}v_x\prod_{\substack{x'\in S\\x'\ne x}}
+                   \frac{y-x'}{x-x'}\qquad (y\in R).
+\]
+The denominators are nonzero. The displayed polynomial takes the specified
+values on $S$, and uniqueness follows from the root bound. When $R$ also
+has $m$ distinct points the map is invertible, with inverse $E_{R\to S}$.
+
+\newpage
+\begin{definition}[Reversible decoder]\label{def:decoder}
+List the nodes of $K$ in label order. Split them into the first $m$ nodes
+$P$ and the remaining $\ell/4$ nodes $R$. Concatenate the omitted nodes
+and the retained nodes, each in label order. Form $Y$ by prepending zero
+to the first $m-1$ entries of this concatenation. For retained values $(v_P,v_R)$
+set
+\begin{equation}\label{eq:decoder}
+ D_K(v_P,v_R)=
+ \bigl(E_{P\to Y}v_P,\ v_R+E_{P\to R}v_P\bigr).
+\end{equation}
+The first bit is the low bit of the first symbol. Wire order is lane first,
+then increasing bit number within that lane.
+\end{definition}
+
+The list $Y$ has $m$ distinct elements. It contains every omitted node,
+since $\ell/4\le m-1$. The inverse of~\eqref{eq:decoder} first reconstructs
+$v_P$ from the first block by $E_{Y\to P}$, then adds $E_{P\to R}v_P$
+to the residual block again. This verifies invertibility on arbitrary data.
+
+To implement this permutation, use the wires of $P$ as pivots. In the
+chosen basis, interpolation is a binary linear map. Its column at wire $i$ is obtained
+by applying the formula to the unit mask $2^i$, packing the field elements
+in successive $d$-bit groups. For each one-entry of the matrix
+$E_{P\to R}$, XOR the corresponding pivot bit into the corresponding
+residual bit. The controls are unchanged, so these gates perform exactly
+the second update in~\eqref{eq:decoder}. On the pivot bits reduce the
+binary matrix of $E_{Y\to P}$ to the identity by row swaps and row
+additions. At column $i$, the first $i$ columns have already been reduced;
+invertibility gives a pivot in a remaining row. Swapping it into place and
+clearing the column preserves the earlier columns. The product of these
+row operations is the inverse matrix $E_{P\to Y}$. Performing the
+operations on the bit vector therefore gives the first update.
+
+Every gate uses only the ordered list of chosen wires. Relabelling the
+wires conjugates each gate by the same relabelling and thus conjugates
+their composition. No bit outside that list changes, and the output on
+the list depends only on the input there. In particular two decoders on
+disjoint lists commute, even when their wires occupy the same slot.
+
+\subsection{Proof of Lemma~\ref{lem:decode}}\label{app:decode}
+
+Different pairs $(z,c)$ in Definition~\ref{def:code} give distinct full
+evaluation strings by polynomial uniqueness. This proves normalization
+and orthogonality of the two codewords. On one such string, the second
+block of~\eqref{eq:decoder} vanishes and the first consists of $z$ followed
+by the $m-1$ values on $Y\setminus\{0\}$, in target order. Call the latter
+list $e$. For fixed $z$ the map $c\mapsto e$ is bijective: prescribing
+$z$ and $e$ specifies a unique polynomial of degree less than $m$.
+The omitted shares are coordinates of $e$; denote this projection by
+$\rho_K(e)$.
+
+The field symbol $z$ is encoded as the bit $z$ followed by $d-1$ zero
+bits. With a fixed reordering of the other wires the environment is
+therefore
+\[
+ \ket{\eta_K}
+  =|F|^{-(m-1)/2}\sum_{e\in F^{m-1}}
+     \ket{0^{d-1}}\ket e\ket{0^{d\ell/4}}\ket{\rho_K(e)} .
+\]
+This expression has no dependence on $z$, including in its phases.
+Linearity gives the same factorization with an arbitrary reference
+register entangled with the encoded bit. The wire assertion follows from
+the gate description above.\qed
+
+\subsubsection*{A useful consequence}
+For a fixed mask one can change the constant term from $z$ to $z'$
+without changing any omitted share or any decoded bit except the first.
+Keep $e$ fixed and interpolate on $Y$ again. This operation is bijective,
+with inverse given by restoring $z$. Each local readout uses the
+bijection for its chosen mask.

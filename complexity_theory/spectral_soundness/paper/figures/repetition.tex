@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\title/\val/\post in {0/Concentrated/1/1,7.55/Diffuse/.125/.41382}{
+  \begin{scope}[xshift=\x cm]
+  \node[labeltext] at (3.4,2.4) {\title};
+  \foreach \b in {0,3.98}{
+    \draw[ink!35] (\b,1.92)--(\b,.42)--(\b+2.72,.42);
+    \draw[ink!35,densely dotted] (\b,1.92)--(\b+2.72,1.92);
+  }
+  \foreach \j in {0,...,7}{
+    \pgfmathsetmacro{\cond}{ifthenelse(\val==1 && \j>0,0,\val)}
+    \pgfmathsetmacro{\res}{ifthenelse(\val==1 && \j>0,0,\post)}
+    \fill[sea] (.08+\j*.33,.42) rectangle (.32+\j*.33,{.42+1.5*\cond});
+    \fill[rust] (4.06+\j*.33,.42) rectangle (4.30+\j*.33,{.42+1.5*\res});
+  }
+  \draw[route] (2.91,1.1)--(3.8,1.1);
+  \node[note] at (3.35,1.48) {$t=4$};
+  \node[note] at (1.36,.06) {$1/8$};
+  \end{scope}
+}
+\node[note] at (5.34,.06) {$1/8$};
+\node[note] at (12.89,.06) {$1-(7/8)^4$};
+\node[note,anchor=east] at (0,1.92) {$1$};
+\node[note,anchor=east] at (0,.42) {$0$};
+\end{tikzpicture}

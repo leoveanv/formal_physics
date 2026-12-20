@@ -1,0 +1,59 @@
+\section{Proof of Proposition~\ref{prop:honest}: exact completeness}\label{app:honest}
+
+Let $\chi\ne0$ be a vector on the active register with $h_i\chi=0$ for
+all $J$ terms. We construct a host vector and verify the readout
+equation with the environment fixed.
+
+\subsubsection*{The honest vector}
+Choose a bijection $e:[V]\times[b]\to[bV]$ from slot positions to
+addresses, a selector value at each site, a logical string $z\in\{0,1\}^a$
+and an independent coefficient list $c_r\in F^{m-1}$ for every active
+qubit $r$, where $m=\ell/2$. At address $h<N$, lane $w$ has value
+\[
+  \begin{cases}
+    f_{z_r,c_r}(\xi_w) & \text{if }r=\pi_w^{-1}(h)<a,\\
+    0 & \text{otherwise}.
+  \end{cases}
+\]
+All lanes at $h\ge N$ are zero. Assign this configuration amplitude
+$\chi(z)$, and assign zero to configurations not of this form. Denote the
+vector by $\Psi$.
+
+This prescription is unambiguous. Addresses and selectors determine
+their own choices. For each source $r$, one can read the entire list of
+$\ell$ evaluations by following its prescribed lane at every label. These
+determine its polynomial of degree less than $m$, hence $z_r$ and $c_r$.
+Thus distinct choices produce distinct configurations. In particular
+$\Psi\ne0$.
+
+Permuting slots acts only on the address bijection and the positions of
+the corresponding payloads. Permuting the possible values of one selector acts only
+on that selector. Both operations preserve the logical string and map
+the set of honest configurations bijectively to itself. They also preserve its
+complement. The rotation, swap and selector checks thus annihilate $\Psi$.
+The address check does as well, since $e$ is a bijection.
+
+\subsubsection*{Readout}
+Fix a site and a successful control block as in Definition~\ref{def:block}.
+Hold the rest of the configuration and every decoded payload bit off $F_i$
+fixed. We must show that the column in~\eqref{eq:readkernel}, as the
+decoded bits on $F_i$ vary, is killed by $\loc i$. An identically zero
+column needs no further work. Otherwise choose a nonzero entry and recover
+the honest configuration representing it, with logical string $z$.
+
+For any replacement $y$ of the $h$ operand bits let $z'=z[S_i\gets y]$.
+In each operand polynomial replace the constant term by the new bit and
+refit the other coefficients as in \S\ref{app:decode}, using that operand's
+mask. Leave every other polynomial fixed. The omitted shares stay unchanged;
+all retained shares of each operand are at the chosen site. Distinct operands
+use disjoint lanes, even if some of those lanes share a slot. The new
+configuration therefore has the same addresses, selectors and exterior.
+After decoding it agrees on every wire off $F_i$ and has $y$ on $F_i$.
+
+Since $D$ is invertible, this is precisely the configuration used to
+evaluate the column at $y$. Its amplitude is $\chi(z')$, including when
+this number is zero. The full column is therefore
+$(\chi(z[S_i\gets y]))_y$, which is killed by $\loc i$ by
+Lemma~\ref{lem:column}. This proves~\eqref{eq:readkernel} for every
+successful block. The other blocks are zero. Thus every check annihilates
+the nonzero vector $\Psi$.\qed

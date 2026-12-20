@@ -1,0 +1,97 @@
+\section{Summing the losses and choosing the gain}\label{app:accounting}
+
+\begin{proof}[Proof of Lemma~\ref{lem:deletion}]
+Discard the scalar zeros and move the active qubits to the front,
+preserving port order within each row. Replacing idle qubits by padding
+preserves the raw minimum $Mu$ since tensoring with identity only
+repeats eigenvalues.
+
+Evaluate every row on the same normalized state $\rho_{\rm dec}$ of
+Appendix~\ref{app:readout}. The variational principle gives
+\[
+                 Mu\le\sum_i\tr(h_i\rho_{\rm dec}).
+\]
+
+Let $T$ be the heavy sources. Every row meeting $T$ contributes at most
+one, and there are at most $g|T|$ such rows. Sum the first term of the
+readout estimate over the other rows. Counting each source at most $g$
+times, the two charges together, after division by $M$, are at most
+\begin{align*}
+ \frac{g}{M}\left(|T|+\frac8G\sum_x f(x)\right)
+ &\le \frac{gN}{M}\left(\frac{4C_v}{\eta^2}+8\right)\frac qG\\
+ &\le 4kgC_0\left(\frac{4C_v}{\eta^2}+8\right)\frac{\delta}{G}.
+\end{align*}
+Here we used Lemma~\ref{lem:meeting}, $\sum_x f(x)=Nq$ and
+$N\le4kM$. Padded sources only increase the upper bound.
+
+For the other terms put $a_r=\norm{P_r\psi}^2$ for an undeleted check.
+A site supporting packets from $x$ has $F\mu_x(w)\ge1$ slots in
+each role for $x$. The column sum is $F$, so there are at most $F$
+such $x$. A check counted in $e_i$ has at least one endpoint supporting
+a wire of $i$. There are at most two endpoints and at most $g$ rows
+per visible wire. Thus a fixed check occurs in at most $2Fg$ of the
+sums $e_i$, regardless of the number of paths using it in a permutation
+argument. For $R_i$ the same count applies: the row is nonempty and all
+its wires have a slot at $w_i$. Both assignments use only undeleted
+checks by the choice of components.
+
+Since $F^2Q^2=(FQ)^2$ is integral, each positive pair weight is at
+least $1/(2NF^2)$, including a loop. The vertex weight is $1/(2NJ)$.
+Consequently
+\[
+  \sum_{r\notin\D}a_r\le 2NJF^2\eps .
+\]
+Each of $\sum_i e_i$ and $\sum_i\norm{R_i\psi}^2$ over all-light rows
+is bounded by $2Fg$ times this quantity. Write $Z=F^{kG}\ge1$.
+By Lemmas~\ref{lem:projection} and~\ref{lem:readout}, the remaining
+charge after division by $M$ is at most
+\begin{align*}
+ &\bigl(2Z+(1+2Z)100 kR F^6\bigr)
+      \frac{2Fg\cdot 2NJF^2}{M}\,\eps\\
+ &\qquad\le 302 kR ZF^6\cdot16kgJF^3\eps\\
+ &\qquad=4832 k^2RgJ F^{kG+9}\eps \le C_G\eps .
+\end{align*}
+This uses $1+2Z\le3Z$ and $kRF^6\ge1$. Only the residual coefficient
+incurs the exposure factor $F^{kG}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]\phantomsection\label{proof:main}
+Use the exact rational $c$ of~\eqref{eq:ceiling}. All its parameters
+depend only on $k,\Delta$, and $0<c\le1$. For any fixed $G$, the
+deterministic procedure of Appendix~\ref{app:cost} implements the
+following cases. If some scalar row is the identity then $Mu\ge1$ by
+positivity; the weight-one identity output has $v=1$ and the completeness
+premise is impossible. If there are no positive-arity rows and no
+rejecting scalar, then $u=v=0$. Each scalar output has one occurrence
+on one two-dimensional site with no overlap, within the given bounds.
+
+Otherwise apply Proposition~\ref{prop:zero}. In particular the one-block
+count is at most $N(J+F^2)$ by summing incidences, since every check
+has at least one port. A check at one or two sites meets at most
+$2(J+F^2)$ other checks. Greedy coloring therefore uses at most $\chi$
+classes. Allow empty classes. The integer $s=GC_G$ is positive, and
+the number $t=1+\chi s$ of aligned copies, their width, supports and
+weights are exactly those specified in the construction. Repetition
+leaves the number of checks and the overlap bound unchanged. The
+encoded witness for zero works on every copy.
+
+Take any state of the repeated system with cost $p$. Apply
+Lemma~\ref{lem:reserve} to get $\delta+s\eps\le2p$. If
+$\delta>\delta_0$, positivity gives $p\ge\delta/2>\delta_0/2\ge c$.
+Otherwise purify the selected reserve state, retaining the other
+registers as a reference. Lemma~\ref{lem:deletion} gives
+\[
+       Gu\le A_0\delta+s\eps\le 2(A_0+1)p .
+\]
+Thus $p\ge c\min(Gu,1)$ in both cases. Minimizing over all states gives
+the asserted bound on $v$.
+\end{proof}
+
+\begin{proof}[Operator form of Corollary~\ref{cor:double}]
+The reciprocal $D_*=1/c$ is a positive integer. Put
+$j_*=\ceil{\log_2(2D_*)}$, so $j_*>0$ and $c2^{j_*}\ge2$.
+For $u\ge b$ the spectrum of the output is bounded below by
+$c\min(2^{j_*}b,1)$. Subtracting that scalar times the identity leaves
+a Hermitian matrix with nonnegative spectrum. Since $2b\le c$ and
+$2b\le c2^{j_*}b$, we obtain $K\succeq 2b\id$.
+\end{proof}

@@ -1,0 +1,41 @@
+\section{Completeness}\label{sec:complete}
+
+\begin{proposition}[Checks and a common zero]\label{prop:zero}
+On the active branch the one-block checks form a normalized list $A$ of orthogonal
+reject projectors with positive rational weights, at most $J+F^2$ checks
+incident to any site, and at most two sites per check. If $u=0$ there
+is a nonzero state passing every check of $A$ and hence one passing
+every repeated check of $K$.
+\proofguide{app:encoding}
+\end{proposition}
+
+If $u=0$, a common zero of the rows exists because the input energy is
+a sum of squared norms divided by $M$. Restrict to a nonzero column on the
+active wires, normalize, and append zeros on the padded sources. Denote
+this logical state by $\varphi$. Use the product of $F^2$ such states, one
+per seed, and encode their wires as in \S\ref{sec:roles}. For each source and
+role independently superpose uniformly all assignments of the $F$ packets
+to the $F$ prescribed slots. Labels move with their payloads. Every symmetry
+check passes because labels are distinct and the placements have equal
+amplitudes.
+
+Consider a row and seed activated by the labels at one site. For a given
+wire let $T$ be its $G$ selected roles. Changing coordinates on these
+evaluations to the coefficient $b$ of $X^{G-1}$ and the $G-1$ complementary
+evaluations is reversible. Subtracting $bX^{G-1}$ leaves a polynomial of
+degree at most $G-2$, uniquely determined by the complementary values
+after the same subtraction. Thus on a basis secret $b$ the decoded state
+is, up to register order,
+\[
+ \ket b\otimes F^{-(G-1)/2}
+       \sum_{y\in\F^{G-1}}\ket y\ket y .
+\]
+The two copies of $y$ are the reconstructed complement and the actual
+omitted shares. Their joint state is independent of $b$. By linearity this
+recovers a qubit even when it is entangled with the other wires.
+
+The row projector therefore acts on the corresponding operands of
+$\varphi$ and annihilates them in the full state. The argument works
+for every activated row and seed, hence for every color check. Taking a
+tensor power of the resulting one-block zero supplies a common zero of
+$K$. The scalar-zero branch has zero energy directly.

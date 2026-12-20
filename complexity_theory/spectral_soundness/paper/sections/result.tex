@@ -1,0 +1,129 @@
+\section{Main theorem and prior work}\label{sec:result}
+
+An occurrence specifies an ordered list of distinct sites and an
+orthogonal reject projector on these ports. We use the same letter for
+its extension by the identity. Two occurrences meet if their declared
+supports intersect. Overlap counts \emph{other} occurrences meeting a
+given one, not the number of different matrices. The empty support
+allows the scalar zero and identity.
+
+Consider $M\ge1$ equally weighted occurrences on $n\ge3$ qubits.
+Write $S_i$ for the ports of occurrence $i$, $h_i$ for its projector, and set
+\[
+  H=\frac1M\sum_{i=1}^{M}h_i,\qquad
+  u=\lambda_{\min}(H).
+\]
+The list is explicit. Wire names may be binary, and not every qubit need
+occur. Local matrices are specified by finite words with a fixed exact
+interpretation. Scalars are bits. For numerical access we require a uniform
+polynomial-time entry algorithm for the input words, in word length and
+requested precision; this includes explicit complex rational matrices and
+efficiently evaluable algebraic presentations. The input is promised valid.
+
+\begin{theorem}[General spectral amplification]\label{thm:main}
+Fix integers $k\ge2$ and $\Delta\ge0$. There is a rational $c>0$ such
+that for each fixed power of two $G\ge2$ the following holds.
+One deterministic polynomial-time procedure takes any such list of arity
+at most $k$ and overlap at most $\Delta$ to a compact description of
+a weighted ensemble of orthogonal reject projectors on at most two sites
+per check. There are at most $4n$ sites. The overlap and local dimension
+are bounded in terms of $k,\Delta,G$ alone. The weights are positive
+rationals summing to one. For the weighted sum $K$ and $v=\lambda_{\min}(K)$,
+\[
+                 u=0\ \Longrightarrow\ v=0,\qquad
+                 v\ \ge\ c\min(Gu,1).
+\]
+\proofref{proof:main}
+\end{theorem}
+
+The minimum ranges over the entire physical space. In particular it
+includes entangled states outside the code. Here spectral soundness means
+a lower bound on ground energy, not the separation between the two lowest
+eigenvalues. The constant $c$ is fixed \emph{before} the choice of $G$.
+
+\begin{corollary}[Doubling]\label{cor:double}
+Fix $G$ to be the least power of two at least $2/c$.
+For any rational $0<b\le c/2$, the promise zero versus at least $b$
+becomes zero versus at least $c\min(Gb,1)\ge2b$. In the second case
+$K\succeq 2b\id$.
+\end{corollary}
+\noindent
+Indeed both $cGb$ and $c$ are at least $2b$. The procedure does not
+read $b$ or the actual energy. A larger fixed slope is possible by
+increasing $G$ and shrinking the input window accordingly.
+
+\subsection{Comparison with earlier work}
+
+Bafna, Nguyen and Zhang formulated a locality-preserving target for
+combinatorial amplification~\cite[Definition~9.2 and Theorem~9.3]{bnz}.
+Their polylogarithmic gain concerns the weight of violated checks, up to a
+ceiling. Their general completeness bound allows a small error, and they
+also give an exact commuting case. The companion paper on combinatorial
+soundness{%
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \footnote[1]{\href[page=5]{../combinatorial_soundness/paper.pdf}{%
+    \emph{Locality-Preserving Quantum Gap Amplification with Combinatorial Soundness}}
+    (2026), \S3.2.}} uses swap symmetry to obtain a growing gain in violated weight
+with exact completeness. An exact kernel equation can be read on any
+nonzero amplitude; a small energy cannot control the error on a rare
+conditional branch. The packet walk below gives a fixed gain in energy
+by bounding the cost of that conditioning.
+
+\Needspace{7\baselineskip}
+Aharonov, Arad, Landau and Vazirani power constraints on a regular
+expanding interaction graph, with a bound depending on the allowed
+projector family~\cite[Lemma~7.2]{aalv}. Bergamaschi, Metger, Vidick
+and Zhang sample products within commuting layers; their $2t$-fold
+amplification has locality $2tk$~\cite[Theorem~1.2]{bmvz}. Here the walk
+runs on an auxiliary graph even for disconnected inputs. It distributes
+shares of operands rather than sampling a sequence of tests.
+
+In Dinur's classical proof, amplification is combined with alphabet
+reduction~\cite{dinur}. Our output sites have bounded but very large
+dimension for fixed $G$. Section~\ref{sec:cost} gives the width and explains
+the obstruction to iterating this step.
+
+\section{Technical overview: approximate violations}\label{sec:overview}
+
+Suppose a physical state has low energy. The checks with large
+rejection have small total weight. Removing them leaves approximate equations. Chaining such equations
+along paths and conditioning on particular arrangements of the data can
+amplify their errors. Discarding tests also removes information entirely:
+no number of repetitions of a surviving test can restore a deleted one.
+
+To distinguish these effects, introduce an intermediate ensemble
+$A=\sum_r w_rP_r$ of physical reject projectors, with positive weights
+summing to one. We call $A$ one block. Let $\D$ be a set of deleted
+occurrences, and let $\psi$ be a normalized state of one block, possibly
+purified by a reference register. In this case $P_r$ acts trivially on the reference. Define
+\begin{equation}\label{eq:charges}
+ \delta=\sum_{r\in\D}w_r,\qquad
+ \eps=\sum_{r\notin\D}w_r\norm{P_r\psi}^2 .
+\end{equation}
+The survivors keep their original weights. A deleted occurrence contributes
+its full weight to $\delta$ even if it would pass on $\psi$.
+
+The output system groups many blocks at each site. A physical test acts
+on the same occurrence across all blocks. Starting from a low-energy state
+of this system, probe all but one block and delete the checks seen to fail.
+The untouched block, called the \emph{reserve}, is left in a conditional
+state shared by all the surviving tests.
+
+Consider first a product of identical blocks. Probe one occurrence on
+$s$ blocks. If its rejection probability in one block is $a$, the probability
+that it survives the probes and rejects on the reserve is
+\[
+    a(1-a)^s\ \le\ \frac{1-(1-a)^{s+1}}{s+1}.
+\]
+Indeed, the reserve is one of $s+1$ possible positions for a sole failure.
+By contrast, the probability of deleting the occurrence is $1-(1-a)^s$,
+with no divisor $s+1$. Randomizing the probe positions will preserve the
+sole-failure argument even when the blocks are entangled.
+
+Each wire distributes packets of shares among the sites in proportion
+to the walk's endpoint probabilities. A deletion can make some of those
+packets inaccessible. Averaging over the possible positions
+of the source on a path between two destinations limits the number of wires
+with severe damage. The walk supplies the gain on the deletion term that
+the probe experiment cannot supply. Figure~\ref{fig:map} shows how the
+two estimates enter the same energy bound.

@@ -1,0 +1,171 @@
+\section{Surviving sites and whole-packet symmetry}\label{app:damage}
+
+\subsection{A common site for a light row}
+The component kept for a source $x$ must work in every row containing $x$. Its large mass
+under $\mu_x$ alone does not give a common site: the other sources in the row use different
+measures. We will compare all these measures with the same part of the walk law.
+
+\begin{proof}[Proof of Lemma~\ref{lem:meeting}]
+Fix the deleted occurrences $\D$, of original weight $\delta$. Mark $w$ if any of its $J$
+vertex checks was deleted, including tag zero. Let $B(w,w')$ be the event that either
+endpoint is marked or that the unordered pair check was deleted. The last condition is
+false for unsupported pairs. With $x$ uniform on all $N$ sources, including padding, draw
+$w,w'$ independently from $\mu_x$. The joint endpoint law is
+\[
+  \frac1N\sum_{x\in V} Q(x,w)Q(x,w')=\frac{(Q^2)(w,w')}{N},
+\]
+since $Q$ is symmetric. Thus $f(x)=\Pr[B(w,w')\mid x]$ has mean $q$, the probability of
+$B$ under this ordered law. Both endpoint marginals are uniform.
+
+For each deleted pair the combined mass of its orientations is
+$(2-\ind{w=w'})(Q^2)(w,w')/N$, twice its weight even for a loop. Hence pair deletions
+contribute at most $2\delta$. Each marked site has a distinct deleted witness of weight
+$1/(2NJ)$, so there are at most $2NJ\delta$ marked sites. Each marginal assigns them
+mass at most $2J\delta$. Taking the union gives
+\[
+  q\le (2+4J)\delta=C_0\delta.
+\]
+For $\delta\le\delta_0=\eta/(2C_0)$ we have $q\le\eta/2$. Apply Lemma~\ref{lem:walk} to
+the indicator of $B$. Here $\rho=1-10^{-4}/d$, so $2(1+\rho)/(1-\rho)=40000d-2=C_v$.
+Every heavy source has $f(x)>\eta=1/(4kd)$ and contributes at least $(\eta/2)^2$ to the
+sum of squared deviations. Consequently
+\[
+  \frac{\abs{\{x\in V:f(x)>\eta\}}}{N}
+  \le \frac{4\Var f}{\eta^2}\le \frac{4C_v q}{\eta^2 G}.
+\]
+Only this counting step needs the bound on $\delta$.
+
+For each $x$, take the graph on the unmarked sites of $\supp\mu_x$ joining distinct
+$w,w'$ when $B(w,w')$ is false. Indeed, any two support sites have a pair check, since
+$(Q^2)(w,w')\ge Q(w,x)Q(x,w')=\mu_x(w)\mu_x(w')>0$. An isolated site is a component
+even if its loop check was deleted. Choose $M_x$ of maximum $\mu_x$-mass, breaking ties
+once per source, and set $M_x=\varnothing$ if there is no vertex. An undamaged pair
+of draws lies in one component, though the converse can fail if a deleted link has a
+surviving detour. By independence given $x$, summing over the disjoint components $C$ gives
+\[
+  1-f(x)\le\sum_C\mu_x(C)^2
+  \le \mu_x(M_x)\sum_C\mu_x(C)\le \mu_x(M_x).
+\]
+With no vertices the sum is zero and $f(x)=1$. In each role the number of retained slots
+is $F\mu_x(M_x)$, between $F(1-f(x))$ and $F$, since site $w$ contributes exactly
+$F\mu_x(w)$ slots if retained. A light source has $f(x)\le\eta\le 1/4$, so its component
+is nonempty.
+
+Now fix a nonempty row $i$ with all its sources light. Choose $y\in S_i$. For every
+$x\in S_i$ we have $P(x,y)\ge 1/d$: distinct ports are joined by a co-support edge, and
+$P(y,y)\ge 1/2$ covers $x=y$, including a unary row. Keep the first step to $y$ with
+mass $1/d$, followed by any of the positive lengths $1,\ldots,G-1$. This gives the
+common submeasure
+\[
+  \nu(w)=\frac1{dG}\sum_{b=1}^{G-1} P^b(y,w)
+  \le \frac1G\sum_{b=1}^{G-1} P^{b+1}(x,w)\le\mu_x(w),
+\]
+where the first inequality retains just the intermediate site $y$ in the matrix product.
+Summing the stochastic rows gives $\nu(V)=(G-1)/(dG)\ge 1/(2d)$ since $G\ge 2$. Thus
+\[
+  \nu\Bigl(\bigcap_{x\in S_i}M_x\Bigr)
+  \ge \nu(V)-\sum_{x\in S_i}\mu_x(V\setminus M_x)
+  \ge \frac1{2d}-k\eta=\frac1{4d}>0.
+\]
+Choose $w_i$ there before examining any state or labels. It has a slot in every required
+role of each source, and is unmarked, so in particular the color reject $R_i$ survives.
+Scalar rows on this branch are zero, so only nonempty rows need meeting sites.
+\end{proof}
+
+\subsection{From checked exchanges to the row projection}\label{proof:projection}
+Fix a nonempty all-light row $i$. For $x\in S_i$ let $\mathcal E(x)$ consist of the tag-zero
+checks at $w\in M_x$ and every undamaged unordered pair check with both endpoints in
+$M_x$, including surviving loops. For a one-block vector $\psi$ with arbitrary reference, set
+\[
+  \mathcal E_i=\bigcup_{x\in S_i}\mathcal E(x),
+  \qquad e_i=\sum_{r\in\mathcal E_i}\norm{P_r\psi}^2.
+\]
+Both endpoints of a pair must belong to one and the same $M_x$. This is an unweighted
+sum over surviving physical occurrences, with no multiplicity for roles or sources. A
+loop and the vertex symmetry check are separate occurrences even though their operators
+agree. Color checks are not included.
+
+\begin{proof}[Proof of Lemma~\ref{lem:projection}]
+Fix one source $x\in S_i$ and role $\ell$. Regroup the physical tensor factors to expose
+its $b=F\mu_x(M_x)$ retained slots. This is a permutation of registers: the other slots
+of this role, all other blocks and any purifying reference remain present. Write $U_\sigma$
+for the unitary moving the packet at slot $a$ to $\sigma(a)$, label and entire payload
+together, and $E_{ac}$ for the diagonal projection onto equality of the labels at $a,c$,
+regardless of payload. Both act as the identity on the remaining registers.
+
+Join different slots at the same site, and join all slots across each undamaged link of
+$M_x$. This graph is connected: lift a site path by choosing a slot at each intermediate
+site, possible since $F\mu_x(w)$ is a positive integer there. At a single site use the
+vertex symmetry check, even if the loop is lost. Across distinct sites use the pair
+check. In either case the check $r$ for an edge $ac$ belongs to $\mathcal E(x)$. Its
+accepting factor for this block imposes invariance under all permutations of the slots
+on the union of the endpoint sites and distinct labels there. With the other coordinates
+fixed, the swap of $a,c$ is one such permutation and equal labels there are excluded.
+Thus $\id-U_{(a\,c)}$ and $E_{ac}$ both annihilate $(\id-P_r)\psi$. Their operator norms
+are at most $2$ and $1$ by unitarity of the swap and contractivity of the projection. Hence
+\[
+  \norm{(\id-U_{(a\,c)})\psi}^2\le 4\norm{P_r\psi}^2\le 4e_i,
+  \qquad \norm{E_{ac}\psi}^2\le \norm{P_r\psi}^2\le e_i.
+\]
+
+For $b\le 1$ the symmetry and distinctness conditions are vacuous. Suppose $b\ge 2$.
+Take a simple path of length $h$ between distinct slots, with successive edge swaps
+$\tau_1,\ldots,\tau_h$. The word
+\[
+  (\tau_1\cdots\tau_{h-1})\,\tau_h\,(\tau_1\cdots\tau_{h-1})^{-1}
+\]
+exchanges just the endpoints: the conjugating permutation sends the penultimate slot to
+the first and fixes the last. This uses $2h-1\le 2b$ edge swaps since $h\le b-1$. Any
+permutation is a product of at most $b$ transpositions: composing on the left with the
+swap of a moved slot and its image fixes that slot without disturbing any fixed slot.
+Thus at most $2b^2$ edge swaps suffice, with the empty word for the identity.
+For unitaries $U,W$,
+\[
+  \norm{(\id-UW)\psi}\le \norm{(\id-U)\psi}+\norm{U(\id-W)\psi}
+  =\norm{(\id-U)\psi}+\norm{(\id-W)\psi}.
+\]
+Each term therefore uses the original vector, not a state after preceding exchanges.
+Adding norms before squaring yields
+\[
+  \norm{(\id-U_\sigma)\psi}^2\le (2b^2\cdot 2\sqrt{e_i})^2=16b^4e_i.
+\]
+Let $T$ average $U_\sigma$ uniformly over all permutations of the $b$ slots. Inversion
+preserves the average, so $T^*=T$. Left multiplication permutes its summands, so
+$U_\sigma T=T$ for every $\sigma$. Thus $T$ maps into the invariant space, on which it
+acts as the identity, and is its orthogonal projection. The triangle inequality gives
+\[
+  \norm{(\id-T)\psi}\le\frac1{b!}\sum_\sigma\norm{(\id-U_\sigma)\psi}
+  \le 4b^2\sqrt{e_i}.
+\]
+
+For any $a\ne c$ choose $\sigma$ carrying them to an edge $a'c'$: fix $a$ and interchange
+$c$ with the first neighbor on a path from $a$ to $c$, doing nothing if already adjacent.
+Moving the packets moves the equality event: $U_\sigma E_{ac}=E_{a'c'}U_\sigma$.
+Write $U_\sigma\psi=\psi+(U_\sigma-\id)\psi$ and use contractivity to obtain
+\begin{align*}
+  \norm{E_{ac}\psi}^2
+    &=\norm{E_{a'c'}U_\sigma\psi}^2\\
+    &\le 2\norm{E_{a'c'}\psi}^2+2\norm{(U_\sigma-\id)\psi}^2
+     \le 2(e_i+16b^4e_i).
+\end{align*}
+Let $D$ project onto distinct labels in this block. Each basis word violating this
+condition has an equal-label pair, so $\id-D\le\sum_{a\ne c}E_{ac}$, with at most
+$b^2$ summands. Distinctness is permutation invariant, hence $D$ commutes with $T$
+and the block pass projector is $\Pi_{x,\ell}=DT$. The summands in
+$\id-DT=(\id-D)+D(\id-T)$ have orthogonal ranges. Consequently
+\begin{align*}
+  \norm{(\id-\Pi_{x,\ell})\psi}^2
+    &\le \norm{(\id-D)\psi}^2+\norm{(\id-T)\psi}^2\\
+    &\le 2b^2(e_i+16b^4e_i)+16b^4e_i\le 100F^6e_i,
+\end{align*}
+since $2b^2+32b^6+16b^4\le 50F^6$ for $1\le b\le F$. For zero or one slot the loss
+is zero without any edge estimate.
+
+The factors of $\Pi_i=\prod_{x\in S_i}\prod_{\ell=1}^R\Pi_{x,\ell}$ act on disjoint
+registers. In a joint eigenbasis a product fails only if some factor fails. Thus
+\[
+  L_i=\norm{(\id-\Pi_i)\psi}^2
+  \le\sum_{x\in S_i}\sum_{\ell=1}^R\norm{(\id-\Pi_{x,\ell})\psi}^2
+  \le 100kRF^6e_i.\qedhere
+\]
+\end{proof}

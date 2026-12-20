@@ -1,0 +1,32 @@
+\begin{tikzpicture}[font=\small,point/.style={circle,draw=leftface,fill=white,inner sep=2pt,
+ minimum size=5.8mm},line cap=round]
+  \begin{scope}[yshift=1mm]
+    \fill[leftface!6,rounded corners=11pt] (-.75,-.22) rectangle (4.65,2.77);
+    \node[anchor=north west,leftface] at (-.73,2.78) {$U$};
+    \coordinate (u) at (.25,1.66);
+    \coordinate (v) at (1.93,2.05);
+    \coordinate (w) at (3.75,1.63);
+    \coordinate (l) at (1.02,.52);
+    \coordinate (r) at (3.04,.47);
+    \coordinate (m) at (5.45,.82);
+    \draw[ink!60] (u)--(l)--(v)--(r)--(w) (l)--(r);
+    \draw[ink!45,dashed] (r)--(m)--(w);
+    \draw[leftface,line width=1.35pt] (u)--(v)--(w);
+    \foreach \i in {u,v,w} \node[point] at (\i) {$\i$};
+    \foreach \i in {l,r} \fill[leftface] (\i) circle (1.8pt);
+    \draw[rightface,line width=1pt] ($(m)+(-.1,-.1)$)--($(m)+(.1,.1)$)
+       ($(m)+(-.1,.1)$)--($(m)+(.1,-.1)$);
+    \node[below=4pt,rightface] at (m) {marked};
+  \end{scope}
+  \begin{scope}[shift={(7.75,2.86)},x=.95cm,y=.69cm]
+    \foreach \x/\lab in {1/u,2/v,3/w} \node at (\x,0) {$\lab$};
+    \draw[ink!40] (.55,-.48)--(3.45,-.48);
+    \foreach \y/\lab in {1/start,2/$uv$,3/$vw$,4/$uv$}
+      \node[anchor=east] at (.29,-\y) {\lab};
+    \foreach \x/\y in {1/1,2/2,3/3,3/4}
+       \node[draw=leftface,fill=leftface!7,minimum size=5mm] at (\x,-\y) {$X$};
+    \foreach \x/\y in {3/1,3/2,2/3,1/4}
+       \node[circle,draw=rightface,fill=rightface!6,inner sep=1pt,minimum size=5mm] at (\x,-\y) {$Z$};
+    \foreach \x/\y in {2/1,1/2,1/3,2/4} \node at (\x,-\y) {$Y$};
+  \end{scope}
+\end{tikzpicture}

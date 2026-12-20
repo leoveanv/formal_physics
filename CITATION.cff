@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+type: software
+title: "Formal Physics: Lean 4 proofs in mathematical physics and quantum computing"
+message: >-
+  Cite the relevant article below for the mathematical result. For the Lean
+  proof, use complexity_theory/combinatorial_soundness/src/CITATION.cff or
+  complexity_theory/spectral_soundness/src/CITATION.cff.
+authors:
+  - family-names: "Leoveanu-Condrei"
+    given-names: "Claudiu"
+repository-code: "https://github.com/leoveanv/formal_physics"
+license: GPL-3.0-only
+references:
+  - type: unpublished
+    title: "Locality-Preserving Quantum Gap Amplification with Combinatorial Soundness"
+    authors:
+      - family-names: "Leoveanu-Condrei"
+        given-names: "Claudiu"
+    year: 2026
+    license: CC-BY-4.0
+    notes: "Companion paper I. See complexity_theory/combinatorial_soundness/paper.pdf."
+  - type: unpublished
+    title: "Locality-Preserving Quantum Gap Amplification with Spectral Soundness"
+    authors:
+      - family-names: "Leoveanu-Condrei"
+        given-names: "Claudiu"
+    year: 2026
+    license: CC-BY-4.0
+    notes: "Companion paper II. See complexity_theory/spectral_soundness/paper.pdf."

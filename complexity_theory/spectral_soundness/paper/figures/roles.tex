@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm,y=-1cm]
+\foreach \i/\x/\z/\v in {1/5/0/0,2/6.78/1/0,3/8.56/\omega/\omega}{
+ \node[labeltext] at (\x,.3) {role $\i$};
+ \node[note] at (\x,.89) {$\z$};
+}
+\node[note,anchor=west] at (.1,.89) {evaluation point};
+\node[labeltext] at (11.01,.3) {interpolant};
+\node[labeltext] at (13.58,.3) {bit};
+\draw[ink!40] (.15,1.33)--(14.32,1.33);
+\foreach \y/\title/\col/\second/\third/\lineval/\bit in {
+  2/Component/sea/0/\omega/0/0,3.36/Local mismatch/rust/{-}/\omega/z/1,4.72/Site exposure/sea/0/{-}/0/0}{
+  \node[labeltext,anchor=west,\col] at (.1,\y) {\title};
+  \node[draw=\col,fill=\col!7,minimum width=1.27cm,minimum height=.76cm] at (5,\y) {$0$};
+  \node[note] at (11.01,\y) {$p(z)=\lineval$};
+  \node[draw=\col,circle,inner sep=3pt,\col] at (13.58,\y) {$\bit$};
+  \draw[route] (11.96,\y)--(13.04,\y);
+}
+\foreach \y in {2,4.72}{
+ \node[draw=sea,fill=sea!7,minimum width=1.27cm,minimum height=.76cm] at (6.78,\y) {$0$};}
+\node[draw=rust,fill=rust!7,minimum width=1.27cm,minimum height=.76cm] at (8.56,3.36) {$\omega$};
+\node[draw=ink!30,minimum width=1.27cm,minimum height=.76cm] at (8.56,2) {$\omega$};
+\foreach \x/\y in {6.78/3.36,8.56/4.72}
+ \node[note,draw=ink!45,dashed,minimum width=1.27cm,minimum height=.76cm] at (\x,\y) {absent};
+\end{tikzpicture}

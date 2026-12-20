@@ -1,0 +1,91 @@
+\input{figures/map}
+
+\subsection{Separation of deletion and residual energy}\label{sec:separation}
+
+A reserve can pass every surviving check even when $\delta>0$.
+Then $\eps=0$, and only the deletion term remains. At the other
+extreme, when $\delta=0$, increasing the number of probes compensates
+for a large coefficient of $\eps$. These two cases explain the different
+coefficients in the one-block estimate:
+\begin{equation}\label{eq:two-prices}
+              \boxed{\displaystyle u\le A_0\frac{\delta}{G}+C_G\eps}
+              \qquad(\delta\le\delta_0).
+\end{equation}
+Here $A_0,\delta_0$ depend only on $k,\Delta$. The coefficient $C_G$ can
+grow with $G$. The estimate must hold for \emph{every} deletion below the
+cutoff and every state of the reserve.
+
+Let $p$ be the energy of an arbitrary repeated state. With $s$ probes per
+color of checks, Lemma~\ref{lem:reserve} supplies one outcome with
+$\delta+s\eps\le2p$. Thus $s$ changes the residual intercept of the feasible
+region, leaving its deletion intercept fixed.
+
+\begin{center}
+\input{figures/losses}
+\captionof{figure}{For $p>0$, the normalized pairs obey $x+sy\le1$.
+The shaded triangles show the probe bound alone for $s=1,4$. For small
+deletions the energy estimate is linear in $(x,y)$, so bounding the two
+intercepts suffices, even if the cutoff excludes part of the triangle.}
+\label{fig:losses}
+\end{center}
+
+Multiply~\eqref{eq:two-prices} by $G$ and take $s=GC_G$. For a small
+deletion we get
+\[
+  Gu\le A_0\delta+s\eps\le 2(A_0+1)p .
+\]
+This also holds for $p=0$, without dividing by $p$. A larger deletion gives
+$p>\delta_0/2$. Either way, the constant in $p\ge c\min(Gu,1)$ is independent
+of $G$.
+
+\subsubsection*{The cost of combining the errors}
+If conditioning on a rare placement instead led to
+$u\le C_G(\delta/G+\eps)$, even at $\eps=0$ we could deduce only
+$p\ge Gu/(2C_G)$ in the small-deletion case. More probes cannot repair
+that coefficient. The proof must account for missing shares \emph{before}
+it asks that the remaining ones appear at a particular site.
+
+For instance, let $m$ be the probability of a decoding shortage, $r$ the
+unconditional probability of an error on the available branch, and $a>0$
+a lower bound on the chance of exposing that branch to the physical test
+for each fixed payload. A physical rejection probability $e\ge ar$ gives
+$m+r\le m+e/a$. Dividing the entire error budget by $a$ would instead
+charge $m/a$ for a shortage.
+
+\clearpage
+\subsection{Inconsistent decoding and exposure}\label{sec:example}
+
+Suppose a qubit is shared by evaluating a line at three points in a binary
+extension field. Its logical bit is the slope. Any two evaluations recover
+the bit on a codeword. A general physical state, however, may contain the
+word $(0,0,\omega)$ at points $(0,1,\omega)$ with $\omega\ne0,1$. Both
+decoders in Figure~\ref{fig:roles} return legal bits. A check rejecting
+zero would accept the local answer and reject the component answer.
+
+\begin{center}
+\input{figures/roles}
+\captionof{figure}{Take $G=2$. Each decoder chooses the first two available
+roles (filled boxes). The middle row fits $p(z)=z$ instead of $p(z)=0$.
+In the last placement both component choices are visible locally, forcing the
+same interpolation. Role 3 could also be present without changing this choice.}
+\label{fig:roles}
+\end{center}
+
+The component is a connected set of surviving sites for this wire.
+Fix the payloads by label and permute whole packets within the component.
+
+\emph{Site exposure} means that every packet chosen by the component
+decoder is present somewhere at the test site. The local role list is a
+subsequence of the component list. If it contains the first $G$ choices,
+they are also its first $G$ choices. The two decoders then agree even on a
+superposition of malformed payloads.
+
+\emph{Designated-slot exposure} requires each chosen packet to occupy
+a specified slot at that site. This stronger event implies site exposure
+and is the event counted in \S\ref{app:slots}. In a uniformly permuted
+block of at most $F$ slots, the specified slot receives its packet with
+probability at least $1/F$. For at most $kG$ independently permuted
+blocks the joint probability is at least $F^{-kG}$. The resulting
+comparison costs at most a factor $F^{kG}$. We bound shortages of
+available roles separately, before imposing either exposure condition
+(\S\S\ref{sec:readout}--\ref{sec:exposure}).

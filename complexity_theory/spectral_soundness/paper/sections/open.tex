@@ -1,0 +1,26 @@
+\section{Open problems}
+
+\subsubsection*{Exposure with fewer registers}
+Can one compare local and global decoding at a cost polynomial in $G$,
+while retaining the $1/G$ coefficient of deleted weight? Designating
+one slot per request is sufficient, but it ignores all placements outside
+that event. An improvement must continue to apply to inconsistent words
+such as the one in Figure~\ref{fig:roles}.
+
+\subsubsection*{Returning to a uniform qubit instance}
+Can the weighted two-site output be converted to a bounded-overlap,
+uniform qubit list with exact completeness and less loss than the gain
+of the packet walk? Such a conversion would have to control the dependence
+of its constants on $G$, not just the dependence on input size.
+
+\subsection*{Formalization and disclosure}
+The spectral amplification theorem for the clocked generator and
+the reconstruction, expression and precision estimates are formalized in
+Lean~4.\footnote{\url{https://github.com/leoveanv/formal_physics}}
+Appendix~\ref{app:cost} combines these estimates to bound the bit complexity
+of numerical evaluation. The proofs use propositional extensionality, classical choice
+and quotient soundness.
+
+GPT 6.3 Astra assisted with the mathematical argument, Lean formalization,
+writing, figures, correspondence tables and reference checks. The author
+approved the proof strategy and initial Lean declarations.

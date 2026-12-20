@@ -1,0 +1,34 @@
+\section{Introduction}\label{sec:introduction}
+
+Suppose a verifier can bring the qubits $A,B$ together to test one constraint
+and $B,C$ together to test another. What certifies that the two appearances
+of $B$ belong to the same witness? Agreement on the density matrix of $B$
+does not suffice. Two proposed Bell pairs on $AB$ and $BC$ have identical
+marginals on $B$, yet no state realizes both: purity of the first pair
+forces it to factor from $C$.
+
+In classical gap amplification, one new constraint can inspect many parts of
+an assignment and reject if any local condition fails~\cite{dinur}. For
+a quantum analogue we distribute shares of each qubit among sites. We let
+the tests rearrange them, but require every permitted rearrangement to fix
+the state. This symmetry will identify entire columns of complex amplitudes
+across different tests, even when the data are not an encoding of any state.
+
+The conclusion depends on what counts as a violation. Give equal weight to
+two rank-one qubit projectors $P,Q$ whose kernel lines meet at angle
+$0<\theta\le\pi/2$. Every state has positive rejection probability for at least
+one test. A vector on either line violates exactly half the weight, whereas
+the bisector minimizes the average rejection probability.
+
+\begin{center}
+\input{figures/kernels}
+\captionof{figure}{A discontinuity at $\theta=0$. The minimum violated weight jumps
+from zero to $1/2$; the ground energy $\sin^2(\theta/2)$ varies continuously
+(Appendix~\ref{app:angle}). The two curves minimize over the same unit sphere.}
+\label{fig:kernels}
+\end{center}
+
+Our hypothesis concerns input energy. Our conclusion counts output checks
+with \emph{any} positive rejection. Removing those checks leaves exact
+kernel equations. They will hold even on a component of the state whose
+probability is arbitrarily small.

@@ -1,0 +1,171 @@
+\section{Construction of the swap sampler}\label{sec:construction}
+
+There are two geometries. On the index graph each qubit sends its shares
+to many addresses, to limit the effect of erasures. On the host graph a
+permutation can bring many addressed slots to one site. The selector and
+the local projector act only after those two geometries have been specified.
+
+\subsection{The host and index graphs}\label{sec:host}
+
+Let $a$ be the number of active qubits and $J$ the number of positive-arity
+terms. A scalar identity forces positive input energy; in this case output
+one identity check. Without such a term, discard scalar zeros but retain the
+denominator $M$. If $J=0$, output one zero check. Otherwise relabel the
+active qubits in increasing order and use the following parameters.
+
+\begin{definition}[Slots and addresses]\label{def:host}
+Given a positive walk length $p$, put
+\[
+   \ell=16^p,\quad d=4p+1,\quad b=\max(2,k\ell),\quad
+   s=\ceil{\sqrt a},\quad N=s^2 .
+\]
+In the main case $N>4b$, set $t=\ceil{\sqrt{N/b}}$ and $V=t^2$.
+The $V$ output sites are vertices of the \emph{host graph}. Each holds $b$
+slots. A slot contains an address and $\ell$ lanes of $d$ bits each. Valid
+addresses range from $0$ to $bV-1$. The first $N$ are the vertices of a
+second graph, the \emph{index graph}. Its first $a$ vertices label the active
+qubits. Sites, slots, addresses and lanes are numbered from zero.
+\end{definition}
+
+If $N\le4b$, put the active register and a uniform term selector at a single
+site. Give weight $1/2$ each to the check of selector uniformity and to a
+controlled input projector. Passing the first forces a product with the
+uniform selector; passing the second then imposes every input kernel on the
+other factor. This proves both the zero case and a violated-weight bound
+of $1/2$ for positive input energy (\S\ref{app:exceptions}). We now assume $N>4b$.
+
+Both graphs use the same eight affine moves on a square, with different
+side lengths. On a square of side $m$, work modulo $m$. The four forward
+moves, numbered $0,1,2,3$, are
+\[
+  (x+2y,y),\quad(x,y+2x),\quad(x+2y+1,y),\quad(x,y+2x+1)
+\]
+from $(x,y)$, and labels $4$ through $7$ give their respective inverses.
+We retain loops and repeated edges. This is the Margulis graph as presented
+by Hoory, Linial and Wigderson~\cite[Construction~8.1]{hlw}. A vertex $(x,y)$
+has index $mx+y$. The host edges specify which sites can exchange slots.
+The index graph determines how to scatter the shares.
+
+There are two kinds of padding. Rounding $a$ to $N$ makes a square on which
+the moves act by permutations. Rounding the number of sites to $V$ gives
+$bV\ge N$ places for addresses. The extra addresses need no data, but they
+must be subject to the same uniqueness test as the first $N$. Otherwise
+they could fill arbitrarily many slots and displace the useful shares.
+
+\subsection{One permutation per lane}\label{sec:lanes}
+
+On the index graph add eight stay labels $8,\ldots,15$. Every word $w$ of
+length $p$ over the resulting alphabet specifies a permutation $\pi_w$:
+apply the indicated moves in order. We use \emph{all} the words, taking $w$
+also to denote its integer value in base sixteen, most significant digit first,
+including leading zeroes.
+
+\begin{definition}[Lane assignment]\label{def:lanes}
+Share $w$ of source $r$ belongs in lane $w$ at address $\pi_w(r)$.
+Equivalently, lane $w$ at address $h<N$ has source $\pi_w^{-1}(h)$.
+An honest configuration places zeros there if that source is a padding
+index, and fills every address $h\ge N$ with zeros in all lanes.
+\end{definition}
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/lanes}
+  \caption{Two labels on the index square of side 12, for $p=1$. At height
+  $y=2$, lane $0$ (solid) adds four modulo 12 to the first coordinate;
+  lane $8$ (dashed) stays still. The two lanes at $(4,2)$ have different
+  owners. These depend on the address, not the physical slot number.
+  Only three sources and two of the sixteen lanes are shown.}
+  \label{fig:lanes}
+\end{figure}
+
+At a fixed lane label, the inverse permutation identifies the owner even
+when the payload is arbitrary. Different lanes at one address can belong
+to different sources. The union of the slots needed for a term on at most
+$k$ sources has size at most $k\ell\le b$, so it fits at one site.
+
+\subsection{Reversible erasure recovery}\label{sec:shares}
+
+Interpolation recovers a classical bit. Coherent recovery must also erase
+all information about that bit from the remaining registers. Otherwise
+a local projector sees the wrong interference: on
+$(\ket0\ket{e_0}+\ket1\ket{e_1})/\sqrt2$ with unit environment vectors,
+the probability of $\ket+$ on the first register is
+$(1+\operatorname{Re}\langle e_0,e_1\rangle)/2$.
+
+\begin{definition}[Share encoding]\label{def:code}
+Work over $F=\F_{2^d}$ with the binary representation of
+\S\ref{app:field}. The masks $1,\ldots,\ell$ denote distinct nonzero field
+elements $\xi_0,\ldots,\xi_{\ell-1}$, in that order. Write $m=\ell/2$. For a
+basis bit $z\in\{0,1\}\subset F$ put
+\[
+ f_{z,c}(X)=z+\sum_{j=1}^{m-1} c_j X^j,\qquad
+ \ket{\overline z}=|F|^{-(m-1)/2}
+       \sum_{c\in F^{m-1}}\ \bigotimes_{w=0}^{\ell-1}\ket{f_{z,c}(\xi_w)} .
+\]
+Extend the encoding linearly. A mask $K$ specifies $3\ell/4$ retained lanes,
+ordered by increasing label.
+\end{definition}
+
+The encoding adapts the quantum polynomial code of Cleve, Gottesman and
+Lo~\cite[proof of Theorem~5]{cgl}.
+
+\begin{lemma}[Recovery with a common environment]\label{lem:decode}
+For every mask $K$ there is a permutation $D_K$ of the computational
+basis strings of the retained data. It recovers $z$ in the first output bit
+and satisfies
+\[
+ (D_K\otimes\id_{K^c})\ket{\overline z}=\ket z\ket{\eta_K}
+ \qquad (z=0,1)
+\]
+with the same normalized state $\ket{\eta_K}$ on the remaining outputs
+and omitted shares. Relabelling the physical wires while preserving their
+list order just relabels the action of $D_K$.\proofref{app:decode}
+\end{lemma}
+
+The decoder changes coordinates from the values at $m$ retained points
+to the value at zero and $m-1$ further evaluations. We deliberately include
+\emph{every omitted point} among these further evaluations. We can then vary
+the value at zero while keeping the omitted shares fixed. The excess retained
+points supply residuals, which vanish on honest data. Keeping these residuals
+makes the change of coordinates invertible everywhere.
+
+\subsection{Local projectors}\label{sec:tests}
+
+A site must be able to request any active term without a separate projector
+for each possible request. Add a \emph{selector}: $\ceil{\log_2 J}$ bits for
+the positive-arity term index, followed by $k$ masks of $\ell$ bits each.
+The selector is stationary. Swaps and rotations move addresses and payloads
+together, but leave the choice of test at the site.
+
+\begin{definition}[Host ensemble]\label{def:checks}
+At each vertex put the following twelve projector occurrences, each with
+weight $1/(12V)$. Passing a check means belonging to its kernel. The matrix
+formulas, including the convention for invalid requests, are in
+\S\ref{app:checks}.
+\smallskip
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{.98\linewidth}{@{}clY@{}}
+\toprule
+Number & Check & What passing requires \\
+\midrule
+1 & Rotation & Invariance under cyclic shifts of the site's slots.\\
+8 & Edge swaps & For each labelled edge, invariance under exchange of
+the first slots of its endpoints. A loop gives a zero projector.\\
+1 & Addresses & Addresses at this site are distinct and in range on every
+configuration with nonzero amplitude.\\
+1 & Selector & Amplitudes are independent of this site's selector value
+when everything else is fixed.\\
+1 & Readout & For each valid request, decode the requested lanes and
+impose the selected term on the first decoded bits.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\smallskip
+\end{definition}
+
+An unavailable request contributes a zero readout block. This convention
+lets the honest state pass at every placement. Conversely, symmetry lets
+the soundness proof choose a placement where a particular request succeeds.
+Selector uniformity then forces the kernel equation on that block.

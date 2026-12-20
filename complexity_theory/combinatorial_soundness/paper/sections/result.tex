@@ -1,0 +1,141 @@
+\section{Main theorem and prior work}\label{sec:result}
+
+\begin{definition}[Input]\label{def:input}
+Fix nonnegative integers $k,\Delta$ and a description language $\Gamma$.
+An input on $n\ge3$ qubits is a list of $M\ge1$ projector occurrences. Each specifies
+an ordered tuple $S_i$ of at most $k$ distinct qubits and a local orthogonal projector
+$\loc i$ on them. Its extension by identity is $h_i$. At most $\Delta$ \emph{other}
+occurrences meet its tuple. Set
+\[
+  H=\frac1M\sum_{i=1}^{M}h_i,\qquad
+  u=\lambda_{\min}(H),\qquad \Hin=MH.
+\]
+\end{definition}
+
+Terms may repeat and need not commute. An arity-zero term is the scalar zero
+or one. The degree bound counts overlaps of declared supports, even if a matrix
+acts trivially on some of its declared wires.
+
+\begin{definition}[Output and violation]\label{def:output}
+An ensemble $\checks$ on $V$ sites of common dimension $q\ge2$ consists of
+projector occurrences $P_r$ with nonnegative weights $w_r$ summing to one.
+For a unit vector $\psi\in(\C^q)^{\otimes V}$ write
+\[
+ \Hout=\sum_r w_rP_r,\qquad
+ \wt(\psi)=\sum_{r:P_r\psi\ne0}w_r .
+\]
+Combinatorial soundness at level $\eta$ means $\wt(\psi)\ge\eta$ for every such $\psi$.
+\end{definition}
+For comparison, $\langle\psi,\Hout\psi\rangle=\sum_r w_r\norm{P_r\psi}^2\le\wt(\psi)$.
+Unlike energy, violated weight depends on the decomposition. The equally
+weighted pairs $(\ket0\bra0,\ket1\bra1)$ and $(\id,0)$ both average to $\id/2$,
+but on $\ket+=(\ket0+\ket1)/\sqrt2$ they give violated weights $1$ and $1/2$.
+
+\begin{definition}[Descriptions]\label{def:syntax}
+For positive arity, $\Gamma$ recognizes legal bit strings in polynomial time and
+assigns an exact projector to each legal string of that arity. Each positive-arity
+term is specified by such a string. The reduction reads
+a binary encoding of the input and writes a compact specification: literal words,
+integer tables and instructions for assembling checks. Its cost is polynomial
+bit-work in the input length, in the model of \S\ref{app:clock}. The precise input
+and output formats are in \S\ref{app:wire}.
+\end{definition}
+
+\begin{theorem}[Swap sampler]\label{thm:main}
+For fixed $k,\Delta,\Gamma$, one polynomial-time algorithm transforms every
+input above into a specification decoding to checks on at most $10n$ sites,
+of arity at most two and overlap degree at most $38$, with
+$\log q\le[5000(k+2)+\Delta+5](\log n)^2$. If $u=0$, then
+$\lambda_{\min}(\Hout)=0$. If $u>0$, every unit output state $\psi$ satisfies
+\[
+ \wt(\psi)\ \ge\ \min\{g\,u(\log n)^\alpha,\capval\},
+ \qquad
+ \alpha=\frac{\log(32/31)}{8\log 2},\qquad \capval=\frac{1}{25344},
+\]
+where $g=(31/32)^2/(811008\max(1,k)(\Delta+1))$.\proofref{app:assembly}
+\end{theorem}
+
+Logarithms without a subscript are natural. The algorithm uses neither
+$u$ nor a witness. The proof counts violations before it estimates energy.
+
+\begin{corollary}[Amplification of violated weight]\label{cor:violations}
+Let $\nu_{\rm in}=\min_{\norm{\xi}=1} M^{-1}\bigl|\{i:h_i\xi\ne0\}\bigr|$.
+For the same reduction and constants as in Theorem~\ref{thm:main}, every
+unit output state $\psi$ satisfies
+\[
+  \wt(\psi)\ge\min\{g\,\nu_{\rm in}(\log n)^\alpha,\capval\}.
+\]
+\proofref{app:violations}
+\end{corollary}
+
+For every unit $\xi$ we have $\norm{h_i\xi}^2\le\ind{h_i\xi\ne0}$,
+so $u\le\nu_{\rm in}$. Add idle qubits to the pair in Figure~\ref{fig:kernels}.
+As $\theta\to0$ through positive angles, $u=\sin^2(\theta/2)\to0$,
+whereas $\nu_{\rm in}=1/2$. At fixed $n$ the corollary gives a positive bound independent of $\theta$.
+
+\subsection{Comparison with earlier work}\label{sec:comparison}
+
+Bafna, Nguyen and Zhang (BNZ) formulated the quantitative combinatorial
+amplification target and obtained it through fault-tolerant distributed
+computation and a circuit-to-Hamiltonian construction~\cite[Theorem~9.3]{bnz}.
+The swap sampler instead places the input projector inside a local,
+controlled readout. In the soundness proof, swap symmetry brings the required
+shares to the readout without changing the state.
+
+\begin{table}[!htb]
+\caption{Bounds for combinatorial amplification. The BNZ regimes meet at the
+scale $1/\log n$ of the amplified gap.}
+\label{tab:prior}
+\small
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+ & BNZ, Theorem 9.3 & Theorem~\ref{thm:main} \\
+\midrule
+Output & Two-local, $O(n)$ sites & Two-local, at most $10n$ sites \\
+Zero input energy & At most $2^{-\mathrm{polylog}(n)}$; zero for commuting input & Zero, including noncommuting input \\
+Cap & Inverse polynomial in $\log\log\log n$; constant under Assumption 4.2 with good parameters & Constant, without a code hypothesis \\
+Degree and $\log q$ & Polylogarithmic at low gap; $2^{\mathrm{polyloglog}(n)}$ at high gap & Degree at most $38$; $\log q=O(\log^2 n)$ in both regimes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\Needspace{6\baselineskip}
+BNZ use a fixed set of constant-bit projectors for noncommuting inputs
+\cite[\S9]{bnz}. Our description language can be infinite; the output retains
+the interpretation of its words. Their good-code hypothesis includes a
+single-shot decoder and a constant-depth error suppressor. These are
+algorithmic requirements beyond the rate, distance and test soundness
+parameters of a code~\cite[Theorem~4.14]{gj}.
+
+A different tradeoff occurs in the derandomised tensor product of Bergamaschi,
+Metger, Vidick and Zhang~\cite[Definition~1.6 and Theorem~1.2]{bmvz}. For a
+weighted average of commuting layers, their $2t$-fold product amplifies
+the lowest eigenvalue and increases locality from $k$ to $2tk$.
+Here the dimension grows while the output tests remain two-local.
+The distinction between the two conclusions matters for the quantum PCP
+conjecture, whose promise concerns energy~\cite[Conjecture~1.3]{aav}.
+
+\section{Technical overview: a common witness}\label{sec:witness}
+
+At low violated weight, most sites lie in a component where permuting
+slots preserves amplitudes. Fixing one nonzero coefficient and varying
+only the decoded logical bits gives a common witness. An expander walk
+limits how many qubits lose too many shares outside the component, and
+hence how many terms can reject that witness.
+
+To isolate the role of symmetry, suppose for a moment that a site can
+already read $AB$ and has a selector with two values. In these coordinates
+write the state as $\ket0\ket{\xi_0}+\ket1\ket{\xi_1}$, leaving normalization
+implicit. The projector onto the selector's minus state
+$(\ket0-\ket1)/\sqrt2$ and a controlled readout impose
+\[
+  \xi_0=\xi_1,\qquad
+  (\ket1\bra1\otimes h_{AB})\bigl(\ket0\ket{\xi_0}+\ket1\ket{\xi_1}\bigr)=0 .
+\]
+Thus $h_{AB}$ kills the common vector even though it was applied only in
+one branch. The same calculation works for any number of selector values.
+
+If the site lacks a share of $B$ or $C$, slot swaps can bring an
+available share to it. The common witness lemma tracks the same
+coefficient through different placements (Figure~\ref{fig:map}).

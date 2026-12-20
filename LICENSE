@@ -1,0 +1,32 @@
+Copyright (c) 2026 Leoveanu-Condrei Claudiu
+
+Articles, LaTeX sources and figures
+
+The following articles, their LaTeX sources and their figures are licensed
+under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+"Locality-Preserving Quantum Gap Amplification with Combinatorial Soundness"
+  complexity_theory/combinatorial_soundness/paper.pdf
+  complexity_theory/combinatorial_soundness/paper/
+
+"Locality-Preserving Quantum Gap Amplification with Spectral Soundness"
+  complexity_theory/spectral_soundness/paper.pdf
+  complexity_theory/spectral_soundness/paper/
+
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Please credit Leoveanu-Condrei Claudiu, link to the license and indicate
+any changes. The license does not apply to third-party works merely cited
+in the articles.
+
+Software and repository materials
+
+Unless otherwise indicated, the remaining original material in this
+repository, including the Lean libraries and verification programs, is
+licensed under the GNU General Public License, version 3 only
+(SPDX-License-Identifier: GPL-3.0-only). The full terms are included in
+complexity_theory/combinatorial_soundness/src/LICENSE and
+complexity_theory/spectral_soundness/src/LICENSE.
+
+Third-party dependencies and embedded fonts retain their own licenses.

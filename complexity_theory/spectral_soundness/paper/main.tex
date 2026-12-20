@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{amsart}
+\newcommand{\topic}{Spectral Soundness}
+\newcommand{\romanid}{II}
+\newcommand{\papertitle}{Locality-Preserving Quantum Gap Amplification with Spectral Soundness}
+\input{companion}
+
+\title[Quantum gap amplification with spectral soundness]{%
+  Locality-Preserving Quantum Gap Amplification\\
+  with Spectral Soundness}
+\author{Leoveanu-Condrei Claudiu}
+\date{}
+\thanks{\copyright\ 2026 Leoveanu-Condrei Claudiu. Article and figures:
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\keywords{Local Hamiltonians, gap amplification, spectral soundness,
+  expander walks, quantum secret sharing}
+
+\begin{document}
+\pdfbookmark[0]{\papertitle}{title}
+\begin{abstract}
+For a uniform list of bounded-degree local projectors with ground energy
+per term $u$, we construct a two-local Hamiltonian of ground energy at least
+$c\min(Gu,1)$, with exact completeness. The constant $c>0$ depends only on
+input locality and overlap; $G\ge2$ is any fixed power of two. There are at most
+$4n$ sites, with dimension and overlap bounded independently of $n$.
+The construction separates the loss from deleting checks from the residual
+energy on the surviving checks. A packet walk controls the first loss.
+Repetition of the same physical check on many registers controls the second,
+even for entangled states. The reduction produces a compact description
+in deterministic polynomial time.
+\end{abstract}
+\maketitle
+
+\input{sections/question}
+\clearpage
+\input{sections/result}
+\input{sections/overview}
+\input{sections/block}
+\clearpage
+\input{sections/completeness}
+\input{sections/reserve}
+\input{sections/damage}
+\input{sections/readout}
+\input{sections/conclusion}
+\input{sections/cost}
+\input{sections/open}
+\clearpage
+\appendix
+\input{appendices/reserve}
+\clearpage
+\input{appendices/walk}
+\clearpage
+\input{appendices/encoding}
+\input{appendices/damage}
+\input{appendices/readout}
+\input{appendices/accounting}
+\input{appendices/cost}
+
+\bibliographystyle{amsalpha}
+\bibliography{references}
+\end{document}

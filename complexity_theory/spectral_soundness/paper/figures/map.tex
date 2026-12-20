@@ -1,0 +1,73 @@
+\platehead{proofmap}{The packet walk: construction and proof}
+\noindent The construction goes from logical qubits to repeated checks.
+Soundness goes back from an arbitrary state of those checks to one decoded
+state of the logical qubits.
+\par\medskip
+\noindent\makebox[\linewidth]{%
+\begin{tikzpicture}[x=1cm,y=-1cm]
+\node[branch,minimum height=1.86cm] (walk) at (3.68,1)
+  {\textsf{\textbf{Walk allocation}\quad\S\ref{sec:walk}}\\[3pt]
+  $Q=G^{-1}\sum_{\ell=1}^G P^\ell$\\
+  Source $x$ has $FQ(x,w)$ packet slots\\
+  at site $w$ in each role.};
+\node[branch,minimum height=1.86cm] (share) at (11.12,1)
+  {\textsf{\textbf{Polynomial sharing}\quad\S\ref{sec:roles}}\\[3pt]
+  A seed picks one packet per role.\\
+  Any $G$ of $2G-1$ roles recover a qubit\\
+  on the honest encoding.};
+\node[wide] (block) at (7.4,3.2)
+  {\textsf{\textbf{One block $A$}\quad\S\ref{sec:local}}\quad
+   Symmetry checks compare packets; color checks test decoded rows.\\[4pt]
+   \textsf{\textbf{Output $K$}}\quad Repeat each check across $t=1+\chi s$ blocks at its original weight.};
+\draw[route] (walk.south) -- (block.north -| walk);
+\draw[route] (share.south) -- (block.north -| share);
+\node[branch,minimum height=2.15cm] (yes) at (3.68,5.75)
+  {\textsf{\textbf{Completeness}\quad\S\ref{sec:complete}}\\[3pt]
+  $u=0$: encode a common zero.\\
+  Uniform placements preserve symmetry;\\
+  every activated test recovers that zero.};
+\node[branch,charge,minimum height=2.15cm] (probe) at (11.12,5.75)
+  {\textsf{\textbf{Common reserve}\quad\S\ref{sec:reserve}}\\[3pt]
+  Start at output energy $p$.\\
+  One deletion and one reserve satisfy\\
+  $\delta+s\eps\le2p$.};
+\draw[route] (block.south -| yes) -- (yes);
+\draw[route] (block.south -| probe) -- (probe);
+\node[note,sea] at (3.68,7.36) {$v=0$};
+\draw[route,sea] (yes.south) -- (3.68,7.13);
+\node[note,rust] at (11.12,7.46) {$\delta>\delta_0\ \Longrightarrow\ p>\delta_0/2$};
+\draw[route] (probe.south) -- (11.12,7.12);
+\node[wide] (meeting) at (7.4,8.9)
+  {\textsf{\textbf{Small deletion}\quad\S\ref{sec:damage}}\quad $\delta\le\delta_0$\\[3pt]
+   Keep a large component per light source. Every all-light row has a meeting site.};
+\draw[route] (probe.west) -| (7.4,8.22) -- (meeting.north);
+\node[branch,charge,minimum height=2.3cm] (hard) at (3.68,11.27)
+  {\textsf{\textbf{Deletion loss}}\\[3pt]
+  Split variance bounds heavy sources.\\
+  Pairwise independence bounds shortages.\\[2pt]
+  Together: $A_0\delta/G$.};
+\node[branch,minimum height=2.3cm] (soft) at (11.12,11.27)
+  {\textsf{\textbf{Residual energy}\quad\S\ref{sec:exposure}}\\[3pt]
+  Project to packet symmetry. Expose the\\
+  decoder's choices at the meeting site.\\[2pt]
+  Projection and readout: $C_G\eps$.};
+\draw[route] (meeting.south -| hard) -- (hard);
+\draw[route] (meeting.south -| soft) -- (soft);
+\node[wide] (out) at (7.4,13.87)
+  {\textsf{\textbf{One decoded state}\quad\S\ref{sec:conclusion}}\quad
+   $u\le M^{-1}\sum_i\operatorname{tr}(h_i\rho_{\rm dec})\le A_0\delta/G+C_G\eps$\\[4pt]
+  Choose $s=GC_G$. Then $Gu\le A_0\delta+s\eps\le 2(A_0+1)p$.};
+\draw[route] (hard.south) -- (out.north -| hard);
+\draw[route] (soft.south) -- (out.north -| soft);
+\end{tikzpicture}}
+\begingroup\captionof{figure}{The two branches of soundness give a floor on $p$ or a lower
+bound proportional to $Gu$. Both constants are independent of $G$. The size
+of $C_G$ affects the number of blocks, hence the width of each site.}
+\label{fig:map}\par\endgroup
+\begin{mapindex}
+\applink{app:reserve}& Common reserve &\applink{app:readout}& Decoding and exposure\\
+\applink{app:walk}& Walk and variance &\applink{app:accounting}& Summation and gain\\
+\applink{app:encoding}& Exact zero &\applink{app:cost}& Generation and access\\
+\applink{app:damage}& Damage and symmetry &&\\
+\end{mapindex}
+\clearpage

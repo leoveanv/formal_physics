@@ -1,0 +1,263 @@
+\section{Projectors and an exact encoded zero}\label{app:encoding}
+
+A color check may use different sets of roles at two ports of the same row.
+For Proposition~\ref{prop:zero} we need a recovery permutation on every
+physical word, but agreement of the recoveries only on the encoded state.
+Even there it would not suffice to recover each basis bit correctly if the
+unused registers retained a record of the bit.
+
+\subsection{Logical coordinates}
+For a finite alphabet $X$ use the orthonormal basis $\ket{y}$ of assignments
+$y\in X^L$ to a register set $L$. An ordered injection $e$ of ports into $L$
+splits a word into $y\circ e$ and its restriction to the complementary registers.
+Thus the extension of a local matrix $B$ has entries
+\[
+  B(y\circ e,y'\circ e)\,\ind{y=y'\ \text{off }\ran e}.
+\]
+It acts by $B$ on each column of amplitudes obtained by fixing the complement
+and any external reference. All changes of word coordinates below are bijections
+on the indicated bases, with the corresponding unitary change on vectors and
+both indices of matrices. In particular these column identities apply to
+entangled states.
+
+In the active case of Section~\ref{sec:block} the scalar rows are zeros. Keep
+every positive-arity occurrence, including repetitions and zero matrices. Number
+the $a_0$ wires in their declared supports in increasing order and place them at
+the first $a_0$ vertices of the square in row-major order. Neither change sorts
+the ports within a row. Write $H_{\mathrm{act}}$ for the compressed sum divided
+by the original $M$, and $H_\square$ for its extension to the $N$ logical
+qubits. Up to register order,
+\[
+  H=H_{\mathrm{act}}\otimes\id_{n-a_0},\qquad
+  H_\square=H_{\mathrm{act}}\otimes\id_{N-a_0},
+\]
+where the subscripts count idle qubits. Both operators are direct sums of
+copies of $H_{\mathrm{act}}$, by the column formula. Their minima agree, and
+each kernel is the active kernel tensored with the entire idle space.
+
+If $u=0$, choose values of the idle input bits giving a nonzero column
+of a ground vector. Normalize it and append $\ket{0}^{\otimes(N-a_0)}$, obtaining a unit
+vector $\varphi$ in $\ker H_\square$. Over the retained rows we have
+\[
+  \sum_i\norm{h_i\varphi}^2=M\langle\varphi,H_\square\varphi\rangle=0,
+\]
+so every extended $h_i$ kills $\varphi$.
+The wire injections preserve intersections. Coloring each row by the least
+color unused by its earlier neighbors works since at most $\Delta$ of the
+$g=\Delta+1$ colors are forbidden.
+
+\subsection{Reversible recovery}
+Put $\nu=\log_2 F$, an integer since $F=Gd^G$ and $G,d$ are powers of two.
+Use binary polynomial masks (bit $b$ is the coefficient of $X^b$) modulo the
+least monic irreducible mask of degree $\nu$. To see that such a mask exists,
+split $X^{2^\nu}-X$ over $\F_2$, adjoining roots of irreducible factors as
+needed. The derivative is $-1$, so there are $2^\nu$ distinct roots. They
+form a field: raising to $2^\nu$ preserves sums and products in characteristic
+two, and fixes the inverse of each nonzero root. An element of degree $e$
+over $\F_2$ generates a field of $2^e$ elements and satisfies $X^{2^e}=X$,
+since the multiplicative group has order $2^e-1$. Thus at most
+$\sum_{e=1}^{\nu-1}2^e<2^\nu$ roots have degree less than $\nu$. A remaining
+root has degree $\nu$ by the dimension of the field. Its minimal polynomial
+suffices.
+
+In $\F$ take $z_\ell$ to have mask $\ell-1$ for $1\le\ell\le R$; these
+are distinct since $R=2G-1\le F$. The qubit inclusion $\iota$ uses masks
+$0,1$. We adapt the polynomial sharing of Cleve, Gottesman and
+Lo~\cite[Theorem~5]{cgl} from a prime field to this binary extension.
+For $\xi\in\F$ and $b\in\F^{G-1}$ set
+\[
+  f_{\xi,b}(X)=\xi X^{G-1}+\sum_{j=0}^{G-2} b_jX^j,\qquad
+  E\ket{\xi}=F^{-(G-1)/2}\sum_b
+       \ket{(f_{\xi,b}(z_\ell))_{\ell=1}^R}.
+\]
+Thus $\xi$ specifies the degree-$(G-1)$ coefficient, not the constant term.
+
+For any $G$ roles $T$, interpolate the received values by a polynomial $f$ of
+degree less than $G$. Output the coefficient of $X^{G-1}$ and the evaluations
+of $f$ on $T^c$, in role order. Call this change of coordinates $U_T$.
+The latter evaluations are computed from $T$, not read from $T^c$.
+
+\begin{lemma}\label{encoding:recovery}
+The map $U_T$ is a basis permutation and $E$ is an isometry. With the actual
+omitted shares left untouched,
+\[
+ (U_T\otimes\id)E\ket{\xi}=\ket{\xi}\otimes\Omega_T,\qquad
+ \Omega_T=F^{-(G-1)/2}\sum_{y\in\F^{T^c}}\ket{y}\otimes\ket{y}.
+\]
+\end{lemma}
+
+\begin{proof}
+Evaluation in degree less than $G$ on $G$ distinct points is injective:
+the difference of two fits is divisible by all $G$ distinct linear factors.
+It is bijective since both sets have size $F^G$. At fixed $\xi$, evaluation
+on the $G-1$ omitted points is also bijective in $b$: subtract the prescribed
+term $\xi X^{G-1}$ and interpolate
+in degree less than $G-1$. This gives the inverse of $U_T$ on every output:
+recover $b$ and evaluate on $T$. In the encoded sum, change variables from $b$
+to those omitted values. The computed and actual strings then both equal $y$,
+giving the formula. Its right sides are orthonormal as $\xi$ varies. Since the
+same unit vector $\Omega_T$ occurs for every $\xi$, the identity extends by
+linearity with arbitrary reference vectors in place of scalar coefficients.
+\end{proof}
+
+\subsection{The physical checks}
+Write $n_{xw}=F\mu_x(w)$. The symmetric stochastic walk has $dP$ integral,
+so
+\[
+   FQ=\sum_{\ell=1}^G d^{G-\ell}(dP)^\ell
+\]
+is integral with row and column sums $F$. Thus each source $x$ has $F$ slots
+per role and each site $w$ holds $F$ slots per role. At $w$ list packets by
+role, then source in row-major order, then offset $0\le b<n_{xw}$. Inside
+a packet the low base-$F$ digits are its $F$ payload symbols in increasing
+mask order of the address $h\in\F$, and the high digit is its label. The first
+packet is least significant. The site dimension is $F^{RF(F+1)}$.
+Regrouping slots by
+\[
+     (w,\ell,x,b)\longleftrightarrow(x,\ell,w,b)
+\]
+moves each whole packet. Restricting to any site set on either side keeps
+exactly the slots with $w$ in that set, so local regrouping followed by identity
+extension agrees with global regrouping, even on words with collisions.
+
+For a tested site set $S$, let $L$ be the slots of one $(x,\ell)$ in $S$.
+Let $D_L$ be the diagonal indicator of distinct labels there. Use the pass
+\[
+  B_L=D_L\,\frac{1}{|L|!}\sum_{\pi\in\operatorname{Sym}(L)} U_\pi,
+  \qquad U_\pi\ket{y}=\ket{y\circ\pi^{-1}},
+\]
+where $y$ lists whole packets. Inversion makes the average self-adjoint and
+left multiplication by any permutation fixes it, hence it is idempotent.
+Label injectivity is permutation invariant, so $D_L$ commutes with the average
+and $B_L$ is an orthogonal projector, the identity for zero or one slot.
+The symmetry reject is $\id-\bigotimes_{x,\ell} B_{L(x,\ell,S)}$. Tag $0$
+takes $S=\{w\}$; a pair takes $S=\{w,w'\}$ in increasing site order. This
+permits exchanges across endpoints. A loop uses the site once and has the
+same matrix as tag $0$, but is a separate occurrence.
+
+For a color $c$ at $w$, separate all local labels from all payloads. The
+reject is block diagonal in the label word $\lambda$. If any $(x,\ell)$
+has a repeated label at $w$, the block is $\id$, even for an unused color.
+Otherwise consider every occurrence $i$ of color $c$ and every common seed
+$\alpha=(a,h)\in\F^2$. At each ordered port $x$ of $S_i$ list the roles
+where label $a+z_\ell h$ occurs in that source and role at $w$. If any list
+has length less than $G$, skip this entire $(i,\alpha)$, giving it identity
+pass. Otherwise take the first $G$ roles in increasing order at each port,
+denoted $T_x$, and read position $h$ in each uniquely matching packet.
+
+Let $U$ regroup these selected registers by port and apply $U_{T_x}$ at
+each, putting the recovered symbols first in port order. Keep the computed
+strings and all unused payloads as spectators. With $\iota_i$ the tensor of
+qubit inclusions on these ports, the active reject is
+\[
+  C_{i,\alpha}=U^*(\widehat h_i\otimes\id)U,\qquad
+  \widehat h_i=\id-\iota_i(\id-h_i)\iota_i^* .
+\]
+Here $h_i$ is local. On $\ran\iota_i$ the operator $\widehat h_i$ acts as
+$h_i$ in the included basis, and on its orthogonal complement as identity.
+Thus $C_{i,\alpha}$ is an orthogonal projector. Any recovered symbol outside
+$\{0,1\}$ forces rejection of the whole word, even if $h_i=0$. There is no
+comparison with actual omitted shares.
+
+With $\lambda$ fixed, a payload address specifies the source and role, and
+its label $\gamma$ and position $h$ determine $(a,h)=(\gamma-z_\ell h,h)$.
+Thus distinct seeds never
+share a payload register. For equal seeds different rows of this color have
+disjoint ports. Within a row the selected registers are distinct by the port
+injection and the role order. Consequently the active factors commute, and
+the legal block of the color reject is the orthogonal projector
+\[
+   \id-\prod_{(i,\alpha)\ \text{active of color } c}(\id-C_{i,\alpha}).
+\]
+Indeed each pass fixes the product, which in turn fixes every vector
+passing all factors. The empty product is identity. The direct sum over
+legal and illegal blocks is a single one-site projector. The color check
+enforces the joint pass of all active factors at the check's full weight.
+
+\subsection{Weights and the common witness}
+\begin{proof}[Proof of Proposition~\ref{prop:zero}]
+The $NJ$ vertex checks have weight $1/(2NJ)$ each. For $w\le w'$ include
+a pair precisely when $(Q^2)(w,w')>0$, with weight
+\[
+  \frac{(2-\ind{w=w'})(Q^2)(w,w')}{2N}.
+\]
+By symmetry the two orientations off the diagonal contribute equally.
+The total weight of the pair checks is therefore
+\[
+  \frac{1}{2N}\sum_{w,w'}(Q^2)(w,w')=\frac12,
+\]
+which equals the weight of the vertex checks.
+All weights are positive integer multiples of $1/(2NJF^2)$ since
+$F^2Q^2=(FQ)^2$ is integral. Each row of this nonnegative integer matrix
+sums to $F^2$, hence has at most $F^2$ positive entries. At site $w$ the
+other endpoint of an incident pair indexes such an entry in row $w$ and
+determines the pair, even for a loop. This gives incidence at most $J+F^2$
+and at most $2(J+F^2)$ other checks meeting any check.
+
+The symmetry checks are added physical occurrences. Skipping a factor removes
+no occurrence; a deletion $\D$ in the soundness argument omits named checks
+from this fixed list and leaves surviving weights unchanged.
+
+Suppose $u=0$. Start with $\varphi^{\otimes F^2}$, one copy of the
+padded state per seed $\alpha\in\F^2$.
+Apply $E\iota$ to every qubit. Route role $\ell$ of wire $x$ in copy $(a,h)$
+to position $h$ of the table indexed by label $a+z_\ell h$ in block
+$(x,\ell)$. The inverse address formula above makes this a permutation of
+all share registers.
+
+On the full slot set $L$ of each $(x,\ell)$, place the label-indexed tables
+$Y$ coherently:
+\[
+  \ket{Y}\longmapsto
+  \frac{1}{\sqrt{F!}}\sum_{\sigma:L\overset{\sim}{\to}\F}
+       \ket{\bigl(\sigma(b),Y(\sigma(b))\bigr)_{b\in L}} .
+\]
+The labels recover $\sigma$ and then the payloads recover $Y$, so these
+columns are orthonormal. Tensor these maps and return to site coordinates,
+obtaining a unit vector $\Phi$. Permuting whole packets on any subset extends
+by identity to a permutation of the block, merely reindexing the equal
+summands. Every subset has distinct labels. Hence all symmetry checks pass.
+
+Fix the other sites and the labels at $w$. If the resulting column is not
+identically zero, the full labels specify one bijection per block, independent
+of the local payloads, and the sector is legal. For any active $(i,\alpha)$
+the selected registers are exactly the indicated shares of the ports of
+copy $\alpha$. Fix also the unused local payloads and the computed strings
+after $U$. The unused and remote registers fix the actual omitted strings
+of these ports and every share of every other qubit, by the inverse address
+formula.
+
+More explicitly, bring the qubits in $\{\alpha\}\times S_i$ to the front
+in port order. For each remaining qubit $\omega$ let $d_\omega$ be its fixed
+word of $R$ shares. Contract on these remaining qubits to obtain
+\[
+   \theta=\left(\id\otimes\bigotimes_\omega (\bra{d_\omega}E\iota)\right)
+             \varphi^{\otimes F^2}.
+\]
+Then $h_i\theta=0$: the local matrix can act before the contraction, where
+its extension annihilates $\varphi$ in copy $\alpha$.
+By Lemma~\ref{encoding:recovery} the recovered column is exactly
+\[
+  (F!)^{-NR/2}
+  \left(\prod_{x\in S_i}
+     \bra{y_x,y'_x}\Omega_{T_x}\right)\iota_i\theta ,
+\]
+where $y_x$ is the computed string and $y'_x$ the actual omitted string.
+The prefactor comes from the $NR$ fixed placements. Neither the scalar nor
+$\theta$ varies with the recovered symbols. Since $\widehat h_i\iota_i
+=\iota_i h_i$, the whole column passes. Reassembling the columns gives
+acceptance of each active factor, hence of each color check on the same
+$\Phi$. Thus $P_r\Phi=0$ for every occurrence of $A=\sum_r w_rP_r$.
+
+Finally pack $t=1+\chi s$ blocks at each site, first block least significant.
+Let $W$ unpack and transpose the site and block indices. Writing the left
+sides as conjugations of the packed operators, we have on the full space
+\[
+   W P_r^{[t]}W^*=\id-(\id-P_r)^{\otimes t},\qquad
+   W K W^*=\sum_r w_r\bigl[\id-(\id-P_r)^{\otimes t}\bigr].
+\]
+Indeed restriction to the ordered support commutes with unpacking, and
+equality on idle sites is equality there in every block. Thus the complement
+of the local tensor pass is an orthogonal projector on the same support.
+Each $P_r^{[t]}$ kills $W^*\Phi^{\otimes t}$, so positivity gives $v=0$.
+\end{proof}

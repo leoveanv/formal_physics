@@ -1,0 +1,25 @@
+\section{Open problems}
+
+\subsubsection*{Local dimension and polylogarithmic gain}
+Can two-local checks of bounded overlap achieve the same polylogarithmic
+gain with polynomial local dimension? The present slot layout stores an
+address alongside each payload. Compressing the addresses would have to
+preserve both the local distinctness test and the ability to gather an
+arbitrary accessible term.
+
+\subsubsection*{Robust extraction}
+Can a swap-based construction give a quantitative analogue of
+Lemma~\ref{lem:common} without paying the inverse probability of a selector
+setting? A useful statement would bound the energy of one normalized decoded
+state by the average rejection of the physical checks, with a coefficient
+that decreases as the index walk length increases.
+
+\subsection*{Formalization and disclosure}
+Theorem~\ref{thm:main} and Corollary~\ref{cor:violations} are formalized
+in Lean~4, including the affine-square estimate and the polynomial
+bit-work bound.\footnote{\url{https://github.com/leoveanv/formal_physics}}
+The proofs use propositional extensionality, classical choice and quotient
+soundness.
+
+GPT 6.2 Astra assisted with the mathematical argument, Lean formalization,
+writing, figures, correspondence tables and reference checks.

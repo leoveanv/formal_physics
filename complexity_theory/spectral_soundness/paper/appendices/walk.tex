@@ -1,0 +1,310 @@
+\section{The square walk and a random split}\label{app:walk}
+
+The walk used for placement has unit shears, whereas the Fourier argument uses
+doubled shears. On the smallest square, the doubled shears are identities and
+the unit shears are not. We compare their squared displacements before dividing
+by the padded degree. Throughout, $V=(\Z/m\Z)^2$, $m\ge 2$, and $N=m^2$.
+We use the counting inner product
+$\langle\phi,\psi\rangle=\sum_{x\in V}\phi(x)\psi(x)$ on real functions,
+with norm $\norm{\cdot}_2$; a uniform expectation divides the sum by $N$.
+
+\subsection{Doubled shears}
+For $b=0,1$ put
+\[
+ U_b(x_1,x_2)=(x_1+2x_2+b,x_2),\qquad
+ W_b(x_1,x_2)=(x_1,x_2+2x_1+b).
+\]
+Each is a translation in one coordinate with the other fixed. Let $P_{\rm aff}$
+average the four moves and their inverses, counting all eight labels even when
+their images coincide. This is the affine square of
+\cite[\S 8, Construction~8.1]{hlw}.
+
+\begin{lemma}\label{walk:fourier}
+For every real $\phi$ on $V$ with $\sum_x\phi(x)=0$,
+\[
+ \langle\phi,P_{\rm aff}\phi\rangle
+ \le \frac{73}{80}\norm{\phi}_2^2\le\frac{15}{16}\norm{\phi}_2^2.
+\]
+\end{lemma}
+
+\begin{proof}
+For a permutation $T$, reindexing at $T^{-1}x$ gives
+$\langle\phi,\phi\circ T^{-1}\rangle=\langle\phi,\phi\circ T\rangle$.
+Thus four times the left side is
+\[
+ \langle\phi,\phi\circ U_0+\phi\circ U_1+\phi\circ W_0+\phi\circ W_1\rangle.
+\]
+Write $e_m(y)=\exp(2\pi\mathrm{i}y/m)$ and
+$\Phi_{\xi,\zeta}=\sum_x\phi(x)e_m(-\xi x_1-\zeta x_2)$.
+The geometric sum $\sum_{\xi\in\Z/m\Z}e_m(\xi y)$ is $m$ for $y=0$
+and zero otherwise. Expanding in both coordinates therefore gives, for the
+transform $\Psi$ of $\psi$,
+\[
+ \sum_{\xi,\zeta}\overline{\Phi_{\xi,\zeta}}\Psi_{\xi,\zeta}
+ =N\langle\phi,\psi\rangle,\qquad
+ \sum_{\xi,\zeta}\abs{\Phi_{\xi,\zeta}}^2=N\norm{\phi}_2^2.
+\]
+In the transform of $\phi\circ U_b$, change variables to $y=U_b x$.
+The exponent uses
+$\xi x_1+\zeta x_2=\xi y_1+(\zeta-2\xi)y_2-b\xi$.
+For $y=W_b x$ it uses $(\xi-2\zeta)y_1+\zeta y_2-b\zeta$.
+Consequently
+\begin{align*}
+ 4N\langle\phi,P_{\rm aff}\phi\rangle
+ &=\sum_{\xi,\zeta}\Re\!\left[
+   \overline{\Phi_{\xi,\zeta}}(1+e_m(\xi))\Phi_{\xi,\zeta-2\xi}\right]\\
+ &\quad+\sum_{\xi,\zeta}\Re\!\left[
+   \overline{\Phi_{\xi,\zeta}}(1+e_m(\zeta))\Phi_{\xi-2\zeta,\zeta}\right].
+\end{align*}
+
+Let $\abs{y}_m$ be the least absolute value of an integer representative
+of $y$, and put $\gamma_y=\cos(\pi\abs{y}_m/m)$. Since $\abs{y}_m\le m/2$,
+the half-angle identity gives $\abs{1+e_m(y)}=2\gamma_y$.
+To bound a product of two Fourier coefficients, assign the smaller weight
+to the endpoint nearer zero in the changing coordinate. Set
+\[
+ \beta(a,b)=
+ \begin{cases}
+  4/5 & a<b,\\
+  1   & a=b,\\
+  5/4 & a>b.
+ \end{cases}
+ \qquad
+ 2r_1r_2\le\beta(a,b)r_1^2+\beta(b,a)r_2^2 .
+\]
+Indeed $\beta(b,a)=1/\beta(a,b)$, so the difference is
+$(\sqrt{\beta(a,b)}\,r_1-\sqrt{\beta(b,a)}\,r_2)^2$.
+
+In the first sum take $r_1=\abs{\Phi_{\xi,\zeta}}$,
+$r_2=\abs{\Phi_{\xi,\zeta-2\xi}}$, $a=\abs{\zeta}_m$ and
+$b=\abs{\zeta-2\xi}_m$. The real part is at most $2\gamma_\xi r_1r_2$.
+Apply the inequality and reindex the $r_2^2$ term at $\zeta-2\xi$, holding $\xi$
+fixed. Its weight at $(\xi,\zeta)$ now involves $\zeta+2\xi$, with the
+same $\gamma_\xi$. For the second sum the changed coordinate is $\xi$:
+reindexing at $\xi-2\zeta$ leaves $\gamma_\zeta$ fixed and brings in
+$\xi+2\zeta$. Thus, writing
+\[
+ \omega(y,z)=\beta(\abs{y}_m,\abs{y-2z}_m)+\beta(\abs{y}_m,\abs{y+2z}_m),
+\]
+we obtain
+\[
+ 4N\langle\phi,P_{\rm aff}\phi\rangle\le
+ \sum_{\xi,\zeta}\bigl(\gamma_\xi\omega(\zeta,\xi)
+       +\gamma_\zeta\omega(\xi,\zeta)\bigr)\abs{\Phi_{\xi,\zeta}}^2 .
+\]
+
+Fix a nonzero frequency and write $a=\abs{\xi}_m$, $b=\abs{\zeta}_m$.
+Negating either $y$ or $z$ interchanges $\abs{y-2z}_m$ and $\abs{y+2z}_m$
+without changing $\abs{y}_m$. Thus $\omega(\xi,\zeta)=\omega(a,b)$
+where integers in $\omega$ are read modulo $m$.
+
+First take the open diamond $2(a+b)<m$. If $b=0$, then $a>0$ and both radii equal $a$,
+giving $\omega(a,0)=2$. For $b>0$, $a+2b<m$ and both $a+2b$ and
+$m-(a+2b)$ exceed $a$. Thus even if $a+2b$ passes $m/2$ the plus sign
+contributes $4/5$. For the minus sign there are three cases:
+\begin{itemize}
+\item If $a<b$, then $2b-a>a$ and $m-(2b-a)>a$, so the minus sign
+also contributes $4/5$. This includes $a=0$.
+\item If $a=b$, then $a-2b=-a$, giving weight $1$.
+\item If $a>b>0$, then $-a<a-2b<a$, giving weight $5/4$.
+\end{itemize}
+Hence the bounds for $\omega(a,b)$ in the orders $a<b$, $a=b$, $a>b$
+are $8/5$, $9/5$, $41/20$, respectively, the last covering $b=0$.
+Exchanging $a,b$ adds the two unequal bounds or doubles the equal one.
+Since $0\le\gamma_y\le1$, the coefficient is at most
+$\max\{8/5+41/20,18/5\}=73/20$.
+
+If $2(a+b)\ge m$, the angles $\theta=\pi a/m$ and $\pi b/m$ lie in
+$[0,\pi/2]$ and sum to at least $\pi/2$. Thus
+$\gamma_\xi+\gamma_\zeta\le\cos\theta+\sin\theta\le\sqrt 2<17/12$.
+Each $\omega$ is at most $5/2$, so the coefficient is at most
+$85/24<73/20$, including on the boundary.
+Finally $\Phi_{0,0}=0$ by centering. The squared coefficients sum to
+$N\norm{\phi}_2^2$, so division by $4N$ gives the asserted one-sided bound.
+\end{proof}
+
+\subsection{Unit moves, augmentation and laziness}
+On axis $i=1,2$, let $\sigma_i$ add the other coordinate to coordinate $i$
+and let $\tau_i$ add one to coordinate $i$. Both leave the other coordinate
+fixed. The forward affine moves on this axis are $\sigma_i^2$ and
+$\tau_i\sigma_i^2$.
+
+\begin{proof}[Proof of the contraction in Lemma~\ref{lem:walk}]
+Fix a centered $\phi$ and write $D(T)=\norm{\phi\circ T-\phi}_2$ for a
+permutation $T$. Expanding the square and reindexing gives
+\[
+ D(T)^2=2\norm{\phi}_2^2-\langle\phi,\phi\circ T\rangle
+                           -\langle\phi,\phi\circ T^{-1}\rangle.
+\]
+Summing over the four forward affine labels gives exactly
+$8\langle\phi,(\id-P_{\rm aff})\phi\rangle$, at least
+$\tfrac12\norm{\phi}_2^2$ by Lemma~\ref{walk:fourier}.
+For permutations $T,T'$, insert $\phi\circ T$ in the difference defining
+$D(T'T)$. The triangle inequality and reindexing at $Tx$ give
+$D(T'T)\le D(T)+D(T')$. On one axis let $a=D(\sigma_i)$ and $b=D(\tau_i)$. Then
+\[
+ D(\sigma_i^2)^2+D(\tau_i\sigma_i^2)^2
+ \le 4a^2+(2a+b)^2\le 9(a^2+b^2),
+\]
+where the last slack is $(a-2b)^2+4b^2$. Adding the two axes yields
+the unnormalized estimate
+\[
+ \sum_{i=1}^2\bigl(D(\sigma_i)^2+D(\tau_i)^2\bigr)
+ \ge \tfrac1{18}\norm{\phi}_2^2 .
+\]
+
+Start with the four unit moves and their inverses. At $x$ add one step
+to each distinct other wire sharing an input row with $x$, even if a
+square label already reaches it. Multiple common rows give only one
+extra step. The number $b_x$ of these neighbors is at most $(k-1)g$:
+if any row contains $x$, all the others containing it intersect that row,
+so at most $\Delta+1=g$ rows contain $x$. Unused vertices have $b_x=0$.
+With $d$ the least power of two at least $2(8+(k-1)g)$, add
+$d-8-b_x\ge d/2$ holding labels at $x$. Dividing all multiplicities
+by $d$ gives $P$. The inverse labels and the undirected neighbor relation
+make $P$ symmetric, and every row and column sums to one. In particular
+$P(x,x)\ge1/2$ and $P(x,y)\ge1/d$ whenever $x,y$ belong to the same row,
+including $x=y$.
+
+Expand the squared difference using both marginal sums. Each inverse
+label contributes the same displacement energy as its forward label,
+extra edges contribute nonnegative terms, and loops contribute zero. Thus
+\[
+ d\langle\phi,(\id-P)\phi\rangle
+ =\frac12\sum_{x,y}dP(x,y)(\phi(y)-\phi(x))^2
+ \ge \tfrac1{18}\norm{\phi}_2^2\ge 10^{-4}\norm{\phi}_2^2 .
+\]
+Hence $\langle\phi,P\phi\rangle\le\rho\norm{\phi}_2^2$ with
+$\rho=1-10^{-4}/d\in(0,1)$. For any real $\psi$, retaining just the
+diagonal in the sum of squares gives
+\[
+ 2\norm{\psi}_2^2+2\langle\psi,P\psi\rangle
+ =\sum_{x,y}P(x,y)(\psi(y)+\psi(x))^2
+ \ge 4\sum_xP(x,x)\psi(x)^2\ge 2\norm{\psi}_2^2 .
+\]
+Apply $\langle\psi,P\psi\rangle\ge0$ to $\psi=\rho\phi-P\phi$.
+Symmetry gives $\langle\phi,P^2\phi\rangle=\norm{P\phi}_2^2$ and the
+column sums ensure that $P\phi$ is centered. We obtain
+\[
+ 2\rho\norm{P\phi}_2^2
+ \le\rho^2\langle\phi,P\phi\rangle+\langle P\phi,P^2\phi\rangle
+ \le\rho^3\norm{\phi}_2^2+\rho\norm{P\phi}_2^2 .
+\]
+Subtracting the last term and dividing by $\rho$ gives
+$\norm{P\phi}_2\le\rho\norm{\phi}_2$.
+\end{proof}
+
+\subsection{Endpoint multiplicities}
+Recall $Q=G^{-1}\sum_{\ell=1}^G P^\ell$ and $\mu_x(w)=Q(x,w)$.
+Every power of $P$ is symmetric and stochastic, hence so is $Q$.
+Number the outgoing steps $1,\ldots,d$ separately at each vertex.
+From $x$, choose a length $\ell\in\{1,\ldots,G\}$ and a string of $G$
+step numbers uniformly, using only the first $\ell$ steps. Of the
+$F=Gd^G$ equally likely choices, the number ending at $w$ is
+\[
+ F\mu_x(w)=\sum_{\ell=1}^G d^{G-\ell}(dP)^\ell(x,w):
+\]
+matrix multiplication counts the labeled paths, and the unused labels
+give the factor $d^{G-\ell}$. These integers sum to $F$ over $w$ and
+also over $x$. Thus a site receives slots from at most $F$ sources.
+For two independent choices from the same source, summing over sources
+gives the ordered multiplicity
+\[
+ \sum_x F\mu_x(w)\,F\mu_x(w')=F^2(Q^2)(w,w').
+\]
+Here we used $Q(x,w)=Q(w,x)$. Thus $(Q^2)(w,w')>0$ exactly when
+$w,w'\in\supp\mu_x$ for some $x$, including $w=w'$. For fixed $w$
+the integer multiplicities sum to $F^2$ over $w'$, so there are at most
+$F^2$ possible partners. The partner specifies the unordered pair incident
+to $w$, with a loop counted once.
+
+Dividing by $NF^2$ gives the ordered probability $(Q^2)(w,w')/N$ under
+a uniform source. The two orientations have equal mass off the diagonal,
+so assigning half the total weight to pairs gives each supported unordered
+pair weight $(2-\ind{w=w'})(Q^2)(w,w')/(2N)$.
+
+For the variance estimate keep the endpoints ordered. Let
+$B:V^2\to\{0,1\}$ be any indicator, not necessarily symmetric. Conditional
+on $x$, draw twice independently from $\mu_x$. The damage probability
+and its uniform mean are
+\[
+ f(x)=\sum_{w,w'}\mu_x(w)\mu_x(w')B(w,w'),\qquad
+ q=\E_x f(x)=\frac1N\sum_{w,w'}(Q^2)(w,w')B(w,w').
+\]
+The mean uses all $N$ sources, including the padding.
+
+\subsection{A common path for all splits of a fixed length}
+\begin{proof}[Proof of the variance bound in Lemma~\ref{lem:walk}]
+For each $L=2,\ldots,2G$, take a stationary path $X_0,\ldots,X_L$,
+with probability $N^{-1}\prod_{i=1}^L P(x_{i-1},x_i)$ for the sequence
+$x_0,\ldots,x_L$. Write $\E_L$ for this expectation and
+$B_L=B(X_0,X_L)$. At a split $L=\ell+\ell'$ with both lengths in
+$\{1,\ldots,G\}$, summing over intermediate vertices gives
+\begin{align*}
+ \Pr(X_0=w,X_\ell=x,X_L=w')
+ &=N^{-1}P^\ell(w,x)P^{\ell'}(x,w')\\
+ &=N^{-1}P^\ell(x,w)P^{\ell'}(x,w').
+\end{align*}
+The second equality reverses only the first segment, using symmetry of
+$P^\ell$. The split vertex is uniform for every length pair. Given the
+lengths and the split vertex, the endpoints are independent with the two
+indicated rows.
+
+Now choose $\ell,\ell'$ independently and uniformly before drawing the path
+of length $\ell+\ell'$. Conditioning on $X_\ell=x$ leaves each length pair
+with probability $1/G^2$. Averaging the two rows separately therefore
+gives the conditional law $\mu_x(w)\mu_x(w')$.
+
+For a fixed $L$ the possible split times are
+\[
+ I_L=\{\max(1,L-G),\ldots,\min(G,L-1)\},\qquad
+ n_L=\abs{I_L}=\min(L-1,2G+1-L).
+\]
+Each $\ell\in I_L$ fixes $\ell'=L-\ell$. Thus $n_L\ge1$ and
+$\sum_L n_L=G^2$: a uniform length pair selects $L$ with probability
+$n_L/G^2$, then a uniform split in $I_L$. For every test $\psi:V\to\R$,
+the joint law above gives
+\begin{equation}\label{walk:split}
+ G^2\E_x[f(x)\psi(x)]
+ =\sum_{L=2}^{2G}\E_L\!\left[B_L\sum_{\ell\in I_L}\psi(X_\ell)\right].
+\end{equation}
+For fixed $L$ the path law does not depend on the split. This lets us
+sum the tests on one path with one common endpoint indicator $B_L$.
+
+Set $\phi=f-q$, $\sigma^2=\E_x\phi(x)^2=\Var_x f(x)$ and
+$Y_L=\sum_{\ell\in I_L}\phi(X_\ell)$. For $0\le i\le j\le L$ the
+unobserved suffix sums to one by the row sums and the prefix leaves
+$X_i$ uniform by the column sums. The joint mass at $x,y$ is therefore
+$N^{-1}P^{j-i}(x,y)$. Interchanging the observations for $i>j$ gives
+\[
+ \E_L[\phi(X_i)\phi(X_j)]
+ =N^{-1}\langle\phi,P^{\abs{i-j}}\phi\rangle
+ \le \rho^{\abs{i-j}}\sigma^2 .
+\]
+Indeed every power preserves centering, so the contraction iterates and
+Cauchy--Schwarz gives the bound, with equality at lag zero. For each
+fixed split there is one zero lag and at most two other split times at
+each positive distance. Expanding the square yields
+\[
+ \E_L Y_L^2\le n_L\biggl(1+2\sum_{i\ge1}\rho^i\biggr)\sigma^2
+ = n_L\frac{1+\rho}{1-\rho}\sigma^2.
+\]
+
+For any $\lambda\in\R$, completing a square on this same path gives
+\[
+ n_L B_L(2\lambda Y_L-n_L\lambda^2)
+ =B_L\bigl(Y_L^2-(Y_L-n_L\lambda)^2\bigr)\le Y_L^2.
+\]
+After expectation and division by $n_L$, the bound per total length
+is independent of the number of splits. Use \eqref{walk:split} with
+$\psi=2\lambda\phi-\lambda^2$. Since $\E_x[f(x)\phi(x)]=\sigma^2$,
+summing over the $2G-1$ lengths gives
+\[
+ G^2(2\lambda\sigma^2-\lambda^2 q)
+ \le 2G\frac{1+\rho}{1-\rho}\sigma^2
+ =G C_v\sigma^2,\qquad C_v=\frac{2(1+\rho)}{1-\rho}=40000d-2 .
+\]
+Take $\lambda=C_v/G>0$. The right side is $G^2\lambda\sigma^2$;
+subtracting it and dividing by $G^2\lambda$ gives
+$\Var_x f(x)\le C_v q/G$, without dividing by the mean or variance.
+\end{proof}

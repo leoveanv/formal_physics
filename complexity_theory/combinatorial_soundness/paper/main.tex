@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{amsart}
+\newcommand{\topic}{Combinatorial Soundness}
+\newcommand{\romanid}{I}
+\newcommand{\papertitle}{Locality-Preserving Quantum Gap Amplification with Combinatorial Soundness}
+\input{companion}
+\newcommand{\Hin}{H_{\mathrm{sum}}}
+\newcommand{\Hout}{K}
+\newcommand{\Hact}{H_{\mathrm{act,sum}}}
+\newcommand{\checks}{\mathcal Q}
+\newcommand{\wt}{v_{\checks}}
+\newcommand{\capval}{\varepsilon_0}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\loc}[1]{h_{#1}^{\mathrm{loc}}}
+\newcommand{\var}{\operatorname{Var}}
+
+\title[Quantum gap amplification with combinatorial soundness]{%
+  Locality-Preserving Quantum Gap Amplification\\
+  with Combinatorial Soundness}
+\author{Leoveanu-Condrei Claudiu}
+\date{}
+\thanks{\copyright\ 2026 Leoveanu-Condrei Claudiu. Article and figures:
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\keywords{Local Hamiltonians, gap amplification, combinatorial soundness,
+  expander walks, quantum secret sharing}
+
+\begin{document}
+\pdfbookmark[0]{\papertitle}{title}
+\begin{abstract}
+For a bounded-degree local projector Hamiltonian on $n$ qubits with ground
+energy per term $u$, we construct two-local checks of overlap degree at most
+$38$ on at most $10n$ sites of dimension $\exp(O(\log^2 n))$. Zero energy
+is preserved. Every output state violates weight at least
+$\min\{g\,u(\log n)^\alpha,\capval\}$ for positive constants $g,\alpha,\capval$.
+The bound also holds with the minimum input violated weight in place of $u$.
+At low violated weight, swap symmetries on a large component yield one
+quantum witness. An expander walk bounds its violations. The reduction
+runs in polynomial time with compact descriptions.
+\end{abstract}
+\maketitle
+
+\input{sections/introduction}
+\clearpage
+\input{sections/result}
+\input{sections/witness}
+\input{sections/construction}
+\clearpage
+\input{sections/completeness}
+\input{sections/loss}
+\input{sections/cost}
+\input{sections/open}
+\clearpage
+\appendix
+\input{appendices/geometry}
+\input{appendices/shares}
+\input{appendices/checks}
+\input{appendices/completeness}
+\input{appendices/extraction}
+\input{appendices/soundness}
+\input{appendices/generation}
+
+\bibliographystyle{amsalpha}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,323 @@
+\section{Resources and a uniform bit algorithm}\label{app:generation}
+
+\subsection{Removing unused qubits and handling small inputs}\label{app:exceptions}
+
+First test whether any arity-zero term is the scalar one. If so, its
+extension is identity, hence $\lambda_{\min}(\Hin)\ge1$. Output a single
+identity check of weight one on one qubit. In the absence of such a term,
+all scalar terms are zero. If $J=0$ output one zero check of weight one on
+one qubit. These two cases also cover $k=0$.
+
+Otherwise let $r_0<\cdots<r_{a-1}$ be all distinct wire identifiers used
+by positive-arity terms. Replace identifier $r_j$ by $j$ without changing
+operand order. After a permutation of the input tensor factors we have
+\[
+                       \Hin=\Hact\otimes\id_{\mathrm{unused}} .
+\]
+Indeed each local extension has this form, and all removed summands were
+zero. Tensoring with identity repeats eigenvalues without changing the
+minimum. We keep the original $M$ in the definition of $u$. In particular,
+removing a large number of scalar zeros does not improve the density
+used in the theorem.
+
+For $N\le4b$ put the $a$ active qubits and a selector of
+$\iota=\ceil{\log_2 J}$ bits in one site of dimension $2^{a+\iota}$.
+Give weight $1/2$ to each of two projectors:
+\[
+ (\id-\ket{+_\iota}\bra{+_\iota})\otimes\id,\qquad
+ \sum_{j=0}^{J-1}\ket j\bra j\otimes h_j .
+\]
+Here $h_j$ indexes the reindexed positive-arity list starting at zero.
+Unused selector values see the zero projector. If $J=1$, the selector
+space is one-dimensional and the first check is zero. Passing the first
+check forces the vector to be $\ket{+_\iota}\otimes\chi$. Passing the
+second then forces $h_j\chi=0$ for every $j$, because all selector
+amplitudes are nonzero. Conversely every common zero gives such a vector.
+Thus completeness is exact, and positive input energy makes it impossible
+for a unit vector to pass both checks. Its violated weight is then at
+least $1/2$.
+
+\subsection{Proof of Proposition~\ref{prop:resources}}\label{app:resources}
+
+Let $L=\log n\ge1$. Since $n\ge3$,
+\[
+ L\le h=\bits(n+2)\le1+\log_2(n+2)\le 2+\log_2 n\le4L.
+\]
+If $p=1$ then $\ell=16$; otherwise $4p\le(\log_2 h)/4$.
+Consequently
+\[
+  \ell\le\max(16,h^{1/4}),\quad
+  \ell^2\le256L,\quad \ell\le16L,\quad d=1+\log_2\ell\le17L.
+\]
+Since at most $\Delta+1$ terms contain a given qubit,
+$J\le(\Delta+1)n$. Using $\log_2(\Delta+1)\le\Delta$ gives
+$\iota\le(\Delta+5)L$ for $J>0$.
+
+In the main case $N\le4a\le4n$ and $N\le bV\le4N$, by
+\S\ref{app:intact}. Thus $V\le16n/b\le10n$ and
+$\beta\le1+\log_2(16n)\le8L$. The degree and weights were counted in
+\S\ref{app:blocks}.
+
+\Needspace{8\baselineskip}
+With $b\le(k+2)\ell$, equation~\eqref{eq:dimension} gives
+\begin{align*}
+ \log q
+ &\le \iota+k\ell+(k+2)(\beta\ell+d\ell^2)\\
+ &\le(\Delta+5+16k)L+(k+2)(128+17\cdot256)L^2\\
+ &\le\bigl[5000(k+2)+\Delta+5\bigr]L^2 .
+\end{align*}
+Here we used $\log 2\le1$ in converting a bit count to a natural logarithm.
+In the small case $a\le N\le4b\le64(k+2)L$, so
+$\log q\le a+\iota$ satisfies the same bound. The two checks overlap
+only each other. The scalar outputs have dimension two, one site and a
+single check. This proves all the resource bounds.\qed
+
+\Needspace{10\baselineskip}
+\subsection{The binary description}\label{app:wire}
+
+For $r\ge0$, prepend $\bits(r+1)-1$ zeroes to the binary expansion of
+$r+1$, most significant bit first. Call the result $\gamma(r)$. If the
+reader counts $j$ leading zeroes, the next $j+1$ bits give $r+1$ and
+fix the boundary of the next field. In particular, $\gamma(0)=1$.
+
+\subsubsection*{Input}
+Write $\gamma(n)\gamma(M)$ followed by the $M$ rows in order. A row
+of arity $h$ with wire identifiers $i_j$ and literal word $w$ is
+\[
+     \gamma(h)\,\gamma(i_1)\cdots\gamma(i_h)\,\gamma(|w|)\,w .
+\]
+Wire identifiers lie in $[n]$. For $h=0$ the word is a single bit, the
+scalar itself. For $h>0$ the recognizer of $\Gamma$ must return the single
+bit $1$ on $1^h0w$. The word then denotes a projector on the $h$ ordered ports.
+
+\subsubsection*{Output}
+An integer is serialized by $\gamma$. A list is serialized as its length
+followed by its elements, recursively. Write version $1$, a mode in $[4]$
+and a list of blocks; a block is a list of rows, and a row a list of
+nonnegative integers. Modes $3$ and $2$ have no blocks and specify
+respectively the identity and zero outputs. Modes $0$ (host) and $1$
+(small) have seven blocks. In the following table square brackets denote
+rows, not concatenations of unframed bits.
+
+\smallskip
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Block & Rows in the host case \\
+\midrule
+Header & One row $[n,k,a,J,p]$.\\
+Names & One singleton row per active wire identifier, in increasing order.\\
+Terms & One row $[h,i'_1,\ldots,i'_h,\operatorname{pack}(w)]$ per positive-arity
+occurrence, in input order. The primes are ranks in the names list.\\
+Field & One row $[d,\mu,1,\ldots,\ell]$, with $\mu$ the selected modulus mask.\\
+Walks & $[r,w,\pi_w(r)]$ for $r\in[N]$, $w\in[\ell]$.\\
+Arcs & $[v,j,v']$ for $v\in[V]$, $j\in[8]$, with endpoint $v'$.\\
+Checks & At each $v$, row $[0,v]$, then $[1,v,j,v']$ for all eight labels,
+then $[2,v],[3,v],[4,v]$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\smallskip
+
+Enumeration is in increasing order, with the leftmost index outermost.
+The check codes denote rotation, swap, address, selector and readout
+respectively. The small case has the same first three blocks, empty field,
+walk and arc blocks, and exactly $[3,0],[4,0]$ in the last block.
+The integer $\operatorname{pack}(w)$ has binary spelling $1w$. Removing
+the first one recovers every bit, including leading zeroes and the empty word.
+
+\subsubsection*{Parsing and interpretation}
+The parser reads two integers and three levels of counted lists. It rejects
+truncation, impossible counts, a wrong version, an unknown mode or trailing
+bits. Each item occupies at least one bit, so a valid count fits within
+the remaining bit length. By induction on the count at each successive level,
+the reader stops precisely at the end of the list. Thus the outermost list
+leaves no trailing bits on a generated output.
+
+\Needspace{8\baselineskip}
+The interpreter checks the shape required by the mode. In nonscalar modes
+it checks positive $a,J$, the row counts, the schedule, sorted distinct
+names below $n$, positive arities at most $k$, legal ordered distinct
+ranks, a positive packed word, acceptance by $\Gamma$, and use of every
+active rank. It reconstructs the local terms with their given meanings.
+It computes $s,N,b$ and selects the required side of $N\le4b$. In the
+large case it recomputes the least modulus, geometry and tables and
+compares them entry by entry with the supplied blocks. In the small case
+it checks the empty blocks and the two check rows. Thus on the listed
+data it yields exactly the matrices of Appendix~\ref{app:checks} or
+\S\ref{app:exceptions}, with their specified weights. The generator copies
+each literal; its interpretation in $\Gamma$ supplies the projector.
+
+\subsection{Proof of Proposition~\ref{prop:generator}: the two passes}\label{app:generator}
+
+Fix $k$. We describe the two passes on valid inputs first.
+Section~\ref{app:clock} bounds their cost on all strings.
+
+\subsubsection*{First pass}
+Read $n,M$, remember the position of the first row and start with an
+empty sorted array, count $J=0$ and flag zero. In a positive-arity row
+increment $J$ and insert each wire if absent. To insert, scan for equality
+and for the first larger element. If absent, shift the suffix one place
+to the right from high to low, then put the wire in the gap. This preserves
+the sorted distinct list of identifiers seen so far. Read a literal by
+starting an accumulator at one and replacing it by twice its value plus
+each successive bit. After any prefix the accumulator has exactly that
+prefix following its leading one. On an empty tuple, set the flag if this
+value is three. Thus after any number of rows the array is the active set
+of that prefix in sorted order, the count is its positive-arity count,
+and the flag records precisely whether a scalar identity occurred.
+
+If the final flag is set, emit mode $3$ and the empty block list. Otherwise
+if $J=0$ emit mode $2$ and the empty list. In the remaining cases the array
+has length $a>0$. Compute the schedule using binary lengths and integer
+division, then $s,N,b$. Select mode $1$ for $N\le4b$ and mode $0$ otherwise.
+For the host, compute $t$ by taking the ceiling square root of
+$\floor{(N+b-1)/b}$, equal to $\ceil{\sqrt{N/b}}$ since an integer square
+is at least $N/b$ exactly when it is at least $\ceil{N/b}$.
+
+\subsubsection*{Second pass}
+Emit the version, mode, seven-block count, header and names as specified in
+\S\ref{app:wire}. Write the count $J$ and rewind to the saved position.
+Reread all $M$ rows, consuming but not emitting scalar rows. For arity
+$h>0$ write the row length $h+2$, the arity, the unique rank of each wire
+found by scanning the completed array, and the packed literal. This
+preserves the original order of both occurrences and operands. Every rank
+occurs because the array was constructed from precisely these wires.
+
+For mode $1$ append the prescribed four final blocks and halt. For mode
+$0$ use the search of \S\ref{app:field}, testing candidates in increasing
+order and retaining the first success. Emit the field row and enumerate
+the walks by source and word, extracting the digits of each word by
+division by $16^j$ and reduction modulo $16$, for $j=p-1,\ldots,0$.
+After each digit the running index is the endpoint of that prefix.
+For example, the inverse horizontal shear with shift $j\in\{0,1\}$ on
+a square of side $m$ uses $(x+2m-2y-j)\bmod m$, with no negative
+intermediate value. For arcs and checks use the same moves modulo $t$.
+The counts $N\ell,8V,12V$ and the rows thus agree with the interpreter.
+
+\subsection{The bit-work clock}\label{app:clock}
+
+The program is a fixed finite instruction list with four natural-number
+registers, initially zero, a read-only indexed bit string, a zero-initialized
+bit heap and a write-only output. Instructions can halt, clear or copy
+a register, increment, halve with truncation, double, branch on zero or
+oddness, read input (returning $2$ out of range), read or write a heap bit,
+or emit a low bit. Branch targets are fixed instruction indices.
+
+\Needspace{9\baselineskip}
+For input length $X$, put $B(v)=1+\bits(v)$. If the current program
+counter is $c$, the registers are $r_j$, the heap's set addresses are $S$,
+and $Y$ bits have been emitted, the charge for one instruction, including
+halt, is $(W+1)^2$, where
+\[
+ W=32+X+Y+B(c)+\sum_{j=0}^3 B(r_j)
+    +\sum_{h\in S}(1+B(h))+\sum_{\text{instructions }i}(8+B(\mathrm{target}_i)).
+\]
+A polynomial clock supplies $C(X+1)^D$ units for fixed integers $C>0$ and $D\ge0$.
+We must bound the charge, not merely count high-level arithmetic operations.
+
+\subsubsection*{Loop and width bounds}
+Measure $X$ by scanning to the first end marker. Guard the computation by
+the word width
+\[
+              W_0=2^{\bits(k)+7}\,2^{\bits(X)} .
+\]
+It lies between $128(k+1)(X+1)$ and $2^{\bits(k)+8}(X+1)$.
+Restrict stored numbers to $W_0$ bits and dynamic indices and counted loop
+bounds to values at most $W_0$. Stop on a failed guard or truncated
+read, including an incomplete $\gamma$ code. Check $M\le X$, each input
+arity at most $\min(k,X)$, and each literal length at most $X$. Do not
+allow more than $X$ active entries. A literal or identifier of large
+numerical value is handled as a word, never as an iteration count.
+
+We check that these bounds suffice on valid inputs. Every occurrence and
+wire identifier consumes at least one bit, so $M,a,J\le X$ and the array
+has room for every insertion. The packed word uses at most $X+1$ bits.
+Although $n$ may be exponentially large, $\bits(n+1)\le X$, hence
+$h=\bits(n+2)\le X+1$. The schedule gives
+\[
+ \ell\le\max(16,h)\le16(X+1),\quad
+ 2^d=2\ell,\quad b\le16(k+1)(X+1),\quad N\le4X,\quad V\le16X
+\]
+in the host case. The candidate search has $2^d$ iterations; its inner
+trial divisors number less than $2^d$. Long division examines at most
+$d+1$ positions per trial. Computing a power of two by doubling needs
+only its exponent as a count. The walk table uses \emph{nested} loops
+of lengths $N,\ell$; the product $N\ell$ is written as an integer, not
+used as a loop count. Likewise the arc and check loops use vertices and
+individual labels. Thus every counted loop fits.
+
+For the width check, the largest table counts are at most $192(X+1)^2$.
+During division a shifted divisor has degree at most $d$, so all candidate
+and remainder masks are below $2^{d+1}=4\ell$. Grid arithmetic uses
+squares, offsets, ranks and the numerator $N+b-1$. These numbers and
+all other table and geometry intermediates apart from $n$, $n+1$, $n+2$,
+packed literals and wire identifiers are bounded by $512(k+1)^2(X+1)^2$: the affine
+coordinate before reduction is at most three times the side plus one,
+and a row-major index is below the grid size. Even this coarse bound
+has binary length below $W_0$ (use $\log_2 y\le y$ for $y\ge1$).
+The remaining input quantities fit in $X+2$ bits. No validity case
+requires enumerating the $n$ input positions or the $2^\sigma$ selectors.
+
+\subsubsection*{A polynomial implementation}
+We simulate the two passes on a work tape and then on four registers.
+Each of the fixed number of scalar variables, each loop counter and each of at most
+$W_0+1$ array cells uses at most $W_0$ bits. Use lengths or end markers
+to distinguish a word from unused storage. Evaluate an assignment in
+temporary space before the width guard. Addition and comparison use a
+carry or a borrow; multiplication adds shifted copies, using at most
+$2W_0+1$ bits. To divide, scan the dividend from the high bit, appending
+one bit to the remainder and subtracting the divisor if possible. Before
+each append the remainder is below the divisor, so one subtraction and
+one quotient bit suffice. A zero divisor can cause an early stop. To find
+a ceiling square root, binary search for the first integer whose square is
+at least the operand, halving the search interval at every step. These
+operations take polynomially many bit operations, including their
+temporary storage. An indexed bit beyond a stored word is zero; compare
+the index with the width before scanning. Binary lengths, exclusive-or,
+the field search and the prefix codes need only the same operations.
+
+For arbitrary input, the guards also apply before loops on parsed
+integers. A $\gamma$ read cannot consume more than the input plus an
+end marker. The program has fixed nesting depth, so induction on its
+syntax bounds its command count by a polynomial: add the bounds for
+a sequence, take their maximum plus the test for a branch, and multiply
+the body bound plus counter costs by at most $W_0+1$ for a loop.
+Each write emits at most $2W_0+1$ bits per integer. Consequently the
+workspace, output length and bit operations are polynomial on every
+string, including one on which a guard stops the program.
+
+For a direct reduction to four registers, use a work tape containing the
+input and these delimited binary words. It has polynomial length. A scan
+to a named field, a move of one bit, an insertion by shifting a suffix
+and an indexed access by scanning with a binary counter each cost at most
+polynomial time even on one tape: one may return to the counter after
+every tape step across the data. Thus implementing each of the polynomially
+many bit operations by such scans gives a polynomial tape time $T(X)$.
+The output can be emitted as it is produced.
+
+Keep the symbol under the head in finite control and the tape to its
+left and right in two register stacks, nearest symbol at the low end.
+Use a fixed number of bits per symbol and an initial one as bottom marker.
+Push by doubling and optionally incrementing for each bit in high-to-low
+order. Pop by testing parity and halving for each bit. If the first halving
+leaves zero, the stack was its marker: restore it and read a blank. Thus
+one push and one pop implement a head move in a bounded number of
+instructions. The other registers hold an input counter and scratch: copy the
+input onto one stack until the first symbol $2$, reverse it onto the
+other and pop the initial head symbol. A cleared scratch register supplies
+an unconditional jump by a zero test. A fixed alphabet and finite control
+give a finite instruction list.
+
+There are $O(X+T(X)+1)$ instructions, stack bits and output bits, and
+this simulation needs no heap. Hence $W=O(X+T(X)+1)$. Charging $(W+1)^2$
+per instruction gives a total of $O((X+T(X)+1)^3)$, bounded by some
+$C(X+1)^D$. This proves Proposition~\ref{prop:generator}.\qed
+
+\subsubsection*{Relation to the implementation}
+The formal proof implements the same two passes and serialized output
+directly with heap cells, counted loops and arithmetic routines, rather
+than the last tape simulation. It verifies the clock on all strings and
+the exact stream on valid inputs.
