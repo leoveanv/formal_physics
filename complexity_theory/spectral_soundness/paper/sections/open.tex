@@ -14,12 +14,14 @@ of the packet walk? Such a conversion would have to control the dependence
 of its constants on $G$, not just the dependence on input size.
 
 \subsection*{Formalization and disclosure}
-The spectral amplification theorem for the clocked generator and
-the reconstruction, expression and precision estimates are formalized in
-Lean~4.\footnote{\url{https://github.com/leoveanv/formal_physics}}
-Appendix~\ref{app:cost} combines these estimates to bound the bit complexity
-of numerical evaluation. The proofs use propositional extensionality, classical choice
-and quotient soundness.
+The Lean~4 formalization\footnote{\url{https://github.com/leoveanv/formal_physics}}
+covers Theorems~\ref{thm:main} and~\ref{thm:positive}, Corollaries~\ref{cor:double}
+and~\ref{cor:factor}, the polynomial-time bounds for local access in
+Appendix~\ref{app:cost} and the uniform QMA-hardness reduction in the circuit
+model of Appendix~\ref{app:source}. It proves that scalar promotion preserves
+the ground energy per term and takes polynomial time. It also constructs a
+reader for the tagged words from the original entry reader. The proofs use
+only propositional extensionality, classical choice and quotient soundness.
 
 GPT 6.3 Astra assisted with the mathematical argument, Lean formalization,
 writing, figures, correspondence tables and reference checks. The author

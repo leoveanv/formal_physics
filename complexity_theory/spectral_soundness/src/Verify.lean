@@ -29,7 +29,51 @@ public section
 open Lean
 
 private def results : Array Name := #[
+  `SpectralSoundness.uniform_hard_source,
+  `SpectralSoundness.numerical_access,
+  `SpectralSoundness.promoted_reader,
+  `SpectralSoundness.Access.endpoint_machine,
+  `SpectralSoundness.Access.endpoint_value,
+  `SpectralSoundness.Access.weighted_error,
+  `SpectralSoundness.Access.protocol,
+  `SpectralSoundness.Compute.Feasible.compile,
+  `SpectralSoundness.Compute.Feasible.of_machine,
+  `SpectralSoundness.Compute.Feasible.postfix_machine,
+  `SpectralSoundness.PolyTime.composition,
+  `SpectralSoundness.History.Timeline.form_identity,
+  `SpectralSoundness.History.history_reader,
+  `SpectralSoundness.Verifier.Vote.compress,
+  `SpectralSoundness.Verifier.majority_exp,
+  `SpectralSoundness.Verifier.Routing.clean_equiv,
+  `SpectralSoundness.Verifier.Routing.route_uses,
+  `SpectralSoundness.Verifier.Scheduled.yes_bound,
+  `SpectralSoundness.Verifier.Scheduled.no_bound,
+  `SpectralSoundness.Verifier.compiled_history,
+  `SpectralSoundness.Verifier.reduce_of_printer,
+  `SpectralSoundness.legal_history_bound,
+  `SpectralSoundness.majority_wrong_bound,
+  `SpectralSoundness.clocked_scalar_promotion,
+  `SpectralSoundness.stack_access,
+  `SpectralSoundness.Generator.taggedStream_clock,
+  `SpectralSoundness.Reduction.Postfix.execute_dense,
+  `SpectralSoundness.Generator.scalar_dispatch,
+  `SpectralSoundness.Generator.scalar_matrices,
+  `SpectralSoundness.History.Clock.guarded_update,
+  `SpectralSoundness.History.mass_le_raw,
+  `SpectralSoundness.History.density_lower,
+  `SpectralSoundness.History.raw_trial,
+  `SpectralSoundness.History.trial_mass,
+  `SpectralSoundness.History.density_upper,
+  `SpectralSoundness.History.odd_stopping_bound,
   `SpectralSoundness.general_spectral_amplification,
+  `SpectralSoundness.positive_packet_amplification,
+  `SpectralSoundness.fixed_factor_amplification,
+  `SpectralSoundness.Input.promoted_packet_bounds,
+  `SpectralSoundness.Input.normalizedEnergy_promoteScalars,
+  `SpectralSoundness.Physical.Plan.activatedReject_mul_encoded_eq_chargedCopy,
+  `SpectralSoundness.Physical.Plan.word_active_unique,
+  `SpectralSoundness.Physical.Plan.sum_color_mass_le,
+  `SpectralSoundness.Repetition.groundEnergy_repeatedEnsemble_le,
   `SpectralSoundness.packet_deletion,
   `SpectralSoundness.packet_completeness,
   `SpectralSoundness.Reserve.common_reserve,
@@ -65,8 +109,8 @@ private def localArtifacts (mod : Name) : IO Unit := do
 private def sources : IO (Array Name) := do
   let files ← System.FilePath.walkDir "SpectralSoundness"
   let modules ← (files.filter (·.extension == some "lean")).mapM (moduleNameOfFileName · none)
-  unless modules.size == 236 do
-    throw <| IO.userError ("Expected 236 library submodules, found " ++ toString modules.size)
+  unless modules.size == 450 do
+    throw <| IO.userError ("Expected 450 library submodules, found " ++ toString modules.size)
   for mod in modules.push `SpectralSoundness do
     localArtifacts mod
   return modules.qsort Name.lt

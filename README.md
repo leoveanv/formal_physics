@@ -26,16 +26,23 @@ These companion papers start with a uniform list of bounded-locality, bounded-ov
 projectors on qubits. Both preserve zero energy exactly and produce checks on at most
 two sites. They differ in what they amplify. Each paper and Lean package stands alone.
 
-Five of the six kernels in `lake check --paranoid` accepted each full Lean export,
-including unused imports. Paper I’s full export predates Corollary 2.5.
+A ✓ means the kernel accepted the full Lean export, including unused imports.
+Paper I lists the repository commit. Paper II lists the Git tree ID of its `src/` directory.
 
-| Paper | Article (PDF) | Proof | Lean default | Lean paranoid | lean4lean | con-leche | con-ron | Nanoda |
-| --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| I | [Locality-Preserving Quantum Gap Amplification with Combinatorial Soundness](complexity_theory/combinatorial_soundness/paper.pdf) | [Overview](complexity_theory/combinatorial_soundness/README.md) · [Lean](complexity_theory/combinatorial_soundness/src/CombinatorialSoundness/Main.lean) · [Correspondence](complexity_theory/combinatorial_soundness/CORRESPONDENCE.md) | ✓ | ✓ | ✓ | ✓ | ✓ | OOM\* |
-| II | [Locality-Preserving Quantum Gap Amplification with Spectral Soundness](complexity_theory/spectral_soundness/paper.pdf) | [Overview](complexity_theory/spectral_soundness/README.md) · [Lean](complexity_theory/spectral_soundness/src/SpectralSoundness/Main.lean) · [Correspondence](complexity_theory/spectral_soundness/CORRESPONDENCE.md) | ✓ | ✓ | ✓ | ✓ | ✓ | OOM\* |
+| Paper | Article (PDF) | Proof | Source revision | Lean default | Lean paranoid | lean4lean | con-leche | con-ron | Nanoda |
+| --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| I | [Locality-Preserving Quantum Gap Amplification with Combinatorial Soundness](complexity_theory/combinatorial_soundness/paper.pdf) | [Overview](complexity_theory/combinatorial_soundness/README.md) · [Lean](complexity_theory/combinatorial_soundness/src/CombinatorialSoundness/Main.lean) · [Correspondence](complexity_theory/combinatorial_soundness/CORRESPONDENCE.md) | [`90077352`](https://github.com/leoveanv/formal_physics/commit/9007735269555f5be0b3c32d72e4afd6a6d217fa) | ✓ | ✓ | ✓ | ✓ | ✓ | OOM\* |
+| II | [Locality-Preserving Quantum Gap Amplification with Spectral Soundness](complexity_theory/spectral_soundness/paper.pdf) | [Overview](complexity_theory/spectral_soundness/README.md) · [Lean](complexity_theory/spectral_soundness/src/SpectralSoundness/Main.lean) · [Correspondence](complexity_theory/spectral_soundness/CORRESPONDENCE.md) | `a05da9d27851` | ✓ | ✓ | ✓ | ✓ | ✓ | OOM+ |
 
-\* Nanoda ran out of memory on both full exports when retried separately with a 92 GiB
-limit each. We reproduced the memory problem described in [Nanoda issue #44](https://github.com/ammkrn/nanoda_lib/issues/44)
+**Paper I:** The full check predates Corollary 2.5. All six kernels separately
+accepted the corollary and its dependencies at the linked revision.
+
+**Paper II:** All five selected kernels from `lake check --paranoid` accepted the
+full export of this source tree. **OOM+** records Nanoda’s earlier result;
+we did not rerun it on this revision.
+
+\* Nanoda ran out of memory on earlier full exports of both papers, even with a
+92 GiB limit per run. We reproduced the memory problem in [Nanoda issue #44](https://github.com/ammkrn/nanoda_lib/issues/44)
 using only Lean’s standard library. The cause of the two full-run failures remains unconfirmed.
 
 Write $u$ for the ground energy per input term and $n\ge3$ for the number of input qubits.
@@ -57,7 +64,13 @@ separates the cost of deleted checks from residual energy on the surviving check
 For every fixed power of two $G\ge2$, the output ground energy is at least
 $c\min(Gu,1)$, where $c\gt 0$ depends only on the input locality and overlap bounds.
 The output has at most $4n$ sites. Its overlap and local dimension are independent
-of $n$ at fixed $G$, but can be very large. This is a single amplification step.
+of $n$ at fixed $G$, but can be very large. On nonempty supports,
+[Theorem 2.3](complexity_theory/spectral_soundness/paper.pdf#page=2) also bounds
+the output energy above by a constant times $u$. This gives
+[any fixed factor](complexity_theory/spectral_soundness/src/SpectralSoundness/FixedFactor.lean#L34)
+in one step on the $n^{-6}$ versus $n^{-3}$ promise. The paper proves this input
+promise QMA-hard in [Appendix H](complexity_theory/spectral_soundness/paper.pdf#page=37).
+The gap still tends to zero.
 
 The formalizations use Lean and Mathlib v4.36.0 and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 

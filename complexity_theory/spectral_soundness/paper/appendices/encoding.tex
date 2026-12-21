@@ -1,4 +1,4 @@
-\section{Projectors and an exact encoded zero}\label{app:encoding}
+\section{Projectors and the encoded trial state}\label{app:encoding}
 
 A color check may use different sets of roles at two ports of the same row.
 For Proposition~\ref{prop:zero} we need a recovery permutation on every
@@ -261,3 +261,64 @@ equality on idle sites is equality there in every block. Thus the complement
 of the local tensor pass is an orthogonal projector on the same support.
 Each $P_r^{[t]}$ kills $W^*\Phi^{\otimes t}$, so positivity gives $v=0$.
 \end{proof}
+
+\subsection{Charging each logical row once per seed}\label{proof:positive}
+\begin{proof}[Proof of Theorem~\ref{thm:positive}]
+The lower bound is Theorem~\ref{thm:main}. For the upper bound take one
+unit ground vector $\varphi$ of the input on the padded square. Dropping
+idle qubits and adding padding preserve the minimum: the operator on each
+register is the active sum tensored with identity. Put
+$p_i=\norm{h_i\varphi}^2$, so $\sum_i p_i=Mu$.
+Encode a copy of $\varphi$ at each of the $F^2$ seeds as above. Write
+$\Phi$ for this unit vector of one block. It passes every symmetry check
+regardless of the $p_i$.
+
+One logical charge must pay for all sites reading the same row and seed.
+For row $i$ and seed $\alpha$ let $\Phi_{i,\alpha}$ be the result of the
+same encoding after replacing just copy $\alpha$ by $h_i\varphi$.
+Isometry gives $\norm{\Phi_{i,\alpha}}^2=p_i$. Fix the complete placement
+of labels. The color checks preserve this sector, so their costs add over
+sectors without cross terms. No conditioning of the symmetry checks is
+needed. For every active pair $(i,\alpha)$, applying its reject to the
+sector of $\Phi$ gives the corresponding sector of $\Phi_{i,\alpha}$.
+Indeed the column formula above now has $\iota_i h_i\theta$ in place of
+$\iota_i\theta$: the spectator contraction commutes with the logical
+test and $\widehat h_i\iota_i=\iota_i h_i$. The recovered garbage is
+unchanged. This argument also applies when that sector has zero mass.
+
+At a fixed placement, a row and seed are active at \emph{at most one}
+site. Choose any one port of the row. In each role its requested packet
+has just one destination. Two different sites would need $2G$ roles
+between them, out of only $2G-1$. The row also has only one color.
+The simultaneous reject in a color check is bounded by the sum of its
+commuting factors' rejects. Thus if $z_{wc}$ is the cost of color $c$ at
+site $w$ in state $\Phi$, summing first within each sector and then over
+the orthogonal sectors gives
+\[
+  \sum_{w,c} z_{wc}\le
+  \sum_{i,\alpha}\norm{\Phi_{i,\alpha}}^2=F^2Mu .
+\]
+No independence between activations is required.
+
+Use $t$ identical blocks in product and regroup by site. Each color
+occurrence still has weight $1/(2NJ)$ and costs
+$1-(1-z_{wc})^t\le t z_{wc}$. Consequently
+\[
+      v\le\frac{tF^2M}{2NJ}\,u\le\frac{tF^2}{2}\,u .
+\]
+Indeed, every row has a port and each wire belongs to at most $g$ rows,
+so $M\le\sum_i |S_i|\le gN$ and $g<J$.
+\end{proof}
+
+\subsection{Why nonempty supports matter}
+A single scalar identity among $M-1$ scalar zeros has $u=1/M$.
+The scalar shortcut of \S\ref{sec:walk} gives $v=1$, ruling out a
+uniform upper multiplier for that shortcut. Reserve $M$ new qubits.
+Give scalar row $i$, even a zero, its own port $n+i$ and the same scalar
+times the unary identity. Unused new qubits are idle. Tag scalar words
+and original positive-arity words separately. The sum is extended by
+identity with the same $M$, and the overlap graph is unchanged.
+This takes a scan of the list and $O(\log(n+M))$ bits per new wire name.
+The site bound is now $4(n+M)$, not necessarily $4n$.
+The two-sided comparison uses the unchanged energy density. When applying
+the threshold calculation keep the original $n$ in $a,b$.

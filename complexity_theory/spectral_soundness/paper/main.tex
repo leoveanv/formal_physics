@@ -17,16 +17,15 @@
 \begin{document}
 \pdfbookmark[0]{\papertitle}{title}
 \begin{abstract}
-For a uniform list of bounded-degree local projectors with ground energy
-per term $u$, we construct a two-local Hamiltonian of ground energy at least
-$c\min(Gu,1)$, with exact completeness. The constant $c>0$ depends only on
-input locality and overlap; $G\ge2$ is any fixed power of two. There are at most
-$4n$ sites, with dimension and overlap bounded independently of $n$.
-The construction separates the loss from deleting checks from the residual
-energy on the surviving checks. A packet walk controls the first loss.
-Repetition of the same physical check on many registers controls the second,
-even for entangled states. The reduction produces a compact description
-in deterministic polynomial time.
+A deterministic polynomial-time packet walk sends uniform bounded-overlap
+local qubit projectors to weighted two-site checks on at most $4n$ sites.
+For any fixed power of two $G\ge2$ the output minimum is at least
+$c\min(Gu,1)$, where $u$ is the input ground energy per term and $c>0$
+is independent of $G$. On nonempty
+supports we also prove a linear upper bound. One step amplifies the
+promise gap by any fixed factor on a QMA-hard family with thresholds
+$n^{-6}$ and $n^{-3}$. Local dimension and overlap can depend on the
+factor but not on $n$.
 \end{abstract}
 \maketitle
 
@@ -54,6 +53,8 @@ in deterministic polynomial time.
 \input{appendices/readout}
 \input{appendices/accounting}
 \input{appendices/cost}
+\clearpage
+\input{appendices/source}
 
 \bibliographystyle{amsalpha}
 \bibliography{references}

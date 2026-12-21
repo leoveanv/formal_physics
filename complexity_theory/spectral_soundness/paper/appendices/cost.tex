@@ -244,7 +244,9 @@ applies in particular to $G=2^{j_*}$ in Corollary~\ref{cor:double}.
 \end{proof}
 
 \Needspace{5\baselineskip}
-The bit-time argument above combines the scans and arithmetic on work tapes. The
-formal machine traces concern the emitter, the assumed reader interface and the
-individual integer operations; the other bounds are for the separate construction
-and evaluation schedules.
+The Lean proof combines the promised entry reader and the numerical
+evaluation in one clocked bit-RAM. It returns both approximations from
+the compact description, the check index and $b'$ alone. On the active
+branch it uses separate batches of queries for the projector and its
+reflection, with a fixed precision guard for each. The polynomial bound
+in $L+b'+1$ includes all reader calls.

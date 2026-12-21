@@ -23,9 +23,9 @@ state of the logical qubits.
 \draw[route] (share.south) -- (block.north -| share);
 \node[branch,minimum height=2.15cm] (yes) at (3.68,5.75)
   {\textsf{\textbf{Completeness}\quad\S\ref{sec:complete}}\\[3pt]
-  $u=0$: encode a common zero.\\
-  Uniform placements preserve symmetry;\\
-  every activated test recovers that zero.};
+  Encode a ground vector per seed.\\
+  At fixed placement, at most one site\\
+  tests a given row and seed.};
 \node[branch,charge,minimum height=2.15cm] (probe) at (11.12,5.75)
   {\textsf{\textbf{Common reserve}\quad\S\ref{sec:reserve}}\\[3pt]
   Start at output energy $p$.\\
@@ -33,7 +33,7 @@ state of the logical qubits.
   $\delta+s\eps\le2p$.};
 \draw[route] (block.south -| yes) -- (yes);
 \draw[route] (block.south -| probe) -- (probe);
-\node[note,sea] at (3.68,7.36) {$v=0$};
+\node[note,sea] at (3.68,7.36) {$v\le tF^2u/2$ on nonempty supports};
 \draw[route,sea] (yes.south) -- (3.68,7.13);
 \node[note,rust] at (11.12,7.46) {$\delta>\delta_0\ \Longrightarrow\ p>\delta_0/2$};
 \draw[route] (probe.south) -- (11.12,7.12);
@@ -67,7 +67,7 @@ of $C_G$ affects the number of blocks, hence the width of each site.}
 \begin{mapindex}
 \applink{app:reserve}& Common reserve &\applink{app:readout}& Decoding and exposure\\
 \applink{app:walk}& Walk and variance &\applink{app:accounting}& Summation and gain\\
-\applink{app:encoding}& Exact zero &\applink{app:cost}& Generation and access\\
-\applink{app:damage}& Damage and symmetry &&\\
+\applink{app:encoding}& Trial state &\applink{app:cost}& Generation and access\\
+\applink{app:damage}& Damage and symmetry &\applink{app:source}& Hard source\\
 \end{mapindex}
 \clearpage

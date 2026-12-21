@@ -52,6 +52,44 @@ Indeed both $cGb$ and $c$ are at least $2b$. The procedure does not
 read $b$ or the actual energy. A larger fixed slope is possible by
 increasing $G$ and shrinking the input window accordingly.
 
+\subsection{Small positive YES energy}\label{sec:positive}
+A zero-energy witness need not exist on a YES input. What matters then is
+how much the same construction can charge a low-energy witness.
+
+\begin{theorem}[Two-sided comparison]\label{thm:positive}
+In Theorem~\ref{thm:main}, suppose every occurrence has at least one
+declared port. For the same output, with field size $F$ and repetition
+count $t$ from \S\ref{sec:block},
+\[
+    c\min(Gu,1)\le v\le Uu,\qquad U=tF^2/2 .
+\]
+\proofref{proof:positive}
+\end{theorem}
+
+\begin{corollary}[Any fixed factor]\label{cor:factor}
+Fix $k,\Delta$ as above and a real $R_*>1$. There are a power of two
+$G\ge2$ and a cutoff $n_0$ such that, for every integer $\sigma>3$ and
+$n\ge n_0$, the same reduction on nonempty supports takes the promise
+$u\le a$ versus $u\ge b$ to $v\le A$ versus $v\ge B$, where
+\[
+ a=n^{-\sigma},\quad b=n^{-3},\quad A=Ua,\quad B=cGb,\qquad
+ B-A\ge R_*(b-a).
+\]
+\end{corollary}
+
+\begin{proof}
+Choose $G$ with $cG\ge R_*+1$, then take $n_0\ge\max(3,G,U)$.
+Then $Gb\le1$ and $Ua/b=U/n^{\sigma-3}\le1$.
+On NO, even when $Gu>1$, we have $\min(Gu,1)\ge Gb$.
+On YES apply the upper bound. Thus $0<A\le b<B\le1$ and
+$B-A\ge(R_*+1)b-b=R_*b\ge R_*(b-a)$.
+\end{proof}
+
+The choice $\sigma=6$ already gives a QMA-hard source at $k=6$ and
+$\Delta=42$ (Appendix~\ref{app:source}). This one source works for
+every fixed factor. The cutoff and output dimension depend on the factor;
+the amplified promise gap still tends to zero.
+
 \subsection{Comparison with earlier work}
 
 Bafna, Nguyen and Zhang formulated a locality-preserving target for
@@ -85,17 +123,13 @@ the obstruction to iterating this step.
 
 \section{Technical overview: approximate violations}\label{sec:overview}
 
-Suppose a physical state has low energy. The checks with large
-rejection have small total weight. Removing them leaves approximate equations. Chaining such equations
-along paths and conditioning on particular arrangements of the data can
-amplify their errors. Discarding tests also removes information entirely:
-no number of repetitions of a surviving test can restore a deleted one.
+Low energy allows a few checks to reject with certainty and many to
+reject rarely. Repetition can control the latter errors but cannot
+restore the information lost by deleting a check.
 
-To distinguish these effects, introduce an intermediate ensemble
-$A=\sum_r w_rP_r$ of physical reject projectors, with positive weights
-summing to one. We call $A$ one block. Let $\D$ be a set of deleted
-occurrences, and let $\psi$ be a normalized state of one block, possibly
-purified by a reference register. In this case $P_r$ acts trivially on the reference. Define
+Call the intermediate weighted ensemble $A=\sum_r w_rP_r$ one block.
+For a set $\D$ of deleted occurrences and a unit vector $\psi$ on one
+block and any reference (on which the checks act trivially), put
 \begin{equation}\label{eq:charges}
  \delta=\sum_{r\in\D}w_r,\qquad
  \eps=\sum_{r\notin\D}w_r\norm{P_r\psi}^2 .
@@ -103,27 +137,16 @@ purified by a reference register. In this case $P_r$ acts trivially on the refer
 The survivors keep their original weights. A deleted occurrence contributes
 its full weight to $\delta$ even if it would pass on $\psi$.
 
-The output system groups many blocks at each site. A physical test acts
-on the same occurrence across all blocks. Starting from a low-energy state
-of this system, probe all but one block and delete the checks seen to fail.
-The untouched block, called the \emph{reserve}, is left in a conditional
-state shared by all the surviving tests.
+A physical test repeats the same occurrence across blocks at the same
+sites. Probe all but one block and delete the checks seen to fail. The
+untouched \emph{reserve} has one conditional state for all surviving tests.
 
-Consider first a product of identical blocks. Probe one occurrence on
-$s$ blocks. If its rejection probability in one block is $a$, the probability
-that it survives the probes and rejects on the reserve is
-\[
-    a(1-a)^s\ \le\ \frac{1-(1-a)^{s+1}}{s+1}.
-\]
-Indeed, the reserve is one of $s+1$ possible positions for a sole failure.
-By contrast, the probability of deleting the occurrence is $1-(1-a)^s$,
-with no divisor $s+1$. Randomizing the probe positions will preserve the
-sole-failure argument even when the blocks are entangled.
+In a product of identical blocks, an occurrence of cost $a$ survives
+$s$ probes and rejects on the reserve with probability
+$a(1-a)^s\le[1-(1-a)^{s+1}]/(s+1)$. The reserve must be the sole failure.
+Randomizing positions will give the same comparison on entangled states.
 
-Each wire distributes packets of shares among the sites in proportion
-to the walk's endpoint probabilities. A deletion can make some of those
-packets inaccessible. Averaging over the possible positions
-of the source on a path between two destinations limits the number of wires
-with severe damage. The walk supplies the gain on the deletion term that
-the probe experiment cannot supply. Figure~\ref{fig:map} shows how the
-two estimates enter the same energy bound.
+The walk allocates shares according to endpoint probabilities. Averaging
+over the source position between two destinations controls the number
+of badly damaged wires. This supplies the missing gain on deletion
+(Figure~\ref{fig:map}).

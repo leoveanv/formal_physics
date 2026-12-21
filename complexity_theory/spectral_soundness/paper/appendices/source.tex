@@ -1,0 +1,109 @@
+\section{A bounded-overlap source for the shrinking promise}\label{app:source}
+
+Here we justify the hardness assertion in \S\ref{sec:positive}. This circuit
+reduction is independent of the packet walk. The threshold parameter $n$
+counts the qubits in its \emph{input to the walk}, including the stated padding.
+
+\subsection{The verifier and its wires}
+Start with Quantum Circuit Acceptance: some witness is accepted with probability
+at least $2/3$, or every witness is accepted with probability at most $1/3$.
+We use the circuit definition of QMA with an explicit, polynomial-size verifier
+over a fixed finite universal gate set of algebraic matrices, with clean ancillas
+and one output bit (see \cite[\S14.3]{ksv}). Hardwiring the classical instance
+into its uniform verifier gives this source problem. We allow Hadamard, phase
+$\operatorname{diag}(1,e^{i\pi/4})$, controlled NOT, NOT, Toffoli and SWAP.
+All gates act on at most three qubits.
+
+Run an odd number $m$ of copies and compute majority reversibly into a fresh
+output. A Boolean addition and comparison circuit, retaining intermediate bits
+in clean scratch, uses $O(m^2)$ elementary gates. If $D_1$ is the acceptance
+effect on one witness with initialized ancillas, the majority effect is
+\[
+  \sum_{\substack{z\in\{0,1\}^m\\ \sum_j z_j>m/2}}
+  \bigotimes_{j=1}^m D_{z_j},\qquad D_0=\id-D_1 .
+\]
+In a product eigenbasis of $D_1$ each diagonal entry is a classical majority
+probability. On NO every success probability is at most $1/3$; entangling the
+witnesses cannot increase the largest entry. On YES use a product of good
+witnesses. In either estimate the number $Z$ of wrong outcomes satisfies
+$\E 2^Z\le(4/3)^m$, so the error is at most
+$(2\sqrt{2}/3)^m\le e^{-m/18}$.
+
+After each elementary gate move each acted-on wire by a SWAP into a distinct
+fresh qubit and retire its previous location. These routing SWAPs are separate
+steps and are not themselves rerouted. Track the final output location.
+Count the fresh targets and the majority scratch among the initialized qubits.
+If there are $D$ work qubits in total, prepend at least $D$ idle steps, acting
+on no work wires. Write $T$ for the resulting step count. Pad with unused qubits
+to $n=8(T+1)$, including the $T$ clock qubits below; $D\le T$ leaves room.
+
+\subsection{The list and its normalization}
+Use the legal unary clock words $1^j0^{T-j}$ for $0\le j\le T$ and virtual
+sentinels $c_0=1$, $c_{T+1}=0$. Reject every adjacent $01$. At step $j$
+use one projector, controlled on $c_{j-1}=1,c_{j+1}=0$, onto the span of
+\[
+    \frac{\ket0\ket x-\ket1 U_j\ket x}{\sqrt2}
+\]
+over a basis of the work ports of gate $U_j$; the first ket is bit $c_j$.
+For an idle step the work space here has dimension one. Each of the $\ell$
+initialized qubits has a distinct check time $s_i\in\{0,\ldots,\ell-1\}$.
+Reject a one on that qubit when $c_{s_i}=1,c_{s_i+1}=0$. Reject output zero
+when $c_T=1$.
+
+There are $M=(T-1)+T+\ell+1\le 3T$ equally weighted occurrences. Each has
+between one and six declared ports. A work wire meets at most one incoming
+SWAP, one gate, one outgoing SWAP, one initialization and one output test.
+A clock bit meets at most two format, three propagation, two initialization
+and one output tests. Thus each occurrence meets at most $6(8-1)=42$ others.
+The local projectors come from a fixed finite algebraic list. In particular
+the entry assumption for numerical access holds.
+
+\subsection{Bounds on arbitrary states}
+A controlled clock flip preserves the number of adjacent $01$ pairs, since
+its neighbors are $1,0$. The legal and illegal subspaces therefore reduce
+the sum; on the illegal subspace the format terms alone cost at least one
+before normalization. On the legal subspace undo the cumulative computation
+at each time and write a unit vector as work amplitudes $x_0,\ldots,x_T$.
+Let $P$ reject any incorrect initialization, $D_i'$ reject a one on initialized
+bit $i$, and $Q$ be final rejection transported back to time zero. With
+$E$ the raw energy,
+\[
+ E=\tfrac12\sum_{j=1}^{T}\norm{x_j-x_{j-1}}^2
+       +\sum_{i=1}^{\ell}\norm{D_i'x_{s_i}}^2+\norm{Qx_T}^2 .
+\]
+The initialization tests have this form because their times lie in the idle
+prefix. On YES a constant initialized history in this frame costs at most
+$e^{-m/18}/(T+1)$ in the raw sum.
+
+For NO, partition $P$ into orthogonal projectors $P_i$ according to the
+\emph{first} incorrect initialized bit, so $P_i\preceq D_i'$. At every time
+$j$, telescoping from the distinct $s_i$ and applying Cauchy--Schwarz gives
+\[
+\begin{aligned}
+ \norm{Px_j}^2
+ &\le 2\sum_i\norm{P_i x_{s_i}}^2
+   +2T\sum_{h=1}^T\sum_i\norm{P_i(x_h-x_{h-1})}^2\\
+ &\le (2+4T)E .
+\end{aligned}
+\]
+Orthogonality avoids a factor $\ell$ in the second sum. Telescoping from
+$T$ gives the same estimate for $\norm{Qx_j}^2$. The verifier's NO promise
+implies $\norm{Q(\id-P)x}\ge\norm{(\id-P)x}/\sqrt2$ for all $x$. Hence
+\[
+ \norm x^2\le 5\norm{Px}^2+4\norm{Qx}^2 .
+\]
+Summing over time gives $1\le36(T+1)^2E$. Including the illegal subspace
+and dividing by $M$, we get $u\ge 1/[108(T+1)^3]\ge n^{-3}$.
+
+\subsection{Choosing the size}
+For the fixed amplification factor, add a fixed number of initial idle
+steps if needed to ensure $n\ge n_0$. Include them in $T$ throughout.
+Increase the odd integer $m$ until $2^{\floor{m/18}}\ge n(m)^6$.
+This comparison uses integers. Since $n(m)$ is polynomial in the circuit
+length and $m$, logarithmically many repetitions in the circuit length
+suffice, with constants allowed to depend on the fixed factor. The YES
+energy after division by $M$ is then at most $n^{-6}$.
+The source thresholds and list use the same $n$ on both sides of the
+promise. Applying Corollary~\ref{cor:factor} gives a polynomial-time
+reduction with the stated output thresholds. The argument does not require
+preparing a ground state or computing its energy.
