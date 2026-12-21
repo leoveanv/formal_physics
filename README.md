@@ -27,18 +27,17 @@ projectors on qubits. Both preserve zero energy exactly and produce checks on at
 two sites. They differ in what they amplify. Each paper and Lean package stands alone.
 
 A ✓ means the kernel accepted the full Lean export, including unused imports.
-Paper I lists the repository commit. Paper II lists the Git tree ID of its `src/` directory.
 
-| Paper | Article (PDF) | Proof | Source revision | Lean default | Lean paranoid | lean4lean | con-leche | con-ron | Nanoda |
+| Paper | Article (PDF) | Proof | Source commit | Lean default | Lean paranoid | lean4lean | con-leche | con-ron | Nanoda |
 | --- | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | I | [Locality-Preserving Quantum Gap Amplification with Combinatorial Soundness](complexity_theory/combinatorial_soundness/paper.pdf) | [Overview](complexity_theory/combinatorial_soundness/README.md) · [Lean](complexity_theory/combinatorial_soundness/src/CombinatorialSoundness/Main.lean) · [Correspondence](complexity_theory/combinatorial_soundness/CORRESPONDENCE.md) | [`90077352`](https://github.com/leoveanv/formal_physics/commit/9007735269555f5be0b3c32d72e4afd6a6d217fa) | ✓ | ✓ | ✓ | ✓ | ✓ | OOM\* |
-| II | [Locality-Preserving Quantum Gap Amplification with Spectral Soundness](complexity_theory/spectral_soundness/paper.pdf) | [Overview](complexity_theory/spectral_soundness/README.md) · [Lean](complexity_theory/spectral_soundness/src/SpectralSoundness/Main.lean) · [Correspondence](complexity_theory/spectral_soundness/CORRESPONDENCE.md) | `a05da9d27851` | ✓ | ✓ | ✓ | ✓ | ✓ | OOM+ |
+| II | [Locality-Preserving Quantum Gap Amplification with Spectral Soundness](complexity_theory/spectral_soundness/paper.pdf) | [Overview](complexity_theory/spectral_soundness/README.md) · [Lean](complexity_theory/spectral_soundness/src/SpectralSoundness/Main.lean) · [Correspondence](complexity_theory/spectral_soundness/CORRESPONDENCE.md) | [`77181a26`](https://github.com/leoveanv/formal_physics/commit/77181a2671c34505d2bd037c5747673d3d4ce55d) | ✓ | ✓ | ✓ | ✓ | ✓ | OOM+ |
 
 **Paper I:** The full check predates Corollary 2.5. All six kernels separately
 accepted the corollary and its dependencies at the linked revision.
 
 **Paper II:** All five selected kernels from `lake check --paranoid` accepted the
-full export of this source tree. **OOM+** records Nanoda’s earlier result;
+full export of the Lean sources at the linked commit. **OOM+** records Nanoda’s earlier result;
 we did not rerun it on this revision.
 
 \* Nanoda ran out of memory on earlier full exports of both papers, even with a
