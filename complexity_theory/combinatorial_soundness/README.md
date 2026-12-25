@@ -2,7 +2,7 @@
 
 **Leoveanu-Condrei Claudiu** · [Formal Physics](../../README.md) · Complexity theory · Paper I
 
-[Article (PDF)](paper.pdf) · [LaTeX](paper/main.tex) · [Paper to Lean](CORRESPONDENCE.md) · [Spectral companion](../spectral_soundness/README.md)
+[Article (PDF)](paper.pdf) · [LaTeX](paper/main.tex) · [Paper to Lean](CORRESPONDENCE.md) · [Spectral companion](../spectral_soundness/README.md) · [Research atlas](../atlas.html)
 
 Suppose one test reads qubits $A,B$ and another reads $B,C$. Each test might accept a different state. Why must the two tests be reading the **same witness**? In the swap sampler, local symmetries let us move the data for either test to one site. We choose the logical state *before* choosing which test to perform.
 

@@ -2,7 +2,7 @@
 
 **Leoveanu-Condrei Claudiu** · [Formal Physics](../../README.md) · Complexity theory · Paper II
 
-[Article (PDF)](paper.pdf) · [LaTeX](paper/main.tex) · [Paper to Lean](CORRESPONDENCE.md) · [Combinatorial companion](../combinatorial_soundness/README.md)
+[Article (PDF)](paper.pdf) · [LaTeX](paper/main.tex) · [Paper to Lean](CORRESPONDENCE.md) · [Combinatorial companion](../combinatorial_soundness/README.md) · [Research atlas](../atlas.html)
 
 A corrupted word can give two different qubits when read from two different sets of
 shares. The packet walk does not assume these answers agree. It arranges that a local

@@ -73,6 +73,14 @@ The gap still tends to zero.
 
 The formalizations use Lean and Mathlib v4.36.0 and only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
+### Research atlas
+
+**[Interactive atlas](complexity_theory/atlas.html)** *(self-contained HTML; download and open locally)*
+
+The papers above only show what survived. This atlas is a redacted export of the ongoing working record behind them: the hypotheses, intermediate lemmas, constructions, counterexamples, obstructions, controls, and internal audits accumulated while working on quantum gap amplification and related open questions. Private workspace paths and local artifacts are redacted; the mathematical claims, negative results, and review verdicts remain intact.
+
+I will keep updating this export as the work moves forward. Unlike the Lean proofs above, entries in the atlas are working research notes—including dead ends and open directions—not finished or machine-verified claims unless explicitly marked as such.
+
 ## Citation and licenses
 
 [Article citations](CITATION.cff) · [Paper I software](complexity_theory/combinatorial_soundness/src/CITATION.cff) · [Paper II software](complexity_theory/spectral_soundness/src/CITATION.cff)
